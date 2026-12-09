@@ -5,7 +5,8 @@ import ProgressRail from '@/components/ProgressRail'
 import Hero from '@/sections/Hero'
 import Manifest from '@/sections/Manifest'
 import Work from '@/sections/Work'
-import SideFun from '@/sections/SideFun'
+import CaseStudies from '@/sections/CaseStudies'
+import OpenSource from '@/sections/OpenSource'
 import Experience from '@/sections/Experience'
 import HowIWork from '@/sections/HowIWork'
 import Contact from '@/sections/Contact'
@@ -33,16 +34,17 @@ export default function App() {
     <>
       <div className="color-field" aria-hidden="true" />
       <SkipLink />
-      <TopBar onContact={() => navigate('#contact')} />
+      <TopBar onNavigate={navigate} />
       <ProgressRail />
 
       <main id="main" className="page">
         <Hero onNavigate={navigate} />
-        <Manifest />
         <Experience />
+        <CaseStudies />
         <Work />
-        <SideFun />
+        <OpenSource />
         <HowIWork />
+        <Manifest />
         <Contact />
       </main>
     </>

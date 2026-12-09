@@ -4,88 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Davide Bert — Senior Full-Stack Software Engineer — Cloud-Native Platforms</title>
-    <meta
-      name="description"
-      content="Senior full-stack engineer in Italy (CET): C#/.NET, React, Python/Django, Kubernetes on Google Cloud. Former team lead on an IIoT platform across 22 plants. Open to remote roles with EU / US companies."
-    />
-    <meta
-      name="keywords"
-      content="Davide Bert, Software Developer, MinerSentinel, local AI, on-prem, .NET, React, LangGraph, Umbrel, Smart Factory, Trentino"
-    />
+    <!-- Title, descriptions, JSON-LD and <noscript> are generated from src/data/profile.js. -->
+    <title>{{title}}</title>
+    <meta name="description" content="{{metaDescription}}" />
+    <meta name="keywords" content="{{keywords}}" />
     <meta name="author" content="Davide Bert" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.davidebert.it/" />
+    <link rel="canonical" href="{{url}}" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.davidebert.it/" />
-    <meta property="og:title" content="Davide Bert — Senior Full-Stack Software Engineer — Cloud-Native Platforms" />
-    <meta
-      property="og:description"
-      content="Senior full-stack engineer: C#/.NET, React, Python/Django, Kubernetes on Google Cloud. Former team lead on an IIoT platform across 22 plants."
-    />
-    <meta property="og:image" content="https://www.davidebert.it/me.jpg" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{socialDescription}}" />
+    <meta property="og:image" content="{{ogImageUrl}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ogImageAlt}}" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Davide Bert" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@bertdev" />
     <meta name="twitter:creator" content="@bertdev" />
-    <meta name="twitter:title" content="Davide Bert — Senior Full-Stack Software Engineer — Cloud-Native Platforms" />
-    <meta
-      name="twitter:description"
-      content="Senior full-stack engineer: C#/.NET, React, Python/Django, Kubernetes on Google Cloud. Former team lead on an IIoT platform across 22 plants."
-    />
-    <meta name="twitter:image" content="https://www.davidebert.it/me.jpg" />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta name="twitter:description" content="{{socialDescription}}" />
+    <meta name="twitter:image" content="{{ogImageUrl}}" />
+    <meta name="twitter:image:alt" content="{{ogImageAlt}}" />
 
-    <meta name="theme-color" content="#07070a" />
+    <meta name="theme-color" content="#0A1020" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
 
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Davide Bert",
-        "url": "https://www.davidebert.it/",
-        "image": "https://www.davidebert.it/me.jpg",
-        "jobTitle": "Senior Full-Stack Software Engineer — Cloud-Native Platforms",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "ewo"
-        },
-        "description": "Senior full-stack software engineer for cloud-native platforms: C#/.NET, React, Python/Django, PostgreSQL, Kubernetes on Google Cloud.",
-        "knowsAbout": [
-          "C#",
-          ".NET",
-          "React",
-          "MySQL",
-          "PostgreSQL",
-          "Kubernetes",
-          "LangGraph",
-          "Ollama",
-          "Umbrel",
-          "Smart Factory"
-        ],
-        "sameAs": ["https://github.com/dcbert", "https://www.linkedin.com/in/davide-bert/", "https://x.com/bertdev"],
-        "email": "dc.bert@outlook.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressRegion": "Trentino-Alto Adige",
-          "addressCountry": "IT"
-        }
-      }
+      {{jsonld}}
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <div id="root"></div>
+    {{noscript}}
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

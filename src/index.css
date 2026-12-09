@@ -2,24 +2,25 @@
 @import 'lenis/dist/lenis.css';
 
 @theme {
-  --color-void: #07070a;
-  --color-surface: #121218;
-  --color-charcoal: #1a1a22;
-  --color-fg: #ecece8;
-  --color-muted: #8b8b94;
-  --color-accent: #c4783a;
-  --color-accent-lift: #db9558;
-  --color-copper-field: #1a120c;
-  --color-line: rgba(236, 236, 232, 0.12);
+  --color-void: #0A1020;
+  --color-surface: #101A2E;
+  --color-charcoal: #16223A;
+  --color-fg: #E6EAF2;
+  --color-muted: #9AA6BA;
+  --color-accent: #60A5FA;
+  --color-accent-lift: #93C5FD;
+  --color-blue-field: #0E2348;
+  --color-line: rgba(186, 208, 240, 0.14);
   --font-display: 'Instrument Serif', 'Times New Roman', serif;
   --font-body: 'Geist', system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
 }
 
 :root {
-  --chapter-bg: #07070a;
-  --accent: #c4783a;
-  --accent-lift: #db9558;
+  color-scheme: dark;
+  --chapter-bg: #0A1020;
+  --accent: #60A5FA;
+  --accent-lift: #93C5FD;
 }
 
 *,
@@ -175,6 +176,41 @@ a {
   align-items: center;
 }
 
+.top-bar__link {
+  justify-content: center;
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+  transition: color 0.2s ease;
+}
+
+/* Section links only on wider screens; Contact and CV stay on mobile. */
+@media (max-width: 767px) {
+  .top-bar .top-bar__link--wide {
+    display: none;
+  }
+}
+
+.top-bar__link:hover {
+  color: var(--accent-lift);
+}
+
+.top-bar__cv {
+  min-height: 36px !important;
+  margin-left: 0.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent-lift);
+}
+
+.top-bar__cv:hover {
+  background: var(--accent);
+  color: var(--color-void);
+}
+
 .chapter {
   position: relative;
   width: 100%;
@@ -194,6 +230,17 @@ a {
   color: var(--accent-lift);
 }
 
+/* Hero role line: the first thing read. Smaller than .statement, larger than body. */
+.role-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
 .narrow-body {
   max-width: 34rem;
   color: var(--color-muted);
@@ -203,7 +250,7 @@ a {
 
 .kicker {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
@@ -272,7 +319,7 @@ a {
   border-radius: 999px;
   color: var(--accent-lift);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
 
@@ -365,7 +412,7 @@ a {
 
 .skill-group h3 {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -391,5 +438,67 @@ a {
   .index-row__name,
   .index-row__arrow {
     transition: none;
+  }
+}
+
+/* Print (recruiters print to PDF): light page, no chrome, no animation leftovers, URLs spelled out. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .top-bar,
+  .progress-rail,
+  .color-field,
+  .skip-link,
+  noscript {
+    display: none !important;
+  }
+
+  #hero {
+    min-height: 0 !important;
+  }
+
+  .chapter {
+    padding-block: 1.5rem !important;
+    break-inside: avoid-page;
+  }
+
+  article,
+  li {
+    break-inside: avoid;
+  }
+
+  a[href^='http']::after,
+  a[href^='mailto:']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
+
+  a[href^='mailto:']::after {
+    content: '';
+  }
+
+  .cta,
+  .top-bar__cv {
+    border: 1px solid #000 !important;
+  }
+
+  svg {
+    display: none !important;
   }
 }

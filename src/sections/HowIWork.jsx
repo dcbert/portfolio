@@ -16,12 +16,9 @@ const PRINCIPLES = [
 const SOURCES = {
   ewo: { label: 'ewo', href: '#experience' },
   roechling: { label: 'Röchling', href: '#experience' },
-  fercam: { label: 'Fercam', href: '#experience' },
+  fercam: { label: 'FERCAM', href: '#experience' },
   miner: { label: 'MinerSentinel', href: 'https://github.com/dcbert/miner-sentinel' },
   racc: { label: 'RaccBuddy', href: 'https://github.com/raccbuddy-labs/raccbuddy' },
-  soryn: { label: 'Soryn', href: 'https://github.com/dcbert/soryn' },
-  hypr: { label: 'HyprGrok', href: 'https://github.com/dcbert/hyprgrok' },
-  nebula: { label: 'NebulaProxy', href: 'https://github.com/dcbert/NebulaProxy' },
 }
 
 const SKILLS = [
@@ -35,18 +32,23 @@ const SKILLS = [
       },
       {
         name: 'React',
-        proof: 'Configurator front ends at work, and the dashboards of my own tools.',
-        seen: ['ewo', 'miner', 'nebula'],
-      },
-      {
-        name: 'MySQL · PostgreSQL',
-        proof: 'MySQL behind the configurators at ewo. PostgreSQL for device time-series in MinerSentinel and vector memory in RaccBuddy.',
-        seen: ['ewo', 'miner', 'racc'],
+        proof: 'Configurator front ends at work, and the dashboard of MinerSentinel.',
+        seen: ['ewo', 'miner'],
       },
       {
         name: 'Kubernetes · Pulumi · GCP',
         proof: 'Where ewo’s services run, with the infrastructure written as code.',
         seen: ['ewo'],
+      },
+      {
+        name: 'MySQL · PostgreSQL',
+        proof: 'MySQL behind the configurators at ewo. PostgreSQL for Röchling’s ~300 GB platform database, device time-series in MinerSentinel and vector memory in RaccBuddy.',
+        seen: ['ewo', 'roechling', 'miner', 'racc'],
+      },
+      {
+        name: 'Python · Django',
+        proof: 'Röchling’s central platform, and the Django REST backend of MinerSentinel.',
+        seen: ['roechling', 'miner'],
       },
     ],
   },
@@ -66,47 +68,17 @@ const SKILLS = [
     ],
   },
   {
-    group: 'Own tools',
+    group: 'Side projects',
     items: [
       {
-        name: 'Python · Django · FastAPI',
-        proof: 'The backends of my side projects: Django REST behind MinerSentinel, FastAPI behind NebulaProxy.',
-        seen: ['miner', 'nebula', 'racc'],
-      },
-      {
-        name: 'Docker',
-        proof: 'The self-hosted projects ship as a compose file, so they run the same on a NAS as on my desk.',
-        seen: ['miner', 'racc', 'nebula'],
+        name: 'Docker · Umbrel',
+        proof: 'MinerSentinel ships as a compose file and is listed in the Umbrel App Store, so it runs the same on a NAS as on my desk.',
+        seen: ['miner'],
       },
       {
         name: 'LangGraph · Ollama · pgvector',
         proof: 'RaccBuddy’s agent graph, local models and long-term memory, with no cloud required.',
         seen: ['racc'],
-      },
-      {
-        name: 'NVIDIA / NVML',
-        proof: 'Soryn reads GPU load, VRAM and PCIe traffic straight from NVML instead of parsing nvidia-smi.',
-        seen: ['soryn'],
-      },
-    ],
-  },
-  {
-    group: 'Linux & self-hosting',
-    items: [
-      {
-        name: 'Arch + Hyprland',
-        proof: 'My daily desktop. HyprGrok is built for it and ships as an Arch package.',
-        seen: ['hypr'],
-      },
-      {
-        name: 'Umbrel',
-        proof: 'MinerSentinel is packaged for Umbrel and listed in its App Store.',
-        seen: ['miner'],
-      },
-      {
-        name: 'Tailscale · homelab',
-        proof: 'NebulaProxy keeps homelab apps reachable only from inside the VPN.',
-        seen: ['nebula'],
       },
     ],
   },
@@ -119,7 +91,7 @@ function SourceLink({ id }) {
     <a
       href={s.href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="inline-flex min-h-8 items-center rounded-full border border-line px-2.5 font-mono text-[0.68rem] text-muted transition-colors hover:border-accent hover:text-accent-lift"
+      className="inline-flex min-h-8 items-center rounded-full border border-line px-2.5 font-mono text-[0.75rem] text-muted transition-colors hover:border-accent hover:text-accent-lift"
     >
       {s.label}
     </a>
@@ -128,7 +100,7 @@ function SourceLink({ id }) {
 
 export default function HowIWork() {
   return (
-    <section id="how" className="chapter px-5 py-24 md:px-10 md:py-32" aria-labelledby="how-heading">
+    <section id="how" className="chapter px-5 py-16 md:px-10 md:py-24" aria-labelledby="how-heading">
       <div className="mx-auto max-w-7xl">
         <p className="kicker mb-4">
           <b>05</b> · Habits
@@ -147,7 +119,7 @@ export default function HowIWork() {
           ))}
         </ol>
 
-        <div className="mt-24 grid gap-10 lg:grid-cols-12">
+        <div className="mt-16 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <h3 className="font-display text-4xl leading-none md:text-5xl">
@@ -160,7 +132,7 @@ export default function HowIWork() {
             </div>
           </div>
 
-          <div className="space-y-14 lg:col-span-8">
+          <div className="space-y-10 lg:col-span-8">
             {SKILLS.map((g) => (
               <div key={g.group}>
                 <h4 className="kicker mb-2 text-accent!">{g.group}</h4>

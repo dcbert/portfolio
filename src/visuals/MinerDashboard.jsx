@@ -31,7 +31,7 @@ export default function MinerDashboard() {
           <span className="font-mono text-xs text-fg">miner-sentinel</span>
           <span className="font-mono text-xs text-muted">/ overview</span>
         </div>
-        <span className="font-mono text-[0.68rem] text-muted">3 devices · LAN</span>
+        <span className="font-mono text-[0.75rem] text-muted">3 devices · LAN</span>
       </div>
 
       <div className="grid grid-cols-3 gap-3 py-4 font-mono">
@@ -41,10 +41,10 @@ export default function MinerDashboard() {
           ['Efficiency', '19.2', 'J/TH'],
         ].map(([label, value, unit]) => (
           <div key={label}>
-            <div className="text-[0.62rem] tracking-wider text-muted uppercase">{label}</div>
+            <div className="text-[0.75rem] tracking-wider text-muted uppercase">{label}</div>
             <div className="mt-1 text-lg text-fg sm:text-xl">
               {value}
-              <span className="ml-1 text-[0.65rem] text-muted">{unit}</span>
+              <span className="ml-1 text-[0.75rem] text-muted">{unit}</span>
             </div>
           </div>
         ))}
@@ -58,9 +58,9 @@ export default function MinerDashboard() {
             <div className="mb-1.5 flex items-baseline justify-between gap-2">
               <span className="text-sm text-fg">
                 {d.name}
-                <span className="ml-2 font-mono text-[0.62rem] text-muted uppercase">{d.make}</span>
+                <span className="ml-2 font-mono text-[0.75rem] text-muted uppercase">{d.make}</span>
               </span>
-              <span className="font-mono text-[0.68rem] text-muted">
+              <span className="font-mono text-[0.75rem] text-muted">
                 {d.rate} · {d.temp} · {d.power}
               </span>
             </div>
@@ -71,7 +71,7 @@ export default function MinerDashboard() {
         ))}
       </ul>
 
-      <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[0.66rem] text-muted">
+      <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[0.75rem] text-muted">
         <span>Best share 2.41 G · Public Pool</span>
         <span className="text-accent-lift">ntfy: Avalon 71 °C</span>
       </div>

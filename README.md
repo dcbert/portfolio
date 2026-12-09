@@ -10,6 +10,7 @@ Single-page site for a senior full-stack software engineer in Trentino-Alto Adig
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
 - **GSAP ScrollTrigger** + **Lenis** for scroll and section motion
 - **lucide-react** for icons
+- Fonts (Instrument Serif, Geist, Geist Mono) are self-hosted through `@fontsource`; no third-party requests
 
 Path alias: `@/` → `src/`. Vite uses the default `base` of `/`; the site is served from the root of the custom domain `www.davidebert.it`.
 
@@ -20,12 +21,19 @@ src/
   App.jsx              # shell, motion lifecycle, hash navigation
   index.css            # design tokens, layout, typography
   lib/motion.js        # Lenis + ScrollTrigger setup, reduced-motion
-  components/          # TopBar, ProgressRail, SkipLink
-  sections/            # Hero → Manifest → Experience → Work → SideFun → HowIWork → Contact
+  components/          # TopBar, ProgressRail, SkipLink, CvLink
+  sections/            # Hero → Experience → CaseStudies → Work → OpenSource → HowIWork → Manifest → Contact
   visuals/             # project visuals (e.g. MinerDashboard)
+  data/profile.js      # single source of truth: name, headline, links, experience, projects
+scripts/               # Vite plugin that builds meta tags, JSON-LD, <noscript> and llms.txt
 public/
-  me.jpg, llms.txt, sitemap.xml, robots.txt
+  me.jpg + me.webp, og.png, Davide_Bert_CV_public.pdf, 404.html, sitemap.xml, robots.txt
 ```
+
+## Content
+
+Everything the site says comes from [`src/data/profile.js`](src/data/profile.js). See
+[`CONTENT.md`](CONTENT.md) for the rules, and for how to switch on the cookieless analytics.
 
 ## Develop
 
@@ -45,6 +53,9 @@ npm run dev
 ## Deploy
 
 `dist/` is build output only — it is gitignored and never committed. GitHub Pages is fed by CI, not by a checked-in folder.
+
+Pull requests run [`.github/workflows/ci.yml`](.github/workflows/ci.yml): lint, production build and
+a link check of the built site.
 
 Push to `master` runs [`.github/workflows/static.yml`](.github/workflows/static.yml):
 

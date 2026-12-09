@@ -8,15 +8,6 @@ export function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-/** Narrow viewports: shorter pin travel, still Lenis + color wipes. */
-export function isCompactViewport() {
-  return window.matchMedia('(max-width: 639px)').matches
-}
-
-export function pinTravel(desktop, mobile) {
-  return isCompactViewport() ? mobile : desktop
-}
-
 /**
  * Single scroll authority: GSAP ticker drives Lenis; ScrollTrigger updates on Lenis scroll.
  */
@@ -83,8 +74,8 @@ export function wipeBg(color) {
 }
 
 export const COLORS = {
-  void: '#07070a',
-  charcoal: '#121218',
-  copperField: '#1a120c',
-  surface: '#1a1a22',
+  void: '#0A1020',
+  charcoal: '#101A2E',
+  blueField: '#0E2348',
+  surface: '#16223A',
 }

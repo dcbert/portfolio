@@ -1,0 +1,59 @@
+# Checks for pull requests (and master pushes): lint, production build, link check.
+# The deploy workflow (static.yml) is separate and unchanged.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ["master"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npx eslint .
+      - name: Build
+        run: npm run build
+      # Checks every link in the built HTML and llms.txt. Links to the site's own domain are
+      # remapped to the local dist/ folder, so new files (CV PDF, OG image) can be checked
+      # before they are deployed. LinkedIn (HTTP 999 for bots) and x.com (blocks bots) are
+      # excluded; 429 (rate limit) is accepted.
+      - name: Link check (built site)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          fail: true
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}/dist
+            --remap 'https://www.davidebert.it/ file://${{ github.workspace }}/dist/'
+            --exclude 'linkedin\.com'
+            --exclude '^https?://(www\.)?x\.com'
+            --accept '200..=299,429'
+            './dist/**/*.html'
+            './dist/llms.txt'
+      - name: Upload build for preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: site-dist
+          path: dist
+          retention-days: 7
