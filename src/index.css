@@ -18,6 +18,7 @@
 
 :root {
   color-scheme: dark;
+  --bar-h: 4.25rem;
   --chapter-bg: #0A1020;
   --accent: #60A5FA;
   --accent-lift: #93C5FD;
@@ -155,17 +156,34 @@ a {
   justify-content: space-between;
   padding: 0.75rem 1.25rem;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-void) 80%, transparent),
-    transparent
-  );
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Set by src/lib/motion.js once the page has scrolled past ~8px. */
+.top-bar[data-scrolled] {
+  background-color: color-mix(in srgb, var(--color-void) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--color-line);
+  pointer-events: auto;
 }
 
 @media (min-width: 768px) {
+  :root {
+    --bar-h: 4.75rem;
+  }
+
   .top-bar {
     padding: 1rem 2rem;
   }
+}
+
+/* Anchor targets land below the fixed bar (Lenis and native jumps both read this). */
+main > section[id] {
+  scroll-margin-top: calc(var(--bar-h) + 1rem);
 }
 
 .top-bar a {
@@ -427,6 +445,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .top-bar {
+    transition: none;
+  }
+
   .color-field {
     transition: none;
   }
