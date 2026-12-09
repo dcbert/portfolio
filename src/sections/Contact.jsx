@@ -66,7 +66,7 @@ export default function Contact() {
                 href={o.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-line underline-offset-4 transition-colors hover:text-accent-lift"
+                className="inline-block min-h-6 py-1 underline decoration-line underline-offset-4 transition-colors hover:text-accent-lift"
               >
                 {o.name}
               </a>{' '}
