@@ -42,7 +42,7 @@ export default function MinerDashboard() {
         ].map(([label, value, unit]) => (
           <div key={label}>
             <div className="text-[0.75rem] tracking-wider text-muted uppercase">{label}</div>
-            <div className="mt-1 text-lg text-fg sm:text-xl">
+            <div className="mt-1 text-lg whitespace-nowrap text-fg sm:text-xl">
               {value}
               <span className="ml-1 text-[0.75rem] text-muted">{unit}</span>
             </div>
@@ -55,13 +55,15 @@ export default function MinerDashboard() {
       <ul className="mt-4 space-y-3.5">
         {DEVICES.map((d) => (
           <li key={d.name}>
-            <div className="mb-1.5 flex items-baseline justify-between gap-2">
+            <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span className="text-sm text-fg">
                 {d.name}
                 <span className="ml-2 font-mono text-[0.75rem] text-muted uppercase">{d.make}</span>
               </span>
               <span className="font-mono text-[0.75rem] text-muted">
-                {d.rate} · {d.temp} · {d.power}
+                <span className="whitespace-nowrap">{d.rate}</span> ·{' '}
+                <span className="whitespace-nowrap">{d.temp}</span> ·{' '}
+                <span className="whitespace-nowrap">{d.power}</span>
               </span>
             </div>
             <div className="miner-dash__bar">
@@ -71,9 +73,11 @@ export default function MinerDashboard() {
         ))}
       </ul>
 
-      <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[0.75rem] text-muted">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line pt-3 font-mono text-[0.75rem] text-muted">
         <span>Best share 2.41 G · Public Pool</span>
-        <span className="text-accent-lift">ntfy: Avalon 71 °C</span>
+        <span className="text-accent-lift">
+          ntfy: Avalon <span className="whitespace-nowrap">71 °C</span>
+        </span>
       </div>
     </div>
   )
