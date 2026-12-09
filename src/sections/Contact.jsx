@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github, Mail } from 'lucide-react'
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
 const EMAIL = 'dc.bert@outlook.com'
 
 export default function Contact() {
@@ -37,6 +37,16 @@ export default function Contact() {
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <a
+              href="https://www.linkedin.com/in/davide-bert/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="quiet-link"
+            >
+              <Linkedin size={16} aria-hidden="true" />
+              LinkedIn
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+            <a
               href="https://x.com/bertdev"
               target="_blank"
               rel="noopener noreferrer"
@@ -48,6 +58,19 @@ export default function Contact() {
           </div>
           <span>Trentino-Alto Adige, Italy · © {new Date().getFullYear()} Davide Bert</span>
         </div>
+
+        <p className="mt-4 text-xs text-muted">
+          Off the clock:{' '}
+          <a
+            href="https://dogeonthemoon.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-line underline-offset-4 transition-colors hover:text-accent-lift"
+          >
+            Doge Astronaut
+          </a>{' '}
+          · digital artwork delivered to the Moon
+        </p>
       </div>
     </section>
   )

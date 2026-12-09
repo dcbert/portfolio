@@ -30,7 +30,7 @@ const SKILLS = [
     items: [
       {
         name: 'C# / .NET',
-        proof: 'Where I started in 2017, and what I ship every day now: the product configurators at ewo.',
+        proof: 'Where I started in 2018, and what I ship every day now: the product configurators at ewo.',
         seen: ['ewo', 'fercam'],
       },
       {
@@ -60,7 +60,7 @@ const SKILLS = [
       },
       {
         name: 'Team leadership',
-        proof: 'Joined as a specialist, left as the lead of the Smart Factory Systems team.',
+        proof: 'Joined as a specialist, left as the lead of the Smart Factory Applications team.',
         seen: ['roechling'],
       },
     ],
