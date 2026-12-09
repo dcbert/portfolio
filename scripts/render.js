@@ -73,7 +73,7 @@ export function renderNoscript() {
     ? `\n        <p><a href="${escapeHtml(path)}">${escapeHtml(profile.cv.label)}</a></p>`
     : ''
   return `<noscript>
-      <main style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#ecece8">
+      <main style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#E6EAF2">
         <h1>${escapeHtml(site.name)}</h1>
         <p><strong>${escapeHtml(site.headline)}</strong></p>
         <p>${escapeHtml(availabilityLine())}</p>

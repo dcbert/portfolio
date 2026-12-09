@@ -2,15 +2,15 @@
 @import 'lenis/dist/lenis.css';
 
 @theme {
-  --color-void: #07070a;
-  --color-surface: #121218;
-  --color-charcoal: #1a1a22;
-  --color-fg: #ecece8;
-  --color-muted: #8b8b94;
-  --color-accent: #c4783a;
-  --color-accent-lift: #db9558;
-  --color-copper-field: #1a120c;
-  --color-line: rgba(236, 236, 232, 0.12);
+  --color-void: #0A1020;
+  --color-surface: #101A2E;
+  --color-charcoal: #16223A;
+  --color-fg: #E6EAF2;
+  --color-muted: #9AA6BA;
+  --color-accent: #60A5FA;
+  --color-accent-lift: #93C5FD;
+  --color-blue-field: #0E2348;
+  --color-line: rgba(186, 208, 240, 0.14);
   --font-display: 'Instrument Serif', 'Times New Roman', serif;
   --font-body: 'Geist', system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
@@ -18,9 +18,9 @@
 
 :root {
   color-scheme: dark;
-  --chapter-bg: #07070a;
-  --accent: #c4783a;
-  --accent-lift: #db9558;
+  --chapter-bg: #0A1020;
+  --accent: #60A5FA;
+  --accent-lift: #93C5FD;
 }
 
 *,

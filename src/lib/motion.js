@@ -74,8 +74,8 @@ export function wipeBg(color) {
 }
 
 export const COLORS = {
-  void: '#07070a',
-  charcoal: '#121218',
-  copperField: '#1a120c',
-  surface: '#1a1a22',
+  void: '#0A1020',
+  charcoal: '#101A2E',
+  blueField: '#0E2348',
+  surface: '#16223A',
 }
