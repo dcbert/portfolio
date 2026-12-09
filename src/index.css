@@ -11,9 +11,9 @@
   --color-accent-lift: #93C5FD;
   --color-blue-field: #0E2348;
   --color-line: rgba(186, 208, 240, 0.14);
-  --font-display: 'Instrument Serif', 'Times New Roman', serif;
-  --font-body: 'Geist', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-body: 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 :root {
@@ -234,7 +234,7 @@ main > section[id] {
   width: 100%;
 }
 
-/* Big editorial statements: tall serif, sentence case. */
+/* Big statements: large display face, sentence case. */
 .statement {
   font-family: var(--font-display);
   font-weight: 400;

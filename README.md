@@ -10,7 +10,7 @@ Single-page site for a senior full-stack software engineer in Trentino-Alto Adig
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
 - **GSAP ScrollTrigger** + **Lenis** for scroll and section motion
 - **lucide-react** for icons
-- Fonts (Instrument Serif, Geist, Geist Mono) are self-hosted through `@fontsource`; no third-party requests
+- Fonts (Schibsted Grotesk, IBM Plex Mono) are self-hosted from `src/fonts` (SIL Open Font License 1.1); no third-party requests
 
 Path alias: `@/` → `src/`. Vite uses the default `base` of `/`; the site is served from the root of the custom domain `www.davidebert.it`.
 

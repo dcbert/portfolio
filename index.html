@@ -87,11 +87,10 @@
         var f = document.fonts
         if (!f || !f.load) return go()
         var fonts = [
-          '400 1em "Instrument Serif"',
-          'italic 400 1em "Instrument Serif"',
-          '400 1em Geist',
-          '500 1em Geist',
-          '400 1em "Geist Mono"',
+          '400 1em "Schibsted Grotesk"',
+          'italic 400 1em "Schibsted Grotesk"',
+          '500 1em "Schibsted Grotesk"',
+          '400 1em "IBM Plex Mono"',
         ]
         var loaded = Promise.all(
           fonts.map(function (x) {
