@@ -3,45 +3,9 @@ import { ArrowUpRight, Box } from 'lucide-react'
 import gsap from 'gsap'
 import MinerDashboard from '@/visuals/MinerDashboard'
 import { COLORS, pinTravel, prefersReducedMotion, wipeBg } from '@/lib/motion'
+import { profile } from '@/data/profile'
 
-const FACTS = [
-  ['One registry', 'Bitaxe, Avalon, NMAxe, NerdNOS in one device list'],
-  ['One set of units', 'GH/s, W, °C, J/TH, whatever the vendor sends'],
-  ['Alerts', 'Telegram, Discord, ntfy, Gotify or a webhook'],
-  ['Controls', 'Reboot, fans, frequency and voltage presets, LAN discovery'],
-  ['Solo odds', 'Pool best shares, energy cost, probability of a block'],
-]
-
-const PROJECTS = [
-  {
-    name: 'RaccBuddy',
-    question: 'Can an AI remember people without the cloud?',
-    line: 'A local companion with long-term memory and proactive nudges, on Telegram and WhatsApp.',
-    tags: 'LangGraph · pgvector · Ollama',
-    href: 'https://github.com/raccbuddy-labs/raccbuddy',
-  },
-  {
-    name: 'Soryn',
-    question: 'What is the GPU actually waiting on?',
-    line: 'A terminal UI that reads NVML and tells you whether to tune the software or buy hardware.',
-    tags: 'Python · NVML · VRAM · PCIe',
-    href: 'https://github.com/dcbert/soryn',
-  },
-  {
-    name: 'HyprGrok',
-    question: 'Can an AI see my focused window without me pasting it in?',
-    line: 'A glass panel for Hyprland that hands your focused window to Grok Build.',
-    tags: 'Python · QML · Hyprland',
-    href: 'https://github.com/dcbert/hyprgrok',
-  },
-  {
-    name: 'NebulaProxy',
-    question: 'How do I reach my homelab from anywhere without opening it to everyone?',
-    line: 'One dashboard for self-hosted apps, reachable only through the VPN.',
-    tags: 'FastAPI · React · Docker · Tailscale',
-    href: 'https://github.com/dcbert/NebulaProxy',
-  },
-]
+const { flagship, projects } = profile
 
 export default function Work() {
   const featureRef = useRef(null)
@@ -57,7 +21,7 @@ export default function Work() {
         scrollTrigger: {
           trigger: feature,
           start: 'top top',
-          end: pinTravel('+=160%', '+=90%'),
+          end: pinTravel('+=60%', '+=40%'),
           pin: true,
           scrub: 0.6,
           anticipatePin: 1,
@@ -116,14 +80,12 @@ export default function Work() {
               <b>02</b> · Flagship
             </p>
             <h2 id="work-heading" data-ms-title className="statement text-[clamp(3rem,7vw,6.5rem)]!">
-              MinerSentinel
+              {flagship.name}
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-snug text-fg/90">
-              What is each of these miners actually doing? Every vendor answers differently. MinerSentinel translates them all into one fleet, on your own box.
-            </p>
+            <p className="mt-5 max-w-md text-lg leading-snug text-fg/90">{flagship.pitch}</p>
 
             <ul className="mt-7 space-y-2.5">
-              {FACTS.map(([k, v]) => (
+              {flagship.facts.map(([k, v]) => (
                 <li key={k} data-ms-fact className="grid grid-cols-[7.5rem_1fr] gap-3 text-sm">
                   <span className="text-fg">{k}</span>
                   <span className="text-muted">{v}</span>
@@ -134,15 +96,15 @@ export default function Work() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <span className="umbrel-badge">
                 <Box size={13} aria-hidden="true" />
-                Published on the Umbrel App Store
+                {flagship.badge}
               </span>
               <a
-                href="https://github.com/dcbert/miner-sentinel"
+                href={flagship.repo}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="quiet-link font-mono text-[0.8rem]!"
               >
-                dcbert/miner-sentinel
+                {flagship.repoLabel}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
@@ -171,7 +133,7 @@ export default function Work() {
           </div>
 
           <ol className="lg:col-span-8">
-            {PROJECTS.map((p, i) => (
+            {projects.map((p, i) => (
               <li key={p.name} data-row>
                 <a
                   href={p.href}

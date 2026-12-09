@@ -1,14 +1,15 @@
 import { useEffect, useRef } from 'react'
-import { ArrowDown, Github, Linkedin } from 'lucide-react'
+import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react'
 import gsap from 'gsap'
-import { COLORS, pinTravel, prefersReducedMotion, wipeBg } from '@/lib/motion'
+import { COLORS, prefersReducedMotion, wipeBg } from '@/lib/motion'
+import { availabilityLine, profile } from '@/data/profile'
+import CvLink from '@/components/CvLink'
 
-const PORTRAIT = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/me.jpg`
+const PORTRAIT = `${import.meta.env.BASE_URL.replace(/\/$/, '')}${profile.site.portrait}`
+const { site, links } = profile
 
 export default function Hero({ onNavigate }) {
   const sectionRef = useRef(null)
-  const textRef = useRef(null)
-  const plateRef = useRef(null)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -25,21 +26,6 @@ export default function Hero({ onNavigate }) {
         ease: 'power3.out',
         stagger: 0.08,
       })
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: pinTravel('+=110%', '+=60%'),
-          pin: true,
-          scrub: 0.6,
-          anticipatePin: 1,
-          onEnterBack: () => wipeBg(COLORS.void),
-        },
-      })
-
-      tl.to(textRef.current, { y: -60, opacity: 0.1, ease: 'none' }, 0)
-        .to(plateRef.current, { y: -110, scale: 0.94, opacity: 0.35, ease: 'none' }, 0)
     }, section)
 
     return () => ctx.revert()
@@ -54,11 +40,11 @@ export default function Hero({ onNavigate }) {
     <section
       id="hero"
       ref={sectionRef}
-      className="chapter flex min-h-dvh items-end overflow-hidden px-5 pt-24 pb-14 md:px-10 md:pb-16"
-      aria-labelledby="hero-name"
+      className="chapter flex min-h-[90dvh] items-end overflow-hidden px-5 pt-28 pb-14 md:px-10 md:pb-16"
+      aria-labelledby="hero-title"
     >
       <div className="mx-auto grid w-full max-w-7xl items-end gap-10 lg:grid-cols-12">
-        <div ref={textRef} className="relative z-10 lg:col-span-8">
+        <div className="relative z-10 lg:col-span-8">
           <div data-hero-in className="mb-6 flex items-center gap-4 lg:mb-8">
             <img
               src={PORTRAIT}
@@ -67,45 +53,37 @@ export default function Hero({ onNavigate }) {
               height="56"
               className="portrait size-14 rounded-full object-cover object-top lg:hidden"
             />
-            <div>
-              <h1 id="hero-name" className="text-base font-medium text-fg">
-                Davide Bert
-              </h1>
-              <p className="kicker mt-1">Senior Full-Stack Software Engineer — Cloud-Native Platforms</p>
-            </div>
+            <p className="text-base font-medium text-fg">{site.name}</p>
           </div>
 
-          <p data-hero-in className="statement max-w-[15ch] text-fg">
-            I learn how things work <em>by building them.</em>
+          <h1 id="hero-title" data-hero-in className="role-title text-fg">
+            {site.headline}
+          </h1>
+
+          <p data-hero-in className="mt-4 font-display text-lg text-muted italic md:text-xl">
+            {site.motto}
           </p>
 
-          <p data-hero-in className="narrow-body mt-6 md:mt-8">
-            I build and run web platforms end to end: C#/.NET and React front ends, Python/Django
-            back ends, PostgreSQL, and Kubernetes on Google Cloud. At ewo I moved a product
-            configurator from Windows VMs/IIS to Kubernetes; before that I led a 4-person team on
-            Röchling Automotive’s IIoT platform across 22 plants.
+          <p data-hero-in className="kicker mt-6 text-accent-lift!">
+            {availabilityLine()}
+          </p>
+
+          <p data-hero-in className="narrow-body mt-4">
+            {site.summary}
           </p>
 
           <div data-hero-in className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#work" className="cta cta--accent" onClick={go('#work')}>
+            <CvLink className="cta cta--accent">
+              <Download size={16} aria-hidden="true" />
+              {profile.cv.label}
+            </CvLink>
+            <a href="#experience" className="cta" onClick={go('#experience')}>
               See the work
               <ArrowDown size={16} aria-hidden="true" />
             </a>
-            <a href="#contact" className="cta" onClick={go('#contact')}>
-              Contact
-            </a>
             <span className="mx-1 hidden h-5 w-px bg-line sm:block" aria-hidden="true" />
             <a
-              href="https://github.com/dcbert"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="quiet-link px-2"
-            >
-              <Github size={16} aria-hidden="true" />
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/davide-bert/"
+              href={links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="quiet-link px-2"
@@ -114,29 +92,34 @@ export default function Hero({ onNavigate }) {
               LinkedIn
             </a>
             <a
-              href="https://x.com/bertdev"
+              href={links.github}
               target="_blank"
               rel="noopener noreferrer"
               className="quiet-link px-2"
             >
-              X
+              <Github size={16} aria-hidden="true" />
+              GitHub
+            </a>
+            <a href={`mailto:${links.email}`} className="quiet-link px-2">
+              <Mail size={16} aria-hidden="true" />
+              Email
             </a>
           </div>
         </div>
 
         <div className="relative hidden lg:col-span-4 lg:block">
-          <figure ref={plateRef} className="relative">
+          <figure className="relative">
             <img
               data-hero-in
               src={PORTRAIT}
-              alt="Davide Bert"
+              alt={site.name}
               width="400"
               height="600"
               className="portrait aspect-[4/5] w-full rounded-[14px] object-cover object-top"
             />
             <figcaption className="kicker mt-3 flex justify-between">
               <span>Trento, IT</span>
-              <span>Since 2018</span>
+              <span>Since {site.experienceSince}</span>
             </figcaption>
           </figure>
         </div>

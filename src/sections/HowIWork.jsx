@@ -16,7 +16,7 @@ const PRINCIPLES = [
 const SOURCES = {
   ewo: { label: 'ewo', href: '#experience' },
   roechling: { label: 'Röchling', href: '#experience' },
-  fercam: { label: 'Fercam', href: '#experience' },
+  fercam: { label: 'FERCAM', href: '#experience' },
   miner: { label: 'MinerSentinel', href: 'https://github.com/dcbert/miner-sentinel' },
   racc: { label: 'RaccBuddy', href: 'https://github.com/raccbuddy-labs/raccbuddy' },
   soryn: { label: 'Soryn', href: 'https://github.com/dcbert/soryn' },

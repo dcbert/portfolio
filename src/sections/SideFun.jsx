@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import gsap from 'gsap'
 import { COLORS, prefersReducedMotion, wipeBg } from '@/lib/motion'
+import { profile } from '@/data/profile'
+
+const { fly } = profile
 
 export default function SideFun() {
   const sectionRef = useRef(null)
@@ -59,18 +62,15 @@ export default function SideFun() {
           <div className="lg:col-span-6">
             <p className="kicker">Satire · with units</p>
             <h3 className="font-display mt-3 text-4xl leading-none md:text-5xl">
-              Il Plebiscito della Mosca
+              {fly.name}
             </h3>
-            <p className="kicker mt-2">The Fly’s Plebiscite</p>
+            <p className="kicker mt-2">{fly.subtitle}</p>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <p className="text-fg/85">
-              Eight fruit flies vote on real Italian parliamentary motions, using a 2,781-neuron cut
-              of a public connectome. The fly never reads the bill.
-            </p>
+            <p className="text-fg/85">{fly.blurb}</p>
             <div className="mt-5 flex flex-wrap gap-x-6">
               <a
-                href="https://dcbert.github.io/plebiscito-della-mosca/"
+                href={fly.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="quiet-link"
@@ -78,12 +78,12 @@ export default function SideFun() {
                 Live demo <ArrowUpRight size={15} aria-hidden="true" />
               </a>
               <a
-                href="https://github.com/dcbert/plebiscito-della-mosca"
+                href={fly.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="quiet-link font-mono text-[0.8rem]!"
               >
-                dcbert/plebiscito-della-mosca
+                {fly.repoLabel}
               </a>
             </div>
           </div>

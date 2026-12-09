@@ -9,7 +9,12 @@ export default [
     ignores: ['**/dist/**', '**/dist-ssr/**', '**/coverage/**'],
   },
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['vite.config.js', 'scripts/**/*.{js,mjs}'],
+    languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: globals.node },
+    rules: { ...js.configs.recommended.rules },
+  },
+  {
+    files: ['src/**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.browser,

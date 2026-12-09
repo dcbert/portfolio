@@ -33,16 +33,16 @@ export default function App() {
     <>
       <div className="color-field" aria-hidden="true" />
       <SkipLink />
-      <TopBar onContact={() => navigate('#contact')} />
+      <TopBar onNavigate={navigate} />
       <ProgressRail />
 
       <main id="main" className="page">
         <Hero onNavigate={navigate} />
-        <Manifest />
         <Experience />
         <Work />
         <SideFun />
         <HowIWork />
+        <Manifest />
         <Contact />
       </main>
     </>
