@@ -248,14 +248,23 @@ main > section[id] {
   color: var(--accent-lift);
 }
 
-/* Hero role line: the first thing read. Smaller than .statement, larger than body. */
+/* Hero name: the page's h1 and the most prominent text in the hero. */
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+}
+
+/* Hero job title: a large subtitle under the name, clearly smaller than it. */
 .role-title {
   font-family: var(--font-display);
   font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-  max-width: 20ch;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.6rem, 3vw, 2.75rem);
+  max-width: 24ch;
   text-wrap: balance;
 }
 
