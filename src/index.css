@@ -250,6 +250,13 @@ main > section[id] {
   color: var(--accent-lift);
 }
 
+/* Projects flagship title ("MinerSentinel"): sized to its text column, not the viewport.
+   In Farro the word is 6.61 em wide, so 14 cqi (14% of the column) keeps it inside the column with
+   a small margin at any width. Below lg the column is the full content width and the clamp() wins. */
+.project-title {
+  font-size: min(clamp(3rem, 7vw, 6.5rem), 14cqi);
+}
+
 /* Hero entrance: same motion as the old GSAP tween (y 14 to 0, fade, 0.4 s power2.out, 40 ms
    stagger). index.html adds .hero-go when the page is revealed. The backwards fill holds each
    element at its start state through its stagger delay. Reduced-motion visitors never get the class. */

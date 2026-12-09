@@ -73,11 +73,11 @@ export default function Work() {
         className="chapter flex flex-col justify-center px-5 py-20 md:px-10 md:py-28"
       >
         <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5 [container-type:inline-size]">
             <p className="kicker mb-4">
               <b>03</b> · Projects
             </p>
-            <h2 id="work-heading" className="statement text-[clamp(3rem,7vw,6.5rem)]!">
+            <h2 id="work-heading" className="statement project-title">
               {flagship.name}
             </h2>
             <p className="mt-5 max-w-md text-lg leading-snug text-fg/90">{flagship.pitch}</p>
