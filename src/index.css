@@ -18,6 +18,7 @@
 
 :root {
   color-scheme: dark;
+  --bar-h: 4.25rem;
   --chapter-bg: #0A1020;
   --accent: #60A5FA;
   --accent-lift: #93C5FD;
@@ -155,17 +156,34 @@ a {
   justify-content: space-between;
   padding: 0.75rem 1.25rem;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-void) 80%, transparent),
-    transparent
-  );
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Set by src/lib/motion.js once the page has scrolled past ~8px. */
+.top-bar[data-scrolled] {
+  background-color: color-mix(in srgb, var(--color-void) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--color-line);
+  pointer-events: auto;
 }
 
 @media (min-width: 768px) {
+  :root {
+    --bar-h: 4.75rem;
+  }
+
   .top-bar {
     padding: 1rem 2rem;
   }
+}
+
+/* Anchor targets land below the fixed bar (Lenis and native jumps both read this). */
+main > section[id] {
+  scroll-margin-top: calc(var(--bar-h) + 1rem);
 }
 
 .top-bar a {
@@ -230,14 +248,23 @@ a {
   color: var(--accent-lift);
 }
 
-/* Hero role line: the first thing read. Smaller than .statement, larger than body. */
+/* Hero name: the page's h1 and the most prominent text in the hero. */
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+}
+
+/* Hero job title: a large subtitle under the name, clearly smaller than it. */
 .role-title {
   font-family: var(--font-display);
   font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-  max-width: 20ch;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.6rem, 3vw, 2.75rem);
+  max-width: 24ch;
   text-wrap: balance;
 }
 
@@ -427,6 +454,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .top-bar {
+    transition: none;
+  }
+
   .color-field {
     transition: none;
   }

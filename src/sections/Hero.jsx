@@ -47,8 +47,8 @@ export default function Hero({ onNavigate }) {
     >
       <div className="mx-auto grid w-full max-w-7xl items-end gap-10 lg:grid-cols-12">
         <div className="relative z-10 lg:col-span-8">
-          <div data-hero-in className="mb-6 flex items-center gap-4 lg:mb-8">
-            <picture>
+          <div data-hero-in className="flex items-center gap-4">
+            <picture className="lg:hidden">
               <source srcSet={PORTRAIT_WEBP} type="image/webp" />
               <img
                 src={PORTRAIT}
@@ -58,12 +58,14 @@ export default function Hero({ onNavigate }) {
                 className="portrait size-14 rounded-full object-cover object-top lg:hidden"
               />
             </picture>
-            <p className="text-base font-medium text-fg">{site.name}</p>
+            <h1 id="hero-title" className="hero-name text-fg">
+              {site.name}
+            </h1>
           </div>
 
-          <h1 id="hero-title" data-hero-in className="role-title text-fg">
+          <p data-hero-in className="role-title mt-3 text-fg lg:mt-4">
             {site.headline}
-          </h1>
+          </p>
 
           <p data-hero-in className="mt-4 font-display text-lg text-muted italic md:text-xl">
             {site.motto}
