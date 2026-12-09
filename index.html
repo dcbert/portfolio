@@ -38,10 +38,72 @@
     <script type="application/ld+json">
       {{jsonld}}
     </script>
+
+    <!--
+      Pre-rendered markup first paints hidden (so the hero never shows un-animated), then
+      src/sections/Hero.jsx reveals it together with the GSAP entrance. Reduced motion and
+      no-JS visitors never get the class, so they see the content immediately. The timer is
+      a safety net: if the bundle has not hydrated after 8 s the content is shown as is.
+    -->
+    <style>
+      html.js-pending #root {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      ;(function () {
+        var d = document.documentElement
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        d.classList.add('js-pending')
+        // Safety net: if the reveal script at the end of <body> never runs, show the page anyway.
+        setTimeout(function () {
+          d.classList.remove('js-pending')
+        }, 5000)
+      })()
+    </script>
+    <noscript>
+      <style>
+        #noscript-fallback {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
     {{noscript}}
+    <script>
+      // Runs once the stylesheet is applied. Reveals the pre-rendered page together with the hero
+      // entrance (see "Hero entrance" in src/index.css) once the above-the-fold fonts are ready,
+      // so text never swaps in view. No dependency on the JS bundle. Capped at 3.5 s.
+      ;(function () {
+        var d = document.documentElement
+        if (!d.classList.contains('js-pending')) return
+        var go = function () {
+          if (!d.classList.contains('js-pending')) return
+          d.classList.remove('js-pending')
+          d.classList.add('hero-go')
+        }
+        var f = document.fonts
+        if (!f || !f.load) return go()
+        var fonts = [
+          '400 1em "Instrument Serif"',
+          'italic 400 1em "Instrument Serif"',
+          '400 1em Geist',
+          '500 1em Geist',
+          '400 1em "Geist Mono"',
+        ]
+        var loaded = Promise.all(
+          fonts.map(function (x) {
+            return f.load(x, 'Aa')
+          }),
+        ).catch(function () {})
+        var cap = new Promise(function (r) {
+          setTimeout(r, 3500)
+        })
+        Promise.race([loaded, cap]).then(go)
+      })()
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

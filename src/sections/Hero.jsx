@@ -1,7 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react'
-import gsap from 'gsap'
-import { COLORS, prefersReducedMotion, wipeBg } from '@/lib/motion'
+import { COLORS, wipeBg } from '@/lib/motion'
 import { availabilityLine, profile } from '@/data/profile'
 import CvLink from '@/components/CvLink'
 
@@ -11,26 +10,8 @@ const PORTRAIT = `${BASE}${site.portrait}`
 const PORTRAIT_WEBP = `${BASE}${site.portraitWebp}`
 
 export default function Hero({ onNavigate }) {
-  const sectionRef = useRef(null)
-
   useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-
     wipeBg(COLORS.void)
-    if (prefersReducedMotion()) return
-
-    const ctx = gsap.context(() => {
-      gsap.from('[data-hero-in]', {
-        y: 14,
-        opacity: 0,
-        duration: 0.4,
-        ease: 'power2.out',
-        stagger: 0.04,
-      })
-    }, section)
-
-    return () => ctx.revert()
   }, [])
 
   const go = (hash) => (e) => {
@@ -41,13 +22,12 @@ export default function Hero({ onNavigate }) {
   return (
     <section
       id="hero"
-      ref={sectionRef}
       className="chapter flex min-h-[90dvh] items-end overflow-hidden px-5 pt-28 pb-14 md:px-10 md:pb-16"
       aria-labelledby="hero-title"
     >
       <div className="mx-auto grid w-full max-w-7xl items-end gap-10 lg:grid-cols-12">
         <div className="relative z-10 lg:col-span-8">
-          <div data-hero-in className="flex items-center gap-4">
+          <div data-hero-in style={{ '--hi': 0 }} className="flex items-center gap-4">
             <picture className="lg:hidden">
               <source srcSet={PORTRAIT_WEBP} type="image/webp" />
               <img
@@ -63,23 +43,31 @@ export default function Hero({ onNavigate }) {
             </h1>
           </div>
 
-          <p data-hero-in className="role-title mt-3 text-fg lg:mt-4">
+          <p data-hero-in style={{ '--hi': 1 }} className="role-title mt-3 text-fg lg:mt-4">
             {site.headline}
           </p>
 
-          <p data-hero-in className="mt-4 font-display text-lg text-muted italic md:text-xl">
+          <p
+            data-hero-in
+            style={{ '--hi': 2 }}
+            className="mt-4 font-display text-lg text-muted italic md:text-xl"
+          >
             {site.motto}
           </p>
 
-          <p data-hero-in className="kicker mt-6 text-accent-lift!">
+          <p data-hero-in style={{ '--hi': 3 }} className="kicker mt-6 text-accent-lift!">
             {availabilityLine()}
           </p>
 
-          <p data-hero-in className="narrow-body mt-4">
+          <p data-hero-in style={{ '--hi': 4 }} className="narrow-body mt-4">
             {site.summary}
           </p>
 
-          <div data-hero-in className="mt-8 flex flex-wrap items-center gap-3">
+          <div
+            data-hero-in
+            style={{ '--hi': 5 }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             <CvLink className="cta cta--accent">
               <Download size={16} aria-hidden="true" />
               {profile.cv.label}
@@ -116,7 +104,7 @@ export default function Hero({ onNavigate }) {
 
         <div className="relative hidden lg:col-span-4 lg:block">
           <figure className="relative">
-            <picture data-hero-in>
+            <picture data-hero-in style={{ '--hi': 6 }}>
               <source srcSet={PORTRAIT_WEBP} type="image/webp" />
               <img
                 src={PORTRAIT}

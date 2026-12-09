@@ -32,6 +32,9 @@ jobs:
         run: npx eslint .
       - name: Build
         run: npm run build
+      # Fails if the pre-rendered page in dist/index.html is empty or has lost its h1.
+      - name: Pre-render smoke test
+        run: npm run check:prerender
       # Checks every link in the built HTML and llms.txt. Links to the site's own domain are
       # remapped to the local dist/ folder, so new files (CV PDF, OG image) can be checked
       # before they are deployed. LinkedIn (HTTP 999 for bots) and x.com (blocks bots) are
