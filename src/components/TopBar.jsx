@@ -3,6 +3,7 @@ import CvLink from '@/components/CvLink'
 
 const NAV = [
   ['Experience', '#experience'],
+  ['Case studies', '#case-studies'],
   ['Projects', '#work'],
   ['Contact', '#contact'],
 ]

@@ -28,6 +28,7 @@ export const profile = {
     experienceSince: 2018,
     languages: ['it', 'en'],
     portrait: '/me.jpg',
+    ogImage: '/og.png',
   },
 
   links: {
@@ -112,6 +113,13 @@ export const profile = {
   /** Other projects, shown as an index list. */
   projects: [
     {
+      name: 'prime-directive-workflow',
+      question: 'Can one set of rules keep coding agents consistent across repos?',
+      line: 'AGENTS.md, subagents, skills and a commit hook for Claude Code, Codex, opencode, Grok Build and Hermes Agent in multi-repo workspaces. MIT, with CI and releases.',
+      tags: 'Bash · AGENTS.md · Git hooks',
+      href: 'https://github.com/dcbert/prime-directive-workflow',
+    },
+    {
       name: 'RaccBuddy',
       question: 'Can an AI remember people without the cloud?',
       line: 'A local companion with long-term memory and proactive nudges, on Telegram and WhatsApp.',
@@ -119,47 +127,101 @@ export const profile = {
       href: 'https://github.com/raccbuddy-labs/raccbuddy',
     },
     {
-      name: 'Soryn',
-      question: 'What is the GPU actually waiting on?',
-      line: 'A terminal UI that reads NVML and tells you whether to tune the software or buy hardware.',
-      tags: 'Python · NVML · VRAM · PCIe',
-      href: 'https://github.com/dcbert/soryn',
-    },
-    {
-      name: 'HyprGrok',
-      question: 'Can an AI see my focused window without me pasting it in?',
-      line: 'A glass panel for Hyprland that hands your focused window to Grok Build.',
-      tags: 'Python · QML · Hyprland',
-      href: 'https://github.com/dcbert/hyprgrok',
-    },
-    {
-      name: 'NebulaProxy',
-      question: 'How do I reach my homelab from anywhere without opening it to everyone?',
-      line: 'One dashboard for self-hosted apps, reachable only through the VPN.',
-      tags: 'FastAPI · React · Docker · Tailscale',
-      href: 'https://github.com/dcbert/NebulaProxy',
+      name: 'zed-dotnet-debugger',
+      question: 'Can I debug .NET in Zed?',
+      line: 'Debug C#, F# and VB.NET in Zed with netcoredbg over DAP. CI passes and a live Zed debug session was verified. Archived: my submission to the Zed extension registry was closed, so it is a read-only reference and not maintained.',
+      tags: 'Rust · WASM · DAP · netcoredbg',
+      href: 'https://github.com/dcbert/zed-dotnet-debugger',
+      archived: true,
     },
   ],
 
-  /** Shown as a one-line footer mention. */
+  /** Merged contributions to other people's projects. */
+  openSource: [
+    {
+      repo: 'jcass77/django-apscheduler',
+      ref: '#167',
+      line: 'Duplicate-key fix for PostgreSQL job updates: select_for_update on update and delete (2022)',
+      href: 'https://github.com/jcass77/django-apscheduler/pull/167',
+    },
+    {
+      repo: 'Comfy-Org/ComfyUI',
+      ref: '#16608',
+      line: 'Clamp Qwen Image 2.1 fp16 activations in place (2026)',
+      href: 'https://github.com/Comfy-Org/ComfyUI/pull/16608',
+    },
+    {
+      repo: 'getumbrel/umbrel-apps',
+      ref: '5 merged PRs',
+      line: 'MinerSentinel app submission and version updates (2026)',
+      href: 'https://github.com/getumbrel/umbrel-apps/tree/master/miner-sentinel',
+    },
+    {
+      repo: 'xai-org/xai-sdk-python',
+      ref: '#101',
+      line: 'Docs fix: the default API request timeout is 27 min, not 15 (2026)',
+      href: 'https://github.com/xai-org/xai-sdk-python/pull/101',
+    },
+  ],
+
+  /** Three short write-ups. Facts come from the public CV only. */
+  caseStudies: [
+    {
+      id: 'ewo',
+      title: 'Product configurator modernization',
+      context: 'ewo · Senior Software Developer · Oct 2025 — now',
+      problem:
+        'The configurator started as a prototype built by non-developers and ran on Windows VMs/IIS.',
+      approach:
+        'Refactored it into .NET + React 19 and moved it to Kubernetes on Google Cloud, with the infrastructure written as code (Pulumi). Designed a product-code model across configurator, database, ERP export and PDFs, and a relational catalog. Validated with golden-walk regression tests.',
+      result:
+        'Opening a project: 4 s → 0.9 s. A production endpoint’s median: 685 → 92 ms (20-path A/B, identical results). An index query: 1,100 → 44 ms. 279 golden-walk tests, 0 differences. Test coverage 61% → 84%.',
+      stack: ['C#', '.NET', 'React 19', 'MySQL', 'Kubernetes', 'Google Cloud', 'Pulumi', 'GitLab CI'],
+      links: [],
+    },
+    {
+      id: 'roechling',
+      title: 'Central smart-factory (IIoT) platform',
+      context: 'Röchling Automotive · Team Leader · Aug 2020 — Sep 2025',
+      problem:
+        'Production by shift, maintenance, KPIs from line to world level and Andon, across many plants, on one platform.',
+      approach:
+        'Built and ran the central platform in Django, PostgreSQL and Vue.js. Led a 4-person team (technical decisions, sprint planning, hiring), then took over infrastructure: DBA and Linux servers.',
+      result:
+        '22 plants and 400+ production lines on one system, on a ~300 GB database growing ~10 GB/month from machine-to-machine data.',
+      stack: ['Django', 'PostgreSQL', 'Vue.js', 'Linux'],
+      links: [],
+    },
+    {
+      id: 'minersentinel',
+      title: 'MinerSentinel: self-hosted ASIC fleet monitor',
+      context: 'Open source · side project',
+      problem: 'Every miner vendor exposes its data differently.',
+      approach:
+        'One device registry and canonical units across Bitaxe, Avalon, NMAxe and NerdNOS, with alerts (Telegram, Discord, ntfy, Gotify, webhook) and device controls.',
+      result: 'Published on the Umbrel App Store. 4,700+ Docker Hub pulls per service image.',
+      stack: ['Django', 'React', 'PostgreSQL', 'Docker'],
+      links: [
+        { label: 'dcbert/miner-sentinel', href: 'https://github.com/dcbert/miner-sentinel' },
+        { label: 'Umbrel App Store', href: 'https://apps.umbrel.com/app/miner-sentinel' },
+      ],
+    },
+  ],
+
+  /** One-line footer mention. */
   offTheClock: [
     {
       name: 'Doge Astronaut',
       blurb: 'digital artwork delivered to the Moon',
       href: 'https://dogeonthemoon.com',
     },
+    {
+      name: 'Il Plebiscito della Mosca',
+      blurb: 'satire: fruit flies vote on Italian parliamentary motions',
+      href: 'https://dcbert.github.io/plebiscito-della-mosca/',
+      repo: 'https://github.com/dcbert/plebiscito-della-mosca',
+    },
   ],
-
-  /** Still has its own section in P0; moves into offTheClock in the next PR. */
-  fly: {
-    name: 'Il Plebiscito della Mosca',
-    subtitle: 'The Fly’s Plebiscite',
-    blurb:
-      'Eight fruit flies vote on real Italian parliamentary motions, using a 2,781-neuron cut of a public connectome. The fly never reads the bill.',
-    liveUrl: 'https://dcbert.github.io/plebiscito-della-mosca/',
-    repoUrl: 'https://github.com/dcbert/plebiscito-della-mosca',
-    repoLabel: 'dcbert/plebiscito-della-mosca',
-  },
 }
 
 /** Helpers shared by the React app and the Node build plugin. */

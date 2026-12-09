@@ -25,6 +25,8 @@ export function profilePlugin({ goatcounterEnv = '' } = {}) {
     keywords: escapeHtml(site.keywords),
     url: `${site.url}/`,
     portraitUrl: `${site.url}${site.portrait}`,
+    ogImageUrl: `${site.url}${site.ogImage}`,
+    ogImageAlt: `${site.name}: ${site.headline}`,
     jsonld: renderJsonLd(),
     noscript: renderNoscript(),
   })

@@ -21,7 +21,7 @@ src/
   index.css            # design tokens, layout, typography
   lib/motion.js        # Lenis + ScrollTrigger setup, reduced-motion
   components/          # TopBar, ProgressRail, SkipLink, CvLink
-  sections/            # Hero → Experience → Work → SideFun → HowIWork → Manifest → Contact
+  sections/            # Hero → Experience → CaseStudies → Work → OpenSource → HowIWork → Manifest → Contact
   visuals/             # project visuals (e.g. MinerDashboard)
   data/profile.js      # single source of truth: name, headline, links, experience, projects
 scripts/               # Vite plugin that builds meta tags, JSON-LD, <noscript> and llms.txt

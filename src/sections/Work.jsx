@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ArrowUpRight, Box } from 'lucide-react'
 import gsap from 'gsap'
 import MinerDashboard from '@/visuals/MinerDashboard'
-import { COLORS, pinTravel, prefersReducedMotion, wipeBg } from '@/lib/motion'
+import { COLORS, prefersReducedMotion, wipeBg } from '@/lib/motion'
 import { profile } from '@/data/profile'
 
 const { flagship, projects } = profile
@@ -17,29 +17,27 @@ export default function Work() {
     if (!feature || !index || prefersReducedMotion()) return
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
+      gsap.to({}, {
         scrollTrigger: {
           trigger: feature,
-          start: 'top top',
-          end: pinTravel('+=60%', '+=40%'),
-          pin: true,
-          scrub: 0.6,
-          anticipatePin: 1,
+          start: 'top 60%',
+          end: 'bottom 40%',
           onEnter: () => wipeBg(COLORS.charcoal),
           onEnterBack: () => wipeBg(COLORS.charcoal),
           onLeaveBack: () => wipeBg(COLORS.void),
         },
       })
 
-      tl.fromTo('[data-ms-title]', { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1 }, 0)
-        .fromTo('[data-ms-dash]', { y: 80, opacity: 0, rotate: 1.5 }, { y: 0, opacity: 1, rotate: 0, duration: 1.2 }, 0.2)
-        .fromTo(
-          '[data-ms-fact]',
-          { x: -20, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.5, stagger: 0.25 },
-          0.8,
-        )
-        .to({}, { duration: 0.6 })
+      gsap.fromTo(
+        '[data-ms-dash]',
+        { y: 60, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: feature, start: 'top 80%', end: 'top 30%', scrub: 0.5 },
+        },
+      )
 
       gsap.utils.toArray('[data-row]', index).forEach((row) => {
         gsap.fromTo(
@@ -72,21 +70,21 @@ export default function Work() {
     <section id="work" aria-labelledby="work-heading">
       <div
         ref={featureRef}
-        className="chapter flex min-h-dvh flex-col justify-center px-5 py-20 md:px-10"
+        className="chapter flex flex-col justify-center px-5 py-20 md:px-10 md:py-28"
       >
         <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <p className="kicker mb-4">
-              <b>02</b> · Flagship
+              <b>03</b> · Projects
             </p>
-            <h2 id="work-heading" data-ms-title className="statement text-[clamp(3rem,7vw,6.5rem)]!">
+            <h2 id="work-heading" className="statement text-[clamp(3rem,7vw,6.5rem)]!">
               {flagship.name}
             </h2>
             <p className="mt-5 max-w-md text-lg leading-snug text-fg/90">{flagship.pitch}</p>
 
             <ul className="mt-7 space-y-2.5">
               {flagship.facts.map(([k, v]) => (
-                <li key={k} data-ms-fact className="grid grid-cols-[7.5rem_1fr] gap-3 text-sm">
+                <li key={k} className="grid grid-cols-[7.5rem_1fr] gap-3 text-sm">
                   <span className="text-fg">{k}</span>
                   <span className="text-muted">{v}</span>
                 </li>
@@ -121,7 +119,7 @@ export default function Work() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <p className="kicker mb-4">
-                <b>03</b> · Also running
+                More projects
               </p>
               <h3 className="font-display text-4xl leading-none md:text-5xl">
                 Each one started <em className="text-accent-lift">with a question.</em>
@@ -151,6 +149,11 @@ export default function Work() {
                     {p.line}
                   </span>
                   <span className="col-start-2 col-end-4 font-mono text-[0.7rem] text-muted">
+                    {p.archived && (
+                      <span className="mr-2 rounded-full border border-line px-2 py-0.5 text-muted">
+                        Archived
+                      </span>
+                    )}
                     {p.tags}
                   </span>
                 </a>

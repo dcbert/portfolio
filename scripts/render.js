@@ -59,6 +59,15 @@ export function renderNoscript() {
         `<li><strong>${escapeHtml(e.title)}</strong>, ${escapeHtml(e.company)} (${escapeHtml(e.place)}), ${escapeHtml(e.when)}</li>`,
     )
     .join('\n        ')
+  const cases = profile.caseStudies
+    .map((c) => `<li><strong>${escapeHtml(c.title)}</strong> (${escapeHtml(c.context)}). ${escapeHtml(c.result)}</li>`)
+    .join('\n        ')
+  const projects = [
+    { name: profile.flagship.name, href: profile.flagship.repo },
+    ...profile.projects,
+  ]
+    .map((p) => `<li><a href="${escapeHtml(p.href)}">${escapeHtml(p.name)}</a></li>`)
+    .join('\n        ')
   const path = cvUrl()
   const cv = path
     ? `\n        <p><a href="${escapeHtml(path)}">${escapeHtml(profile.cv.label)}</a></p>`
@@ -72,6 +81,14 @@ export function renderNoscript() {
         <h2>Experience</h2>
         <ul>
         ${roles}
+        </ul>
+        <h2>Case studies</h2>
+        <ul>
+        ${cases}
+        </ul>
+        <h2>Projects</h2>
+        <ul>
+        ${projects}
         </ul>${cv}
         <p><a href="${escapeHtml(links.linkedin)}">LinkedIn</a> · <a href="${escapeHtml(links.github)}">GitHub</a> · <a href="mailto:${escapeHtml(links.email)}">${escapeHtml(links.email)}</a></p>
       </main>
@@ -98,14 +115,29 @@ export function renderLlms() {
     for (const b of e.bullets) out.push(`- ${b}`)
     if (e.bullets.length) out.push('')
   }
+  out.push('## Case studies')
+  out.push('')
+  for (const c of profile.caseStudies) {
+    out.push(`### ${c.title} (${c.context})`)
+    out.push('')
+    out.push(`- Problem: ${c.problem}`)
+    out.push(`- Approach: ${c.approach}`)
+    out.push(`- Result: ${c.result}`)
+    out.push(`- Stack: ${c.stack.join(', ')}`)
+    for (const l of c.links) out.push(`- ${l.label}: ${l.href}`)
+    out.push('')
+  }
   const f = profile.flagship
-  out.push('## Flagship project')
+  out.push('## Projects')
   out.push('')
-  out.push(`- **${f.name}**: ${f.summary} ${f.repo}`)
+  out.push(`- **${f.name}** (flagship): ${f.summary} ${f.repo}`)
+  if (f.umbrel) out.push(`  - Umbrel App Store: ${f.umbrel}`)
+  for (const p of profile.projects)
+    out.push(`- **${p.name}**${p.archived ? ' (archived)' : ''}: ${p.line} ${p.href}`)
   out.push('')
-  out.push('## Other projects')
+  out.push('## Open source contributions')
   out.push('')
-  for (const p of profile.projects) out.push(`- **${p.name}**: ${p.line} ${p.href}`)
+  for (const o of profile.openSource) out.push(`- ${o.repo} ${o.ref}: ${o.line}. ${o.href}`)
   out.push('')
   out.push('## Contact')
   out.push('')
@@ -118,8 +150,10 @@ export function renderLlms() {
   out.push('')
   out.push('## Off the clock')
   out.push('')
-  for (const o of profile.offTheClock) out.push(`- ${o.name}: ${o.blurb}. ${o.href}`)
-  out.push(`- ${profile.fly.name}: ${profile.fly.blurb} ${profile.fly.liveUrl}`)
+  for (const o of profile.offTheClock) {
+    out.push(`- ${o.name}: ${o.blurb}. ${o.href}`)
+    if (o.repo) out.push(`  - Source: ${o.repo}`)
+  }
   out.push('')
   return out.join('\n')
 }

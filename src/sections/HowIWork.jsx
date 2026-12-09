@@ -19,9 +19,6 @@ const SOURCES = {
   fercam: { label: 'FERCAM', href: '#experience' },
   miner: { label: 'MinerSentinel', href: 'https://github.com/dcbert/miner-sentinel' },
   racc: { label: 'RaccBuddy', href: 'https://github.com/raccbuddy-labs/raccbuddy' },
-  soryn: { label: 'Soryn', href: 'https://github.com/dcbert/soryn' },
-  hypr: { label: 'HyprGrok', href: 'https://github.com/dcbert/hyprgrok' },
-  nebula: { label: 'NebulaProxy', href: 'https://github.com/dcbert/NebulaProxy' },
 }
 
 const SKILLS = [
@@ -36,7 +33,7 @@ const SKILLS = [
       {
         name: 'React',
         proof: 'Configurator front ends at work, and the dashboards of my own tools.',
-        seen: ['ewo', 'miner', 'nebula'],
+        seen: ['ewo', 'miner'],
       },
       {
         name: 'MySQL · PostgreSQL',
@@ -69,24 +66,19 @@ const SKILLS = [
     group: 'Own tools',
     items: [
       {
-        name: 'Python · Django · FastAPI',
-        proof: 'The backends of my side projects: Django REST behind MinerSentinel, FastAPI behind NebulaProxy.',
-        seen: ['miner', 'nebula', 'racc'],
+        name: 'Python · Django',
+        proof: 'Röchling’s central platform, and the Django REST backend of MinerSentinel.',
+        seen: ['roechling', 'miner'],
       },
       {
         name: 'Docker',
         proof: 'The self-hosted projects ship as a compose file, so they run the same on a NAS as on my desk.',
-        seen: ['miner', 'racc', 'nebula'],
+        seen: ['miner', 'racc'],
       },
       {
         name: 'LangGraph · Ollama · pgvector',
         proof: 'RaccBuddy’s agent graph, local models and long-term memory, with no cloud required.',
         seen: ['racc'],
-      },
-      {
-        name: 'NVIDIA / NVML',
-        proof: 'Soryn reads GPU load, VRAM and PCIe traffic straight from NVML instead of parsing nvidia-smi.',
-        seen: ['soryn'],
       },
     ],
   },
@@ -94,19 +86,9 @@ const SKILLS = [
     group: 'Linux & self-hosting',
     items: [
       {
-        name: 'Arch + Hyprland',
-        proof: 'My daily desktop. HyprGrok is built for it and ships as an Arch package.',
-        seen: ['hypr'],
-      },
-      {
         name: 'Umbrel',
         proof: 'MinerSentinel is packaged for Umbrel and listed in its App Store.',
         seen: ['miner'],
-      },
-      {
-        name: 'Tailscale · homelab',
-        proof: 'NebulaProxy keeps homelab apps reachable only from inside the VPN.',
-        seen: ['nebula'],
       },
     ],
   },
