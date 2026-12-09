@@ -22,10 +22,13 @@ export default function Contact() {
 
         <a
           href={`mailto:${links.email}`}
-          className="group mt-10 inline-flex break-all min-h-11 items-center gap-3 border-b border-line pb-2 font-display text-3xl transition-colors hover:border-accent hover:text-accent-lift md:text-5xl"
+          className="contact-email group mt-10 inline-flex min-h-11 items-center gap-3 border-b border-line pb-2 font-display text-3xl transition-colors hover:border-accent hover:text-accent-lift md:text-5xl"
         >
           <Mail size={28} strokeWidth={1.5} aria-hidden="true" />
-          {links.email}
+          <span className="email-text">
+            <span>{links.email.slice(0, links.email.indexOf('@') + 1)}</span>
+            <span>{links.email.slice(links.email.indexOf('@') + 1)}</span>
+          </span>
         </a>
 
         <div className="mt-8">
