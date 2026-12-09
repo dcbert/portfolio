@@ -7,6 +7,7 @@
 import { goatcounterCode, profile } from '../src/data/profile.js'
 import {
   escapeHtml,
+  injectRoot,
   pageTitle,
   renderJsonLd,
   renderLlms,
@@ -14,6 +15,40 @@ import {
 } from './render.js'
 
 const { site } = profile
+
+/** Fonts used above the fold: preloaded so they arrive with the CSS instead of swapping in. */
+const PRELOAD_FONTS =
+  /(instrument-serif-latin-400-(normal|italic)|geist-latin-(400|500)-normal|geist-mono-latin-400-normal)-[\w-]+\.woff2$/
+
+/** Dev: pre-render <App /> into the page the same way scripts/prerender.mjs does for builds. */
+function prerenderPlugin() {
+  return {
+    name: 'profile-prerender',
+    transformIndexHtml: {
+      order: 'post',
+      async handler(html, ctx) {
+        if (ctx.server) {
+          const { render } = await ctx.server.ssrLoadModule('/src/entry-server.jsx')
+          return injectRoot(html, render())
+        }
+        const tags = Object.keys(ctx.bundle ?? {})
+          .filter((file) => PRELOAD_FONTS.test(file))
+          .map((file) => ({
+            tag: 'link',
+            attrs: {
+              rel: 'preload',
+              as: 'font',
+              type: 'font/woff2',
+              crossorigin: '',
+              href: `/${file}`,
+            },
+            injectTo: 'head-prepend',
+          }))
+        return { html, tags }
+      },
+    },
+  }
+}
 
 export function profilePlugin({ goatcounterEnv = '' } = {}) {
   const code = goatcounterCode(goatcounterEnv)
@@ -31,7 +66,7 @@ export function profilePlugin({ goatcounterEnv = '' } = {}) {
     noscript: renderNoscript(),
   })
 
-  return {
+  const profileData = {
     name: 'profile-data',
 
     transformIndexHtml: {
@@ -71,4 +106,6 @@ export function profilePlugin({ goatcounterEnv = '' } = {}) {
       })
     },
   }
+
+  return [profileData, prerenderPlugin()]
 }

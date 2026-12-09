@@ -248,6 +248,21 @@ main > section[id] {
   color: var(--accent-lift);
 }
 
+/* Hero entrance: same motion as the old GSAP tween (y 14 to 0, fade, 0.4 s power2.out, 40 ms
+   stagger). index.html adds .hero-go when the page is revealed. The backwards fill holds each
+   element at its start state through its stagger delay. Reduced-motion visitors never get the class. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.hero-go [data-hero-in] {
+  animation: hero-in 0.4s cubic-bezier(0.5, 1, 0.89, 1) backwards;
+  animation-delay: calc(var(--hi, 0) * 40ms);
+}
+
 /* Hero name: the page's h1 and the most prominent text in the hero. */
 .hero-name {
   font-family: var(--font-display);

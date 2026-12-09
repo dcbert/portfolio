@@ -53,7 +53,8 @@ export default function Contact() {
             </a>
           </div>
           <span>
-            Trentino-Alto Adige, Italy · © {new Date().getFullYear()} {profile.site.name}
+            Trentino-Alto Adige, Italy · ©{' '}
+            <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.site.name}
           </span>
         </div>
 

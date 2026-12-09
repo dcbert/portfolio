@@ -73,7 +73,7 @@ export function renderNoscript() {
     ? `\n        <p><a href="${escapeHtml(path)}">${escapeHtml(profile.cv.label)}</a></p>`
     : ''
   return `<noscript>
-      <main style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#E6EAF2">
+      <main id="noscript-fallback" style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#E6EAF2">
         <h1>${escapeHtml(site.name)}</h1>
         <p><strong>${escapeHtml(site.headline)}</strong></p>
         <p>${escapeHtml(availabilityLine())}</p>
@@ -156,4 +156,12 @@ export function renderLlms() {
   }
   out.push('')
   return out.join('\n')
+}
+
+const ROOT = '<div id="root"></div>'
+
+/** Puts server-rendered markup into the empty root of the built or dev index.html. */
+export function injectRoot(html, markup) {
+  if (!html.includes(ROOT)) throw new Error(`index.html: ${ROOT} not found (already pre-rendered?)`)
+  return html.replace(ROOT, () => `<div id="root">${markup}</div>`)
 }
