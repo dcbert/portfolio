@@ -1,10 +1,10 @@
-# Davide Bert — Senior software developer, Trento
+# Davide Bert — Senior Full-Stack Software Engineer — Cloud-Native Platforms
 
 > I learn how things work by building them.
 
 ## About
 
-Davide Bert is a senior software developer in Trentino-Alto Adige, Italy. Since Oct 2025 at ewo (Cortaccia): product configurators in C#/.NET and React on MySQL, Kubernetes on GCP via Pulumi. 2020–2025 at Röchling Automotive (Laives): grew from specialist to Team Leader, Smart Factory Systems, on an IIoT platform across 22 plants and 400+ production lines. Started in 2017 as a junior .NET developer at Fercam.
+Davide Bert is a senior full-stack software engineer in Trentino-Alto Adige, Italy, with 8+ years of experience (since 2018). Since Oct 2025 at ewo (Cortaccia): Senior Software Developer on product configurators in C#/.NET and React, moved to Kubernetes on Google Cloud via Pulumi. Aug 2020 – Sep 2025 at Röchling Automotive (Laives): grew from specialist to Team Leader, Smart Factory Applications, on an IIoT platform across 22 plants and 400+ production lines; led a 4-person team. Feb 2018 – Jul 2020 at FERCAM (Bolzano): intern, then Junior .NET developer.
 
 ## Flagship
 
@@ -19,11 +19,15 @@ Davide Bert is a senior software developer in Trentino-Alto Adige, Italy. Since 
 
 ## Side fun
 
-- **Doge Astronaut**: Digital artwork delivered to the Moon. https://dogeonthemoon.com
 - **Il Plebiscito della Mosca**: Fruit flies vote on Italian parliamentary motions. https://dcbert.github.io/plebiscito-della-mosca/
 
 ## Contact
 
 - Email: dc.bert@outlook.com
 - GitHub: https://github.com/dcbert
+- LinkedIn: https://www.linkedin.com/in/davide-bert/
 - X: https://x.com/bertdev
+
+## Off the clock
+
+- Doge Astronaut: digital artwork delivered to the Moon. https://dogeonthemoon.com

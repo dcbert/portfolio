@@ -1,23 +1,22 @@
 const ROLES = [
   {
-    when: '2025 — now',
+    when: 'Oct 2025 — now',
     title: 'Senior Software Developer',
-    place: 'ewo · Cortaccia',
+    place: 'ewo · Cortaccia (BZ)',
     detail:
-      'Building the product configurators that sales and production use to turn a lighting order into a buildable spec — C# / .NET and React, on Kubernetes in GCP.',
+      'Product configurator refactored into .NET + React 19 and moved from Windows VMs/IIS to Kubernetes on Google Cloud.',
   },
   {
-    when: '2020 — 2025',
-    title: 'Team Leader, Smart Factory Systems',
-    place: 'Röchling Automotive · Laives',
+    when: 'Aug 2020 — Sep 2025',
+    title: 'Team Leader, Smart Factory Applications',
+    place: 'Röchling Automotive · Laives (BZ)',
     detail:
-      'Started as a specialist, ended up leading the team behind the IIoT platform: 22 manufacturing plants, 400+ production lines.',
+      'Built and ran the central IIoT platform for 22 plants and 400+ production lines (Django, PostgreSQL, Vue.js); led a 4-person team.',
   },
   {
-    when: '2017',
-    title: 'Software Developer',
-    place: 'Fercam · logistics',
-    detail: 'Junior .NET developer. Where it started.',
+    when: 'Feb 2018 — Jul 2020',
+    title: 'Software Developer (intern, then Junior .NET developer)',
+    place: 'FERCAM · Bolzano',
   },
 ]
 
@@ -34,11 +33,8 @@ export default function Experience() {
             <b>01</b> · Paid work
           </p>
           <h2 id="experience-heading" className="font-display text-4xl leading-none md:text-5xl">
-            Day jobs
+            Experience
           </h2>
-          <p className="narrow-body mt-5">
-            Where someone else paid for the learning curve.
-          </p>
         </div>
 
         <ol className="lg:col-span-8">
@@ -48,7 +44,7 @@ export default function Experience() {
               <div>
                 <p className="font-display text-2xl leading-tight md:text-3xl">{r.title}</p>
                 <p className="mt-1 text-sm text-accent-lift">{r.place}</p>
-                <p className="mt-3 max-w-xl text-[0.95rem] text-muted">{r.detail}</p>
+                {r.detail && <p className="mt-3 max-w-xl text-[0.95rem] text-muted">{r.detail}</p>}
               </div>
             </li>
           ))}

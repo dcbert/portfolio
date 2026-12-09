@@ -3,13 +3,6 @@ import { ArrowUpRight } from 'lucide-react'
 import gsap from 'gsap'
 import { COLORS, prefersReducedMotion, wipeBg } from '@/lib/motion'
 
-const MISSION = [
-  ['Launch', 'Falcon 9 · LC-39A · 15 Jan 2025'],
-  ['Mission', 'Firefly Blue Ghost 1 · NASA CLPS · Copernic Space Moon Mission I'],
-  ['Landing', 'Mare Crisium · 2 Mar 2025'],
-  ['Edition', '1 of 1 · Real World Space Asset'],
-]
-
 export default function SideFun() {
   const sectionRef = useRef(null)
 
@@ -62,35 +55,7 @@ export default function SideFun() {
           Off the clock
         </h2>
 
-        <article data-side className="relative mt-14 grid gap-10 border-t border-line pt-10 lg:grid-cols-12">
-          <div className="relative lg:col-span-6">
-            <p className="kicker">Digital artwork · 2023</p>
-            <h3 className="font-display mt-3 text-5xl leading-none md:text-7xl">Doge Astronaut</h3>
-            <p className="mt-5 max-w-md text-lg text-fg/90">
-              The first internet meme physically delivered to the Moon.
-            </p>
-            <a
-              href="https://dogeonthemoon.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cta mt-7"
-            >
-              dogeonthemoon.com
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-
-          <dl className="relative self-end lg:col-span-5 lg:col-start-8">
-            {MISSION.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[6rem_1fr] gap-3 border-t border-line py-3 text-sm">
-                <dt className="kicker">{k}</dt>
-                <dd className="m-0 text-fg/85">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </article>
-
-        <article data-side className="relative mt-16 grid gap-6 border-t border-line pt-10 lg:grid-cols-12">
+        <article data-side className="relative mt-14 grid gap-6 border-t border-line pt-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="kicker">Satire · with units</p>
             <h3 className="font-display mt-3 text-4xl leading-none md:text-5xl">

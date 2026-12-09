@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowDown, Github } from 'lucide-react'
+import { ArrowDown, Github, Linkedin } from 'lucide-react'
 import gsap from 'gsap'
 import { COLORS, pinTravel, prefersReducedMotion, wipeBg } from '@/lib/motion'
 
@@ -71,7 +71,7 @@ export default function Hero({ onNavigate }) {
               <h1 id="hero-name" className="text-base font-medium text-fg">
                 Davide Bert
               </h1>
-              <p className="kicker mt-1">Senior software developer · Trento</p>
+              <p className="kicker mt-1">Senior Full-Stack Software Engineer — Cloud-Native Platforms</p>
             </div>
           </div>
 
@@ -80,8 +80,10 @@ export default function Hero({ onNavigate }) {
           </p>
 
           <p data-hero-in className="narrow-body mt-6 md:mt-8">
-            Factory lines, Bitcoin miners, GPUs under load and, once, a fruit fly’s brain voting in
-            parliament. This site is the trail of what that habit has produced.
+            I build and run web platforms end to end: C#/.NET and React front ends, Python/Django
+            back ends, PostgreSQL, and Kubernetes on Google Cloud. At ewo I moved a product
+            configurator from Windows VMs/IIS to Kubernetes; before that I led a 4-person team on
+            Röchling Automotive’s IIoT platform across 22 plants.
           </p>
 
           <div data-hero-in className="mt-8 flex flex-wrap items-center gap-3">
@@ -101,6 +103,15 @@ export default function Hero({ onNavigate }) {
             >
               <Github size={16} aria-hidden="true" />
               GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/davide-bert/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="quiet-link px-2"
+            >
+              <Linkedin size={16} aria-hidden="true" />
+              LinkedIn
             </a>
             <a
               href="https://x.com/bertdev"
@@ -125,7 +136,7 @@ export default function Hero({ onNavigate }) {
             />
             <figcaption className="kicker mt-3 flex justify-between">
               <span>Trento, IT</span>
-              <span>Since 2017</span>
+              <span>Since 2018</span>
             </figcaption>
           </figure>
         </div>

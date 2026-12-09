@@ -1,8 +1,8 @@
 # Davide Bert — Portfolio
 
-Single-page site for a senior software developer in Trentino-Alto Adige. Theme: systems that stay on your hardware — self-hosted tools, IIoT, and local AI.
+Single-page site for a senior full-stack software engineer in Trentino-Alto Adige. Theme: systems that stay on your hardware — self-hosted tools, IIoT, and local AI.
 
-**Live:** [dcbert.github.io/portfolio](https://dcbert.github.io/portfolio/)
+**Live:** [www.davidebert.it](https://www.davidebert.it/)
 
 ## Stack
 
@@ -11,7 +11,7 @@ Single-page site for a senior software developer in Trentino-Alto Adige. Theme: 
 - **GSAP ScrollTrigger** + **Lenis** for scroll and section motion
 - **lucide-react** for icons
 
-Path alias: `@/` → `src/`. Vite `base` is `/portfolio` for GitHub Pages.
+Path alias: `@/` → `src/`. Vite uses the default `base` of `/`; the site is served from the root of the custom domain `www.davidebert.it`.
 
 ## Structure
 

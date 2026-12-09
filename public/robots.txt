@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dcbert.github.io/portfolio/sitemap.xml
+Sitemap: https://www.davidebert.it/sitemap.xml
