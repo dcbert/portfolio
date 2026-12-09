@@ -11,8 +11,8 @@
   --color-accent-lift: #93C5FD;
   --color-blue-field: #0E2348;
   --color-line: rgba(186, 208, 240, 0.14);
-  --font-display: 'Schibsted Grotesk', system-ui, sans-serif;
-  --font-body: 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-display: 'Farro', system-ui, sans-serif;
+  --font-body: 'Farro', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
@@ -49,6 +49,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  /* Farro has no italic: never fake one. The <em> accents keep their colour instead. */
+  font-synthesis: none;
 }
 
 #root {
@@ -244,7 +246,7 @@ main > section[id] {
 }
 
 .statement em {
-  font-style: italic;
+  font-style: normal;
   color: var(--accent-lift);
 }
 

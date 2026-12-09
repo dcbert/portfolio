@@ -18,7 +18,7 @@ const { site } = profile
 
 /** Fonts used above the fold: preloaded so they arrive with the CSS instead of swapping in. */
 const PRELOAD_FONTS =
-  /(schibsted-grotesk-latin-(400-(normal|italic)|500-normal)|ibm-plex-mono-latin-400-normal)-[\w-]+\.woff2$/
+  /(farro-latin-(400|500)-normal|ibm-plex-mono-latin-400-normal)-[\w-]+\.woff2$/
 
 /** Dev: pre-render <App /> into the page the same way scripts/prerender.mjs does for builds. */
 function prerenderPlugin() {
