@@ -10,6 +10,7 @@ Single-page site for a senior full-stack software engineer in Trentino-Alto Adig
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
 - **GSAP ScrollTrigger** + **Lenis** for scroll and section motion
 - **lucide-react** for icons
+- Fonts (Instrument Serif, Geist, Geist Mono) are self-hosted through `@fontsource`; no third-party requests
 
 Path alias: `@/` → `src/`. Vite uses the default `base` of `/`; the site is served from the root of the custom domain `www.davidebert.it`.
 
@@ -26,7 +27,7 @@ src/
   data/profile.js      # single source of truth: name, headline, links, experience, projects
 scripts/               # Vite plugin that builds meta tags, JSON-LD, <noscript> and llms.txt
 public/
-  me.jpg, Davide_Bert_CV_public.pdf, sitemap.xml, robots.txt
+  me.jpg + me.webp, og.png, Davide_Bert_CV_public.pdf, 404.html, sitemap.xml, robots.txt
 ```
 
 ## Content

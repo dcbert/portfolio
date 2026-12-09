@@ -5,8 +5,10 @@ import { COLORS, prefersReducedMotion, wipeBg } from '@/lib/motion'
 import { availabilityLine, profile } from '@/data/profile'
 import CvLink from '@/components/CvLink'
 
-const PORTRAIT = `${import.meta.env.BASE_URL.replace(/\/$/, '')}${profile.site.portrait}`
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 const { site, links } = profile
+const PORTRAIT = `${BASE}${site.portrait}`
+const PORTRAIT_WEBP = `${BASE}${site.portraitWebp}`
 
 export default function Hero({ onNavigate }) {
   const sectionRef = useRef(null)
@@ -20,11 +22,11 @@ export default function Hero({ onNavigate }) {
 
     const ctx = gsap.context(() => {
       gsap.from('[data-hero-in]', {
-        y: 28,
+        y: 14,
         opacity: 0,
-        duration: 1.1,
-        ease: 'power3.out',
-        stagger: 0.08,
+        duration: 0.4,
+        ease: 'power2.out',
+        stagger: 0.04,
       })
     }, section)
 
@@ -46,13 +48,16 @@ export default function Hero({ onNavigate }) {
       <div className="mx-auto grid w-full max-w-7xl items-end gap-10 lg:grid-cols-12">
         <div className="relative z-10 lg:col-span-8">
           <div data-hero-in className="mb-6 flex items-center gap-4 lg:mb-8">
-            <img
-              src={PORTRAIT}
-              alt=""
-              width="56"
-              height="56"
-              className="portrait size-14 rounded-full object-cover object-top lg:hidden"
-            />
+            <picture>
+              <source srcSet={PORTRAIT_WEBP} type="image/webp" />
+              <img
+                src={PORTRAIT}
+                alt=""
+                width="56"
+                height="56"
+                className="portrait size-14 rounded-full object-cover object-top lg:hidden"
+              />
+            </picture>
             <p className="text-base font-medium text-fg">{site.name}</p>
           </div>
 
@@ -109,14 +114,17 @@ export default function Hero({ onNavigate }) {
 
         <div className="relative hidden lg:col-span-4 lg:block">
           <figure className="relative">
-            <img
-              data-hero-in
-              src={PORTRAIT}
-              alt={site.name}
-              width="400"
-              height="600"
-              className="portrait aspect-[4/5] w-full rounded-[14px] object-cover object-top"
-            />
+            <picture data-hero-in>
+              <source srcSet={PORTRAIT_WEBP} type="image/webp" />
+              <img
+                src={PORTRAIT}
+                alt={site.name}
+                width="400"
+                height="600"
+                fetchPriority="high"
+                className="portrait aspect-[4/5] w-full rounded-[14px] object-cover object-top"
+              />
+            </picture>
             <figcaption className="kicker mt-3 flex justify-between">
               <span>Trento, IT</span>
               <span>Since {site.experienceSince}</span>

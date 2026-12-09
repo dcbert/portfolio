@@ -114,7 +114,7 @@ export default function Work() {
         </div>
       </div>
 
-      <div ref={indexRef} className="chapter px-5 py-24 md:px-10 md:py-32">
+      <div ref={indexRef} className="chapter px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
@@ -148,7 +148,7 @@ export default function Work() {
                   <span className="col-start-2 col-end-4 mt-1 max-w-xl text-[0.95rem] text-fg/75">
                     {p.line}
                   </span>
-                  <span className="col-start-2 col-end-4 font-mono text-[0.7rem] text-muted">
+                  <span className="col-start-2 col-end-4 font-mono text-[0.75rem] text-muted">
                     {p.archived && (
                       <span className="mr-2 rounded-full border border-line px-2 py-0.5 text-muted">
                         Archived

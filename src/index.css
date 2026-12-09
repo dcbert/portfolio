@@ -17,6 +17,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --chapter-bg: #07070a;
   --accent: #c4783a;
   --accent-lift: #db9558;
@@ -249,7 +250,7 @@ a {
 
 .kicker {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
@@ -318,7 +319,7 @@ a {
   border-radius: 999px;
   color: var(--accent-lift);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
 
@@ -411,7 +412,7 @@ a {
 
 .skill-group h3 {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -437,5 +438,67 @@ a {
   .index-row__name,
   .index-row__arrow {
     transition: none;
+  }
+}
+
+/* Print (recruiters print to PDF): light page, no chrome, no animation leftovers, URLs spelled out. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .top-bar,
+  .progress-rail,
+  .color-field,
+  .skip-link,
+  noscript {
+    display: none !important;
+  }
+
+  #hero {
+    min-height: 0 !important;
+  }
+
+  .chapter {
+    padding-block: 1.5rem !important;
+    break-inside: avoid-page;
+  }
+
+  article,
+  li {
+    break-inside: avoid;
+  }
+
+  a[href^='http']::after,
+  a[href^='mailto:']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
+
+  a[href^='mailto:']::after {
+    content: '';
+  }
+
+  .cta,
+  .top-bar__cv {
+    border: 1px solid #000 !important;
+  }
+
+  svg {
+    display: none !important;
   }
 }

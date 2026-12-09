@@ -50,7 +50,7 @@ export default function Manifest() {
     <section
       id="manifest"
       ref={sectionRef}
-      className="chapter overflow-hidden px-5 py-24 md:px-10 md:py-32"
+      className="chapter overflow-hidden px-5 py-16 md:px-10 md:py-24"
       aria-labelledby="manifest-heading"
     >
       <div className="mx-auto w-full max-w-7xl">
@@ -60,7 +60,7 @@ export default function Manifest() {
 
         <div className="space-y-1 md:space-y-2">
           {LINES.map((line, i) => (
-            <p key={i} data-line className="statement will-change-transform">
+            <p key={i} data-line className="statement text-[clamp(2.4rem,5.5vw,5.5rem)]! will-change-transform">
               {line}
             </p>
           ))}

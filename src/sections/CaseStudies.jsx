@@ -67,7 +67,7 @@ export default function CaseStudies() {
                   {c.stack.map((t) => (
                     <li
                       key={t}
-                      className="rounded-full border border-line px-2.5 py-1 font-mono text-[0.68rem] text-muted"
+                      className="rounded-full border border-line px-2.5 py-1 font-mono text-[0.75rem] text-muted"
                     >
                       {t}
                     </li>

@@ -8,15 +8,6 @@ export function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-/** Narrow viewports: shorter pin travel, still Lenis + color wipes. */
-export function isCompactViewport() {
-  return window.matchMedia('(max-width: 639px)').matches
-}
-
-export function pinTravel(desktop, mobile) {
-  return isCompactViewport() ? mobile : desktop
-}
-
 /**
  * Single scroll authority: GSAP ticker drives Lenis; ScrollTrigger updates on Lenis scroll.
  */

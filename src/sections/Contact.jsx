@@ -18,6 +18,7 @@ export default function Contact() {
         <p className="narrow-body mt-6">
           A system, a protocol, a machine that won’t talk to anything else. Write to me.
         </p>
+        <p className="mt-3 max-w-xl text-base text-fg">{profile.site.contactLine}</p>
 
         <a
           href={`mailto:${links.email}`}

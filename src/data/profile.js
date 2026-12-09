@@ -27,7 +27,9 @@ export const profile = {
     availability: ['Open to remote roles (EU/US overlap)', 'Open to US relocation'],
     experienceSince: 2018,
     languages: ['it', 'en'],
+    contactLine: 'Open to senior full-stack roles: remote (EU/US overlap) or US relocation.',
     portrait: '/me.jpg',
+    portraitWebp: '/me.webp',
     ogImage: '/og.png',
   },
 
