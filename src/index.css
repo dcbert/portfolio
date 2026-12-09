@@ -11,9 +11,9 @@
   --color-accent-lift: #93C5FD;
   --color-blue-field: #0E2348;
   --color-line: rgba(186, 208, 240, 0.14);
-  --font-display: 'Instrument Serif', 'Times New Roman', serif;
-  --font-body: 'Geist', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: 'Farro', system-ui, sans-serif;
+  --font-body: 'Farro', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 :root {
@@ -49,6 +49,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  /* Farro has no italic: never fake one. The <em> accents keep their colour instead. */
+  font-synthesis: none;
 }
 
 #root {
@@ -234,7 +236,7 @@ main > section[id] {
   width: 100%;
 }
 
-/* Big editorial statements: tall serif, sentence case. */
+/* Big statements: large display face, sentence case. */
 .statement {
   font-family: var(--font-display);
   font-weight: 400;
@@ -244,7 +246,7 @@ main > section[id] {
 }
 
 .statement em {
-  font-style: italic;
+  font-style: normal;
   color: var(--accent-lift);
 }
 
