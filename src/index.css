@@ -257,6 +257,53 @@ main > section[id] {
   font-size: min(clamp(3rem, 7vw, 6.5rem), 14cqi);
 }
 
+/* Contact email: break after the @ (between the two .email-text spans), never mid-word. */
+.contact-email > svg {
+  flex-shrink: 0;
+}
+.email-text {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.email-text > span {
+  white-space: nowrap;
+}
+
+/* MinerSentinel dashboard mockup */
+.miner-dash {
+  container-type: inline-size;
+}
+
+.miner-dash__head {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+
+.miner-dash__head span {
+  white-space: nowrap;
+}
+
+/* When "3 devices · LAN" drops to its own line, keep it on the right. */
+.miner-dash__head > :last-child {
+  margin-left: auto;
+}
+
+@container (width < 292px) {
+  .miner-dash__stats > div > :first-child {
+    font-size: min(0.75rem, 4.2cqi);
+  }
+
+  .miner-dash__stats > div > :last-child {
+    font-size: min(1.125rem, 6cqi);
+  }
+
+  .miner-dash__stats > div > :last-child > span {
+    font-size: 0.6667em;
+  }
+}
+
 /* Hero entrance: same motion as the old GSAP tween (y 14 to 0, fade, 0.4 s power2.out, 40 ms
    stagger). index.html adds .hero-go when the page is revealed. The backwards fill holds each
    element at its start state through its stagger delay. Reduced-motion visitors never get the class. */
@@ -372,6 +419,15 @@ main > section[id] {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
+}
+
+/* Narrow phones: keep the pill on one line (it wraps "Store" alone below ~340px).
+   3.9 cqi of the text column fits the pill inside the column down to 320px. */
+@container (width < 300px) {
+  .umbrel-badge {
+    white-space: nowrap;
+    font-size: min(0.75rem, 3.9cqi);
+  }
 }
 
 .portrait {

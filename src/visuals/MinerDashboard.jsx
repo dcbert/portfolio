@@ -25,7 +25,7 @@ function Sparkline() {
 export default function MinerDashboard() {
   return (
     <div className="miner-dash" role="img" aria-label="Illustration of the MinerSentinel fleet dashboard">
-      <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+      <div className="miner-dash__head flex items-center justify-between gap-3 border-b border-line pb-3">
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
           <span className="font-mono text-xs text-fg">miner-sentinel</span>
@@ -34,7 +34,7 @@ export default function MinerDashboard() {
         <span className="font-mono text-[0.75rem] text-muted">3 devices · LAN</span>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 py-4 font-mono">
+      <div className="miner-dash__stats grid grid-cols-3 gap-3 py-4 font-mono">
         {[
           ['Fleet', '12.07', 'TH/s'],
           ['Power', '232', 'W'],
