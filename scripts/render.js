@@ -20,6 +20,7 @@ export function renderJsonLd() {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': `${site.url}/#person`,
     name: site.name,
     url: `${site.url}/`,
     image: abs(site.portrait),
@@ -60,7 +61,10 @@ export function renderNoscript() {
     )
     .join('\n        ')
   const cases = profile.caseStudies
-    .map((c) => `<li><strong>${escapeHtml(c.title)}</strong> (${escapeHtml(c.context)}). ${escapeHtml(c.result)}</li>`)
+    .map(
+      (c) =>
+        `<li><strong>${escapeHtml(c.title)}</strong> (${escapeHtml(c.context)}). ${escapeHtml(c.result)}</li>`,
+    )
     .join('\n        ')
   const projects = [
     { name: profile.flagship.name, href: profile.flagship.repo },
@@ -95,6 +99,48 @@ export function renderNoscript() {
     </noscript>`
 }
 
+export function renderAboutJsonLd() {
+  const { about } = profile
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${site.url}${about.path}`,
+    url: `${site.url}${about.path}`,
+    name: about.title,
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${site.url}/#person`,
+      name: site.name,
+      alternateName: 'dcbert',
+      jobTitle: site.headline,
+      disambiguatingDescription: about.disambiguatingDescription,
+      url: `${site.url}/`,
+      image: abs(site.portrait),
+      email: links.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Trento',
+        addressCountry: 'IT',
+      },
+      knowsAbout: [
+        'C#',
+        '.NET',
+        'React',
+        'Vue.js',
+        'Python',
+        'Django',
+        'PostgreSQL',
+        'MySQL',
+        'Kubernetes',
+        'Google Cloud',
+        'Pulumi',
+      ],
+      sameAs: [links.github, links.linkedin, links.x],
+    },
+  }
+  return JSON.stringify(data, null, 2).replaceAll('</', '<\\/')
+}
+
 export function renderLlms() {
   const out = []
   out.push(`# ${site.name} — ${site.headline}`)
@@ -106,6 +152,8 @@ export function renderLlms() {
   out.push('## About')
   out.push('')
   out.push(site.summary)
+  out.push('')
+  out.push(`Full about page: ${site.url}${profile.about.path}`)
   out.push('')
   out.push('## Experience')
   out.push('')

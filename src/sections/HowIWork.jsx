@@ -1,17 +1,6 @@
-const PRINCIPLES = [
-  {
-    title: 'Counts are copied, never invented.',
-    body: 'If the source says 412, the screen says 412. Units get normalized, numbers do not get massaged.',
-  },
-  {
-    title: 'Self-hosted by default.',
-    body: 'The cloud is an option you switch on, not the place your data has to live.',
-  },
-  {
-    title: 'Say what it isn’t.',
-    body: 'A tool that is honest about its limits gets trusted with everything else.',
-  },
-]
+import { profile } from '@/data/profile'
+
+const PRINCIPLES = profile.principles
 
 const SOURCES = {
   ewo: { label: 'ewo', href: '#experience' },
@@ -27,7 +16,8 @@ const SKILLS = [
     items: [
       {
         name: 'C# / .NET',
-        proof: 'Where I started in 2018, and what I ship every day now: the product configurators at ewo.',
+        proof:
+          'Where I started in 2018, and what I ship every day now: the product configurators at ewo.',
         seen: ['ewo', 'fercam'],
       },
       {
@@ -42,7 +32,8 @@ const SKILLS = [
       },
       {
         name: 'MySQL · PostgreSQL',
-        proof: 'MySQL behind the configurators at ewo. PostgreSQL for Röchling’s ~300 GB platform database, device time-series in MinerSentinel and vector memory in RaccBuddy.',
+        proof:
+          'MySQL behind the configurators at ewo. PostgreSQL for Röchling’s ~300 GB platform database, device time-series in MinerSentinel and vector memory in RaccBuddy.',
         seen: ['ewo', 'roechling', 'miner', 'racc'],
       },
       {
@@ -57,7 +48,8 @@ const SKILLS = [
     items: [
       {
         name: 'IIoT / Industry 4.0',
-        proof: 'Five years on Röchling’s smart factory platform: 22 plants and 400+ production lines on one system.',
+        proof:
+          'Five years on Röchling’s smart factory platform: 22 plants and 400+ production lines on one system.',
         seen: ['roechling'],
       },
       {
@@ -72,12 +64,14 @@ const SKILLS = [
     items: [
       {
         name: 'Docker · Umbrel',
-        proof: 'MinerSentinel ships as a compose file and is listed in the Umbrel App Store, so it runs the same on a NAS as on my desk.',
+        proof:
+          'MinerSentinel ships as a compose file and is listed in the Umbrel App Store, so it runs the same on a NAS as on my desk.',
         seen: ['miner'],
       },
       {
         name: 'LangGraph · Ollama · pgvector',
-        proof: 'RaccBuddy’s agent graph, local models and long-term memory, with no cloud required.',
+        proof:
+          'RaccBuddy’s agent graph, local models and long-term memory, with no cloud required.',
         seen: ['racc'],
       },
     ],
@@ -100,7 +94,11 @@ function SourceLink({ id }) {
 
 export default function HowIWork() {
   return (
-    <section id="how" className="chapter px-5 py-16 md:px-10 md:py-24" aria-labelledby="how-heading">
+    <section
+      id="how"
+      className="chapter px-5 py-16 md:px-10 md:py-24"
+      aria-labelledby="how-heading"
+    >
       <div className="mx-auto max-w-7xl">
         <p className="kicker mb-4">
           <b>05</b> · Habits
@@ -112,7 +110,9 @@ export default function HowIWork() {
         <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {PRINCIPLES.map((p, i) => (
             <li key={p.title} className="border-t border-line pt-6">
-              <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-mono text-xs text-accent">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <p className="font-display mt-3 text-3xl leading-[1.05]">{p.title}</p>
               <p className="mt-3 text-[0.95rem] text-muted">{p.body}</p>
             </li>

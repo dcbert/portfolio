@@ -18,7 +18,9 @@ Path alias: `@/` → `src/`. Vite uses the default `base` of `/`; the site is se
 
 ```
 src/
-  App.jsx              # shell, motion lifecycle, hash navigation
+  App.jsx              # homepage shell, motion lifecycle, hash navigation
+  AboutApp.jsx         # /about shell
+  pages/About.jsx      # pre-rendered about page
   index.css            # design tokens, layout, typography
   lib/motion.js        # Lenis + ScrollTrigger setup, reduced-motion
   components/          # TopBar, ProgressRail, SkipLink, CvLink

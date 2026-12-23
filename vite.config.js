@@ -7,14 +7,19 @@ import { profilePlugin } from './scripts/profile-plugin.js'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   return {
-    plugins: [
-      react(),
-      tailwindcss(),
-      profilePlugin({ goatcounterEnv: env.VITE_GOATCOUNTER_CODE }),
-    ],
+    appType: 'mpa',
+    plugins: [react(), tailwindcss(), profilePlugin({ goatcounterEnv: env.VITE_GOATCOUNTER_CODE })],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
+    build: {
+      rollupOptions: {
+        input: {
+          main: fileURLToPath(new URL('./index.html', import.meta.url)),
+          about: fileURLToPath(new URL('./about.html', import.meta.url)),
+        },
       },
     },
   }
