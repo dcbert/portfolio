@@ -178,7 +178,16 @@ export const profile = {
         'Refactored it into .NET + React 19 and moved it to Kubernetes on Google Cloud, with the infrastructure written as code (Pulumi). Designed a product-code model across configurator, database, ERP export and PDFs, and a relational catalog. Validated with golden-walk regression tests.',
       result:
         'Opening a project: 4 s → 0.9 s. A production endpoint’s median: 685 → 92 ms (20-path A/B, identical results). An index query: 1,100 → 44 ms. 279 golden-walk tests, 0 differences. Test coverage 61% → 84%.',
-      stack: ['C#', '.NET', 'React 19', 'MySQL', 'Kubernetes', 'Google Cloud', 'Pulumi', 'GitLab CI'],
+      stack: [
+        'C#',
+        '.NET',
+        'React 19',
+        'MySQL',
+        'Kubernetes',
+        'Google Cloud',
+        'Pulumi',
+        'GitLab CI',
+      ],
       links: [],
     },
     {
@@ -213,17 +222,52 @@ export const profile = {
   /** One-line footer mention. */
   offTheClock: [
     {
-      name: 'Doge Astronaut',
-      blurb: 'digital artwork delivered to the Moon',
-      href: 'https://dogeonthemoon.com',
-    },
-    {
       name: 'Il Plebiscito della Mosca',
       blurb: 'satire: fruit flies vote on Italian parliamentary motions',
       href: 'https://dcbert.github.io/plebiscito-della-mosca/',
       repo: 'https://github.com/dcbert/plebiscito-della-mosca',
     },
   ],
+
+  /** Working principles shown on the homepage and the /about page. */
+  principles: [
+    {
+      title: 'Counts are copied, never invented.',
+      body: 'If the source says 412, the screen says 412. Units get normalized, numbers do not get massaged.',
+    },
+    {
+      title: 'Self-hosted by default.',
+      body: 'The cloud is an option you switch on, not the place your data has to live.',
+    },
+    {
+      title: 'Say what it isn’t.',
+      body: 'A tool that is honest about its limits gets trusted with everything else.',
+    },
+  ],
+
+  /**
+   * Extra project named on /about. No public repo URL is listed on the site, and no
+   * tender counts are recorded here, so the about page names the project without a link
+   * or invented metrics.
+   */
+  aboutProjects: [
+    {
+      name: 'AppaltiWatch',
+      line: 'A civic side project that reads open ANAC data on Italian public tenders and puts them on a review list for citizens.',
+    },
+  ],
+
+  about: {
+    path: '/about',
+    title: 'Davide Bert — Software Engineer | Full-Stack & Cloud-Native',
+    metaDescription:
+      'Davide Bert is a senior full-stack software engineer in Trento, Italy building cloud-native web platforms with React, .NET, Django, PostgreSQL, and Kubernetes.',
+    h1: 'Davide Bert — Software Engineer',
+    subtitle: 'Senior Full-Stack Software Engineer — Cloud-Native Platforms · Trento, Italy',
+    portraitAlt: 'Davide Bert, Senior Full-Stack Software Engineer in Trento, Italy',
+    disambiguatingDescription:
+      'Italian full-stack software engineer in Trento specializing in cloud-native platforms, .NET, React, Python/Django, PostgreSQL, and Kubernetes on Google Cloud (not the 19th-century photographer).',
+  },
 }
 
 /** Helpers shared by the React app and the Node build plugin. */

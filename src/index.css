@@ -408,6 +408,65 @@ main > section[id] {
   color: var(--accent-lift);
 }
 
+.about-prose {
+  color: var(--color-fg);
+}
+
+.about-prose h2 {
+  margin: 3rem 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.about-prose h3 {
+  margin: 1.75rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.about-prose p,
+.about-prose li {
+  max-width: 42rem;
+  color: var(--color-muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.about-prose p + p {
+  margin-top: 1rem;
+}
+
+.about-prose ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.about-prose li + li {
+  margin-top: 0.45rem;
+}
+
+.about-prose strong {
+  color: var(--color-fg);
+  font-weight: 500;
+}
+
+.about-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--accent-lift);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.about-inline-link:hover {
+  color: var(--color-fg);
+}
+
 .umbrel-badge {
   display: inline-flex;
   align-items: center;

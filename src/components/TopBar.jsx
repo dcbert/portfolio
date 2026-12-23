@@ -8,7 +8,11 @@ const NAV = [
   ['Contact', '#contact'],
 ]
 
-export default function TopBar({ onNavigate }) {
+export default function TopBar({ onNavigate, page = 'home' }) {
+  const onAbout = page === 'about'
+  const homeHref = onAbout ? '/' : '#hero'
+  const sectionHref = (hash) => (onAbout ? `/${hash}` : hash)
+
   const go = (hash) => (e) => {
     if (onNavigate) {
       e.preventDefault()
@@ -19,10 +23,10 @@ export default function TopBar({ onNavigate }) {
   return (
     <header className="top-bar">
       <a
-        href="#hero"
+        href={homeHref}
         aria-label={`${profile.site.name} — home`}
         className="font-display text-2xl leading-none text-fg"
-        onClick={go('#hero')}
+        onClick={onAbout ? undefined : go('#hero')}
       >
         db<span className="text-accent">.</span>
       </a>
@@ -30,13 +34,16 @@ export default function TopBar({ onNavigate }) {
         {NAV.map(([label, hash]) => (
           <a
             key={hash}
-            href={hash}
-            onClick={go(hash)}
+            href={sectionHref(hash)}
+            onClick={onAbout ? undefined : go(hash)}
             className={`top-bar__link ${hash === '#contact' ? '' : 'top-bar__link--wide'}`}
           >
             {label}
           </a>
         ))}
+        <a href="/about" className="top-bar__link" aria-current={onAbout ? 'page' : undefined}>
+          About
+        </a>
         <CvLink className="top-bar__link top-bar__cv">CV</CvLink>
       </nav>
     </header>

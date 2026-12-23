@@ -76,6 +76,9 @@ export default function Hero({ onNavigate }) {
               See the work
               <ArrowDown size={16} aria-hidden="true" />
             </a>
+            <a href="/about" className="cta">
+              About
+            </a>
             <span className="mx-1 hidden h-5 w-px bg-line sm:block" aria-hidden="true" />
             <a
               href={links.linkedin}
