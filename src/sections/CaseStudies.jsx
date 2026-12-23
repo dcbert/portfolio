@@ -74,7 +74,7 @@ export default function CaseStudies() {
                   ))}
                 </ul>
                 {c.links.length > 0 && (
-                  <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1">
+                  <p className="mt-5 flex flex-col items-start gap-2">
                     {c.links.map((l) => {
                       const external = l.href.startsWith('http')
                       return (
@@ -82,10 +82,14 @@ export default function CaseStudies() {
                           key={l.href}
                           href={l.href}
                           {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                          className="quiet-link font-mono text-[0.8rem]!"
+                          className="case-link"
                         >
                           {l.label}
-                          {external ? <ArrowUpRight size={15} aria-hidden="true" /> : null}
+                          {external ? (
+                            <ArrowUpRight size={15} aria-hidden="true" />
+                          ) : (
+                            <span aria-hidden="true"> →</span>
+                          )}
                         </a>
                       )
                     })}

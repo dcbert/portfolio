@@ -48,6 +48,7 @@ jobs:
           args: >-
             --no-progress
             --root-dir ${{ github.workspace }}/dist
+            --remap 'https://davidebert.it/ file://${{ github.workspace }}/dist/'
             --remap 'https://www.davidebert.it/ file://${{ github.workspace }}/dist/'
             --exclude 'linkedin\.com'
             --exclude '^https?://(www\.)?x\.com'

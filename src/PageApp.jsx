@@ -4,6 +4,8 @@ import TopBar from '@/components/TopBar'
 import IisCaseStudy from '@/pages/IisCaseStudy'
 import IiotCaseStudy from '@/pages/IiotCaseStudy'
 import MinerSentinelPage from '@/pages/MinerSentinelPage'
+import WritingIndex from '@/pages/WritingIndex'
+import ProjectsIndex from '@/pages/ProjectsIndex'
 
 const BAR_SCROLLED_AFTER = 8
 
@@ -11,6 +13,8 @@ const PAGES = {
   iis: IisCaseStudy,
   iiot: IiotCaseStudy,
   minersentinel: MinerSentinelPage,
+  writing: WritingIndex,
+  projects: ProjectsIndex,
 }
 
 export default function PageApp({ page }) {

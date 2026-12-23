@@ -10,7 +10,8 @@
     "check:prerender": "node scripts/check-prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint . --fix",
-    "format": "prettier --write src/"
+    "format": "prettier --write src/",
+    "cv": "google-chrome --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=public/Davide_Bert_CV_public.pdf cv/Davide_Bert_CV.html"
   },
   "dependencies": {
     "gsap": "^3.13.0",

@@ -1,7 +1,7 @@
 /**
  * Pure renderers: profile data in, strings out. Used by scripts/profile-plugin.js at build time.
  */
-import { profile, availabilityLine, cvUrl, roleLine } from '../src/data/profile.js'
+import { profile, locationLine, cvUrl, roleLine } from '../src/data/profile.js'
 
 const { site, links } = profile
 
@@ -80,7 +80,8 @@ export function renderNoscript() {
       <main id="noscript-fallback" style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#E6EAF2">
         <h1>${escapeHtml(site.name)}</h1>
         <p><strong>${escapeHtml(site.headline)}</strong></p>
-        <p>${escapeHtml(availabilityLine())}</p>
+        <p>${escapeHtml(locationLine())}</p>
+        <p>${escapeHtml(site.education)}</p>
         <p>${escapeHtml(site.summary)}</p>
         <h2>Experience</h2>
         <ul>
@@ -103,7 +104,16 @@ export function renderPageJsonLd(page) {
   const url = `${site.url}${page.path}`
   const author = { '@id': `${site.url}/#person` }
   const data =
-    page.schema === 'SoftwareApplication'
+    page.schema === 'CollectionPage'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: page.title,
+          description: page.metaDescription,
+          url,
+          author,
+        }
+      : page.schema === 'SoftwareApplication'
       ? {
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
@@ -180,7 +190,7 @@ export function renderLlms() {
   out.push(`# ${site.name} — ${site.headline}`)
   out.push('')
   out.push(
-    `> Senior full-stack engineer, ${site.experienceSince ? `8+ years (since ${site.experienceSince})` : ''}. Italy (CET). Open to remote roles (EU/US) and US relocation.`,
+    `> Senior full-stack engineer, ${site.experienceSince ? `8+ years (since ${site.experienceSince})` : ''}. Italy (CET). ${site.education}`,
   )
   out.push('')
   out.push('## About')

@@ -10,24 +10,24 @@
 
 export const profile = {
   site: {
-    url: 'https://www.davidebert.it',
+    url: 'https://davidebert.it',
     name: 'Davide Bert',
     headline: 'Senior Full-Stack Software Engineer — Cloud-Native Platforms',
     motto: 'I learn how things work by building them.',
     // First paragraph under the headline. Also the meta description base for the og/twitter text.
     summary:
-      'I build and run web platforms end to end: C#/.NET and React front ends, Python/Django back ends, PostgreSQL, and Kubernetes on Google Cloud. At ewo I moved a product configurator from Windows VMs/IIS to Kubernetes; before that I led a 4-person team on Röchling Automotive’s IIoT platform across 22 plants.',
+      'I build and run web platforms end to end: React front ends, C#/.NET and Python/Django back ends, SQL databases, and Kubernetes on Google Cloud. At ewo, a lighting manufacturer in Italy, I moved a product configurator from Windows IIS to Kubernetes. Before that I worked on Röchling Automotive’s smart-factory platform across 22 plants, first as a specialist and then as team leader.',
     metaDescription:
-      'Senior full-stack engineer in Italy (CET): C#/.NET, React, Python/Django, Kubernetes on Google Cloud. Former team lead on an IIoT platform across 22 plants. Open to remote roles with EU / US companies and US relocation.',
+      'Senior full-stack engineer in Italy (CET): React, C#/.NET, Python/Django, Kubernetes on Google Cloud. Configurator project open 4 s → 0.9 s. Smart-factory platform across 22 plants.',
     socialDescription:
-      'Senior full-stack engineer: C#/.NET, React, Python/Django, Kubernetes on Google Cloud. Former team lead on an IIoT platform across 22 plants.',
+      'Senior full-stack engineer: React, C#/.NET, Python/Django, Kubernetes on Google Cloud. Configurator project open 4 s → 0.9 s.',
     keywords:
       'Davide Bert, Senior Full-Stack Software Engineer, .NET, React, Kubernetes, Django, PostgreSQL',
     location: 'Trento, Italy (CET)',
-    availability: ['Open to remote roles (EU/US overlap)', 'Open to US relocation'],
+    education: 'Five-year IT technical diploma (Italy) · Software Engineer since 2018.',
     experienceSince: 2018,
     languages: ['it', 'en'],
-    contactLine: 'Open to senior full-stack roles: remote (EU/US overlap) or US relocation.',
+    contactLine: 'Write to me about a system, a protocol, or a machine that will not talk to anything else.',
     portrait: '/me.jpg',
     portraitWebp: '/me.webp',
     ogImage: '/og.png',
@@ -65,30 +65,48 @@ export const profile = {
       when: 'Oct 2025 — now',
       title: 'Senior Software Developer',
       company: 'ewo',
+      industry: 'lighting manufacturer',
       place: 'Cortaccia (BZ)',
       bullets: [
-        'Refactored the product configurator into .NET + React 19 (opening a project: 4 s → 0.9 s); as primary engineer moved it from Windows VMs/IIS to Kubernetes on Google Cloud.',
-        'Cut a production endpoint’s median from 685 to 92 ms (20-path A/B, identical results) and an index query from 1,100 to 44 ms.',
-        'Designed a product-code model and a relational catalog (113 tables), validated by 279 golden-walk tests, 0 differences; raised test coverage 61% → 84%.',
+        'Primary engineer on the product configurator in an 8-person digital department: refactored it into .NET + React 19 (opening a project: 4 s → 0.9 s) and moved it from Windows VMs/IIS to Kubernetes on Google Cloud with Pulumi.',
+        'Cut a production endpoint’s median from 685 to 92 ms (20-path A/B, identical results) and an index query from 1,100 to 44 ms. Measured with Datadog, dotnet-trace and EXPLAIN ANALYZE; 60% of blocked time was database waits.',
+        'Designed a product-code model and a relational catalog (113 tables), validated by 279 golden-walk tests (recorded real configurations, replayed and compared), 0 differences; raised test coverage 61% → 84%. Led the .NET 8 → .NET 10 upgrade; a colleague handled .NET 6 → 8.',
+        'Owned production support for the configurator, resolving production incidents and blockers.',
+        'I use AI coding agents for implementation and first review. I set the scope, review and merge every change, and validate it in production.',
       ],
     },
     {
-      when: 'Aug 2020 — Sep 2025',
+      when: 'Sep 2022 — Sep 2025',
       title: 'Team Leader, Smart Factory Applications',
       company: 'Röchling Automotive',
+      industry: 'automotive supplier',
       place: 'Laives (BZ)',
       bullets: [
-        'Built and ran the central smart-factory (IIoT) platform for 22 plants / 400+ lines: production by shift, maintenance, KPIs, Andon.',
-        'Django / PostgreSQL / Vue.js on a ~300 GB database growing ~10 GB/month.',
-        'Led a 4-person team (technical decisions, sprint planning, hiring); then took over infrastructure (DBA, Linux servers).',
+        'Led the 4-person application team on the central smart-factory platform (IIoT: industrial internet of things) for 22 plants / 400+ lines: production by shift, maintenance, KPIs, Andon (shop-floor status boards). A project manager handled plant onboarding.',
+        'The platform was the plants’ system of record for maintenance and scrap declaration. Stack: Django REST Framework, Vue.js, PostgreSQL.',
+        'From Jun 2024 also led the infrastructure team (DBA, Linux servers) alongside the application team.',
+      ],
+    },
+    {
+      when: 'Aug 2020 — Aug 2022',
+      title: 'Specialist, Smart Factory Applications',
+      company: 'Röchling Automotive',
+      industry: 'automotive supplier',
+      place: 'Laives (BZ)',
+      bullets: [
+        'Built and ran features on the central smart-factory platform: Django REST Framework, Vue.js and PostgreSQL, on a ~300 GB database growing ~10 GB/month.',
       ],
     },
     {
       when: 'Feb 2018 — Jul 2020',
       title: 'Software Developer (intern, then Junior .NET developer)',
       company: 'FERCAM',
+      industry: 'logistics',
       place: 'Bolzano',
-      bullets: [],
+      bullets: [
+        'Worked with .NET and SQL Server on Azure.',
+        'Built shared frontend components and backend helpers for a reusable data grid with dynamic filters and sorting.',
+      ],
     },
   ],
 
@@ -110,6 +128,7 @@ export const profile = {
     repo: 'https://github.com/dcbert/miner-sentinel',
     repoLabel: 'dcbert/miner-sentinel',
     umbrel: 'https://apps.umbrel.com/app/miner-sentinel',
+    dockerDocs: 'https://dcbert.github.io/miner-sentinel/getting-started/docker',
   },
 
   /** Other projects, shown as an index list. */
@@ -154,9 +173,9 @@ export const profile = {
     },
     {
       repo: 'getumbrel/umbrel-apps',
-      ref: '5 merged PRs',
+      ref: '6 merged PRs',
       line: 'MinerSentinel app submission and version updates (2026)',
-      href: 'https://github.com/getumbrel/umbrel-apps/tree/master/miner-sentinel',
+      href: 'https://github.com/getumbrel/umbrel-apps/pulls?q=is%3Apr+is%3Amerged+author%3Adcbert+miner-sentinel',
     },
     {
       repo: 'xai-org/xai-sdk-python',
@@ -171,11 +190,11 @@ export const profile = {
     {
       id: 'ewo',
       title: 'Product configurator modernization',
-      context: 'ewo · Senior Software Developer · Oct 2025 — now',
+      context: 'ewo, lighting manufacturer · Italy · Senior Software Developer · Oct 2025 — now',
       problem:
-        'The configurator started as a prototype built by non-developers and ran on Windows VMs/IIS.',
+        'The configurator started as an early prototype that had outgrown its hosting and ran on Windows VMs/IIS.',
       approach:
-        'Refactored it into .NET + React 19 and moved it to Kubernetes on Google Cloud, with the infrastructure written as code (Pulumi). Designed a product-code model across configurator, database, ERP export and PDFs, and a relational catalog. Validated with golden-walk regression tests.',
+        'As primary engineer in an 8-person digital department, I refactored it into .NET + React 19 and moved it to Kubernetes on Google Cloud, with the infrastructure written as code in Pulumi (Python). I designed a product-code model across configurator, database, ERP export and PDFs, and a relational catalog. Validated with golden-walk regression tests (recorded real configurations, replayed and compared).',
       result:
         'Opening a project: 4 s → 0.9 s. A production endpoint’s median: 685 → 92 ms (20-path A/B, identical results). An index query: 1,100 → 44 ms. 279 golden-walk tests, 0 differences. Test coverage 61% → 84%.',
       stack: [
@@ -190,7 +209,7 @@ export const profile = {
       ],
       links: [
         {
-          label: 'Read the architecture case study',
+          label: 'How I moved the configurator to Kubernetes',
           href: '/writing/iis-dotnet-to-kubernetes-gcp-pulumi',
         },
       ],
@@ -198,17 +217,18 @@ export const profile = {
     {
       id: 'roechling',
       title: 'Central smart-factory (IIoT) platform',
-      context: 'Röchling Automotive · Team Leader · Aug 2020 — Sep 2025',
+      context:
+        'Röchling Automotive, automotive supplier · Italy · Specialist, then Team Leader · Aug 2020 — Sep 2025',
       problem:
-        'Production by shift, maintenance, KPIs from line to world level and Andon, across many plants, on one platform.',
+        'Production by shift, maintenance, KPIs from line to world level and Andon (shop-floor status boards), across many plants, on one platform.',
       approach:
-        'Built and ran the central platform in Django, PostgreSQL and Vue.js. Led a 4-person team (technical decisions, sprint planning, hiring), then took over infrastructure: DBA and Linux servers.',
+        'IIoT here means industrial internet of things: machines, line stations and plant systems sharing one data model. I worked on the central platform in Django REST Framework, PostgreSQL and Vue.js, first as a specialist, then as team leader of a 4-person application team. From Jun 2024 I also led the infrastructure team. A project manager handled plant onboarding.',
       result:
-        '22 plants and 400+ production lines on one system, on a ~300 GB database growing ~10 GB/month from machine-to-machine data.',
+        '22 plants and 400+ production lines on one system, the plants’ system of record for maintenance and scrap declaration, on a ~300 GB database growing ~10 GB/month from machine-to-machine data.',
       stack: ['Django', 'PostgreSQL', 'Vue.js', 'Linux'],
       links: [
         {
-          label: 'Read the architecture case study',
+          label: 'How the 22-plant smart-factory platform is built',
           href: '/writing/smart-factory-iiot-django-postgresql',
         },
       ],
@@ -257,14 +277,13 @@ export const profile = {
   ],
 
   /**
-   * Extra project named on /about. No public repo URL is listed on the site, and no
-   * tender counts are recorded here, so the about page names the project without a link
-   * or invented metrics.
+   * Extra project named on /about. The GitHub repository is linked; no tender counts
+   * are recorded here.
    */
   aboutProjects: [
     {
       name: 'AppaltiWatch',
-      line: 'A civic side project that reads open ANAC data on Italian public tenders and puts them on a review list for citizens.',
+      line: 'A civic side project that reads open ANAC data on Italian public tenders and puts them on a review list for citizens. The source repository is currently private.',
     },
   ],
 
@@ -272,7 +291,7 @@ export const profile = {
     path: '/about',
     title: 'Davide Bert — Software Engineer | Full-Stack & Cloud-Native',
     metaDescription:
-      'Davide Bert is a senior full-stack software engineer in Trento, Italy building cloud-native web platforms with React, .NET, Django, PostgreSQL, and Kubernetes.',
+      'I am a senior full-stack software engineer in Trento, Italy. I build cloud-native web platforms with React, .NET, Django, PostgreSQL, and Kubernetes.',
     h1: 'Davide Bert — Software Engineer',
     subtitle: 'Senior Full-Stack Software Engineer — Cloud-Native Platforms · Trento, Italy',
     portraitAlt: 'Davide Bert, Senior Full-Stack Software Engineer in Trento, Italy',
@@ -285,6 +304,30 @@ export const profile = {
    * (see scripts/render.js). Body copy lives in src/pages/.
    */
   pages: {
+    writing: {
+      id: 'writing',
+      html: 'writing.html',
+      path: '/writing',
+      distDir: 'writing',
+      title: 'Writing — Davide Bert',
+      metaDescription:
+        'Architecture notes on moving a .NET configurator from IIS to Kubernetes, and on a 22-plant smart-factory platform.',
+      h1: 'Writing',
+      schema: 'CollectionPage',
+      datePublished: '2026-12-23',
+    },
+    projects: {
+      id: 'projects',
+      html: 'projects.html',
+      path: '/projects',
+      distDir: 'projects',
+      title: 'Projects — Davide Bert',
+      metaDescription:
+        'Open-source projects by Davide Bert, including MinerSentinel, a self-hosted monitor for home Bitcoin miners.',
+      h1: 'Projects',
+      schema: 'CollectionPage',
+      datePublished: '2026-12-23',
+    },
     iis: {
       id: 'iis',
       html: 'iis.html',
@@ -292,8 +335,8 @@ export const profile = {
       distDir: 'writing/iis-dotnet-to-kubernetes-gcp-pulumi',
       title: 'Migrating Windows IIS & .NET to Kubernetes on GCP with Pulumi',
       metaDescription:
-        'How I refactored a legacy Windows IIS/.NET configurator into .NET + React 19 on Google Cloud Kubernetes with Pulumi—cutting open times from 4s to 0.9s.',
-      h1: 'Moving a Legacy Windows IIS / .NET Platform to Kubernetes on GCP with Pulumi',
+        'How I refactored a Windows IIS/.NET configurator into .NET + React 19 on Google Cloud Kubernetes with Pulumi, cutting project open times from 4s to 0.9s.',
+      h1: 'Moving a Windows IIS / .NET Platform to Kubernetes on GCP with Pulumi',
       schema: 'TechArticle',
       datePublished: '2026-12-23',
     },
@@ -304,8 +347,8 @@ export const profile = {
       distDir: 'writing/smart-factory-iiot-django-postgresql',
       title: 'Smart Factory IIoT Architecture: 22 Plants on Django & PostgreSQL',
       metaDescription:
-        'Reference architecture for a 22-plant, 400+ line smart-factory IIoT platform built with Django REST Framework, Vue.js, and a ~300 GB PostgreSQL database.',
-      h1: 'Architecting a 22-Plant Smart-Factory IIoT Platform with Django, Vue.js, and PostgreSQL',
+        'How a 22-plant, 400+ line smart-factory platform ran on Django REST Framework, Vue.js, and PostgreSQL, first as specialist work and then as team-lead work.',
+      h1: 'A 22-Plant Smart-Factory Platform with Django, Vue.js, and PostgreSQL',
       schema: 'TechArticle',
       datePublished: '2026-12-23',
     },
@@ -316,7 +359,7 @@ export const profile = {
       distDir: 'projects/minersentinel',
       title: 'MinerSentinel: Self-Hosted Bitaxe & Avalon Monitor for Umbrel',
       metaDescription:
-        'Monitor Bitaxe, Avalon, NMAxe, and NerdNOS miners in one self-hosted Umbrel or Docker dashboard with alerts, controls, and solo odds. MIT, no cloud.',
+        'Monitor Bitaxe, Avalon, NMAxe, and NerdNOS miners in one self-hosted Umbrel or Docker dashboard with alerts, controls, and solo odds. MIT licensed.',
       h1: 'MinerSentinel: Self-Hosted Monitoring for Mixed Home Bitcoin ASIC Fleets',
       schema: 'SoftwareApplication',
       datePublished: '2026-12-23',
@@ -325,10 +368,10 @@ export const profile = {
 }
 
 /** Helpers shared by the React app and the Node build plugin. */
-export const roleLine = (e) => `${e.company} · ${e.place}`
+export const roleLine = (e) =>
+  `${e.company}, ${e.industry} · Italy · ${e.place}`
 
-export const availabilityLine = () =>
-  [profile.site.location, ...profile.site.availability].join(' · ')
+export const locationLine = () => profile.site.location
 
 export const cvUrl = () => (profile.cv.enabled ? profile.cv.path : null)
 

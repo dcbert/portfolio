@@ -1,6 +1,6 @@
 /**
  * CI smoke test: dist/index.html must contain the server-rendered page, not an empty root.
- * dist/about/index.html and the three inner pages must contain static markup, meta tags, and JSON-LD.
+ * dist/about/index.html and the inner pages must contain static markup, meta tags, and JSON-LD.
  */
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -36,8 +36,11 @@ for (const needle of [
   'href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi"',
   'href="/writing/smart-factory-iiot-django-postgresql"',
   'href="/projects/minersentinel"',
-  'Open to remote roles (EU/US overlap)',
-  'Open to US relocation',
+  '4 s → 0.9 s',
+  'Five-year IT technical diploma (Italy)',
+  'Team Leader, Smart Factory Applications',
+  'Specialist, Smart Factory Applications',
+  'How I moved the configurator to Kubernetes',
 ]) {
   if (!root.includes(needle)) fail(`#root is missing "${needle}"`)
 }
@@ -45,12 +48,21 @@ if (root.includes('{{')) fail('unreplaced template token in #root')
 if (root.includes('Doge Astronaut') || html.includes('Doge Astronaut')) {
   fail('Doge Astronaut is still present on the homepage')
 }
+for (const banned of [
+  'Open to remote',
+  'Open to US relocation',
+  'Open to roles',
+  'non-developers',
+  '44 blockers',
+]) {
+  if (root.includes(banned) || html.includes(banned)) fail(`homepage still contains "${banned}"`)
+}
 
 const about = await readFile(resolve('dist/about/index.html'), 'utf8')
 for (const needle of [
   'Full-Stack &amp; Cloud-Native',
   `content="${profile.about.metaDescription}"`,
-  'rel="canonical" href="https://www.davidebert.it/about"',
+  'rel="canonical" href="https://davidebert.it/about"',
   profile.about.h1,
   profile.about.subtitle,
   'Who I am &amp; what I build',
@@ -60,12 +72,13 @@ for (const needle of [
   'Engineering principles &amp; verified profiles',
   '"@type": "ProfilePage"',
   '"@type": "Person"',
-  '"@id": "https://www.davidebert.it/#person"',
+  '"@id": "https://davidebert.it/#person"',
   '"alternateName": "dcbert"',
   profile.about.portraitAlt,
   '4,700+',
   'MinerSentinel',
   'AppaltiWatch',
+  'source repository is currently private',
   'zed-dotnet-debugger',
   'archived',
   'jcass77/django-apscheduler',
@@ -73,9 +86,11 @@ for (const needle of [
   'Comfy-Org/ComfyUI',
   '#16608',
   'getumbrel/umbrel-apps',
+  '6 merged PRs',
   'xai-org/xai-sdk-python',
   '#101',
-  'Open to remote roles (EU/US overlap)',
+  'Five-year IT technical diploma (Italy)',
+  'I am a senior full-stack software engineer',
   'https://github.com/dcbert',
   'https://www.linkedin.com/in/davide-bert/',
   'https://x.com/bertdev',
@@ -89,7 +104,8 @@ for (const needle of [
 }
 if (about.includes('{{')) fail('unreplaced template token in dist/about/index.html')
 if (about.includes('Doge Astronaut')) fail('Doge Astronaut appears on /about')
-for (const banned of ['AWS', 'Terraform', 'Material UI', 'Node.js backend']) {
+if (about.includes(' He ') || about.includes(' he ')) fail('About page still uses third-person "he"')
+for (const banned of ['AWS', 'Terraform', 'Material UI', 'Node.js backend', 'Open to remote']) {
   if (about.includes(banned)) fail(`dist/about/index.html mentions banned stack term ${banned}`)
 }
 
@@ -101,13 +117,12 @@ async function checkInnerPage(page, extraNeedles) {
   const needles = [
     page.h1,
     `content="${page.metaDescription}"`,
-    `rel="canonical" href="https://www.davidebert.it${page.path}"`,
+    `rel="canonical" href="https://davidebert.it${page.path}"`,
     `"@type": "${page.schema}"`,
-    '"@id": "https://www.davidebert.it/#person"',
+    '"@id": "https://davidebert.it/#person"',
     'By ',
     'href="/about"',
     'href="/"',
-    'Direct answers',
     ...extraNeedles,
   ]
   for (const needle of needles) {
@@ -117,6 +132,7 @@ async function checkInnerPage(page, extraNeedles) {
   if (pageH1s.length !== 1) fail(`${file}: expected exactly one <h1>, found ${pageH1s.length}`)
   if (doc.includes('{{')) fail(`unreplaced template token in ${file}`)
   if (!doc.includes('<h2')) fail(`${file} is missing <h2> headings`)
+  if (doc.includes('Direct answers')) fail(`${file} still has a Direct answers box`)
   for (const term of banned) {
     if (doc.includes(term)) fail(`${file} mentions banned term ${term}`)
   }
@@ -126,21 +142,32 @@ async function checkInnerPage(page, extraNeedles) {
     const data = JSON.parse(json[1])
     if (data['@type'] !== page.schema) fail(`${file} JSON-LD @type is ${data['@type']}`)
     const authorId = data.author?.['@id']
-    if (authorId !== 'https://www.davidebert.it/#person') {
-      fail(`${file} JSON-LD author is not https://www.davidebert.it/#person`)
+    if (authorId !== 'https://davidebert.it/#person') {
+      fail(`${file} JSON-LD author is not https://davidebert.it/#person`)
     }
   } catch (err) {
     fail(`${file} JSON-LD is invalid: ${err.message}`)
   }
 }
 
+await checkInnerPage(profile.pages.writing, [
+  'href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi"',
+  'href="/writing/smart-factory-iiot-django-postgresql"',
+])
+
+await checkInnerPage(profile.pages.projects, [
+  'MinerSentinel',
+  'href="/projects/minersentinel"',
+  'AppaltiWatch',
+])
+
 await checkInnerPage(profile.pages.iis, [
-  'The starting point: why Windows VMs and IIS hit a wall',
-  'Architecture decision: refactor to Linux containers on GKE, not lift-and-shift',
-  'Infrastructure as code with Pulumi on Google Cloud',
-  'Proving zero regressions before cutover: golden-walk testing &amp; A/B verification',
+  'The starting point: a prototype that had outgrown IIS',
+  'Refactor to Linux containers on GKE, rather than lift-and-shift',
+  'Infrastructure as code with Pulumi in Python',
+  'Golden-walk tests and the A/B latency check',
   'Measured before-and-after results',
-  'What I would repeat—and what I would watch out for next time',
+  'What I would repeat',
   '4 s',
   '0.9 s',
   '685 ms',
@@ -152,19 +179,26 @@ await checkInnerPage(profile.pages.iis, [
   '61%',
   '84%',
   'Pulumi',
+  'Datadog',
+  'dotnet-trace',
+  'EXPLAIN ANALYZE',
+  '8-person digital department',
 ])
 
 await checkInnerPage(profile.pages.iiot, [
-  'The problem space: 22 plants, 400+ production lines, and two worlds of data',
-  'Core domain modules and why they belong in one central service',
-  'Full-stack architecture: Django REST Framework, Vue.js, and PostgreSQL at ~300 GB',
-  'Owning both the application team and Linux/DBA infrastructure',
+  'Two worlds of factory data on one platform',
+  'Core modules that share line, shift, and plant',
+  'Django REST Framework, Vue.js, and PostgreSQL',
+  'Application leadership, then infrastructure as well',
   'Custom platform vs. off-the-shelf MES: practical trade-offs',
-  'Lessons I carry into cloud-native platform work',
+  'Lessons I carry into later platform work',
   '22 plants',
   '400+',
   '~300 GB',
   '~10 GB/month',
+  'system of record',
+  'Team Leader',
+  'Specialist',
   'href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi"',
   'href="/projects/minersentinel"',
 ])
@@ -172,10 +206,10 @@ await checkInnerPage(profile.pages.iiot, [
 await checkInnerPage(profile.pages.minersentinel, [
   'Why mixed home ASIC fleets break single-vendor dashboards',
   'Supported hardware, protocols, and canonical units',
-  'Alerts, controls, and solo-pool analytics—100% local',
+  'Alerts, controls, and solo-pool analytics',
   'How MinerSentinel compares to HashWatcher and Bitaxe Baller',
-  'Under the hood: full-stack architecture (Django + React + PostgreSQL + Docker)',
-  'Install in two minutes on Umbrel or Docker',
+  'Install on Umbrel or Docker',
+  'Install on Umbrel',
   '4,700+',
   'Bitaxe',
   'Avalon',
@@ -184,19 +218,22 @@ await checkInnerPage(profile.pages.minersentinel, [
   'UtilitiesApplication',
   'https://github.com/dcbert/miner-sentinel',
   '/minersentinel/overview-dashboard.png',
+  '23 December 2026',
 ])
 
 const sitemap = await readFile(resolve('dist/sitemap.xml'), 'utf8')
 for (const loc of [
-  'https://www.davidebert.it/',
-  'https://www.davidebert.it/about',
-  'https://www.davidebert.it/writing/iis-dotnet-to-kubernetes-gcp-pulumi',
-  'https://www.davidebert.it/writing/smart-factory-iiot-django-postgresql',
-  'https://www.davidebert.it/projects/minersentinel',
+  'https://davidebert.it/',
+  'https://davidebert.it/about',
+  'https://davidebert.it/writing',
+  'https://davidebert.it/projects',
+  'https://davidebert.it/writing/iis-dotnet-to-kubernetes-gcp-pulumi',
+  'https://davidebert.it/writing/smart-factory-iiot-django-postgresql',
+  'https://davidebert.it/projects/minersentinel',
 ]) {
   if (!sitemap.includes(loc)) fail(`dist/sitemap.xml is missing ${loc}`)
 }
 
 console.log(
-  `check-prerender: ok (${root.length} bytes in #root, one <h1>, about page and three inner pages present)`,
+  `check-prerender: ok (${root.length} bytes in #root, one <h1>, about page and inner pages present)`,
 )

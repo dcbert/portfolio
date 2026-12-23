@@ -8,8 +8,10 @@ or the inner-page HTML entries.
 
 ## Rules
 
-- Facts must match the public CV, `public/Davide_Bert_CV_public.pdf`. When the CV changes, replace
-  the PDF and update `profile.js` **in the same PR**.
+- Facts must match the public CV, `public/Davide_Bert_CV_public.pdf`. The HTML source is
+  `cv/Davide_Bert_CV.html`. Rebuild the PDF with Chrome headless after editing that file. When the
+  CV changes, replace the PDF and update `profile.js` **in the same PR**.
+- Do not publish job-search banners, notice period, visa, or availability lines on the public site.
 - Never put a phone number, an employer email address, internal hostnames/IPs, internal system
   names or security details on the site or in the PDF.
 - The FERCAM start date (Feb 2018) and "8+ years (since 2018)" come from the CV. Do not change
@@ -19,7 +21,7 @@ or the inner-page HTML entries.
 
 | Change | Where |
 | --- | --- |
-| Headline, motto, summary, availability | `profile.site` |
+| Headline, motto, summary, location, education | `profile.site` |
 | About page title, description, H1 | `profile.about` |
 | Writing and project page titles, descriptions, H1s | `profile.pages` |
 | Links (email, LinkedIn, GitHub, X) | `profile.links` |
