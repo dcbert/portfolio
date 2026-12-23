@@ -54,7 +54,8 @@ const SKILLS = [
       },
       {
         name: 'Team leadership',
-        proof: 'Joined as a specialist, left as the lead of the Smart Factory Applications team.',
+        proof:
+          'Specialist from Aug 2020, then Team Leader of the 4-person Smart Factory Applications team from Sep 2022.',
         seen: ['roechling'],
       },
     ],
@@ -78,17 +79,12 @@ const SKILLS = [
   },
 ]
 
-function SourceLink({ id }) {
+function SourceTag({ id }) {
   const s = SOURCES[id]
-  const external = s.href.startsWith('http')
   return (
-    <a
-      href={s.href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="inline-flex min-h-8 items-center rounded-full border border-line px-2.5 font-mono text-[0.75rem] text-muted transition-colors hover:border-accent hover:text-accent-lift"
-    >
+    <span className="inline-flex min-h-8 items-center rounded-full border border-line px-2.5 font-mono text-[0.75rem] text-muted">
       {s.label}
-    </a>
+    </span>
   )
 }
 
@@ -129,6 +125,30 @@ export default function HowIWork() {
                 No logo wall. Each skill sits next to the job or the repo where you can see it in
                 use.
               </p>
+              <p className="mt-4 flex flex-col items-start gap-2">
+                <a href="#experience" className="case-link">
+                  Paid work
+                  <span aria-hidden="true"> →</span>
+                </a>
+                <a
+                  href="https://github.com/dcbert/miner-sentinel"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="case-link"
+                >
+                  MinerSentinel repository
+                  <span aria-hidden="true"> →</span>
+                </a>
+                <a
+                  href="https://github.com/raccbuddy-labs/raccbuddy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="case-link"
+                >
+                  RaccBuddy repository
+                  <span aria-hidden="true"> →</span>
+                </a>
+              </p>
             </div>
           </div>
 
@@ -148,7 +168,7 @@ export default function HowIWork() {
                         <div className="mt-3 flex flex-wrap gap-2">
                           <span className="sr-only">Seen in:</span>
                           {s.seen.map((id) => (
-                            <SourceLink key={id} id={id} />
+                            <SourceTag key={id} id={id} />
                           ))}
                         </div>
                       </div>

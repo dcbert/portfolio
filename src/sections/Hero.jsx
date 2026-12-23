@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react'
 import { COLORS, wipeBg } from '@/lib/motion'
-import { availabilityLine, profile } from '@/data/profile'
+import { locationLine, profile } from '@/data/profile'
 import CvLink from '@/components/CvLink'
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
@@ -28,14 +28,14 @@ export default function Hero({ onNavigate }) {
       <div className="mx-auto grid w-full max-w-7xl items-end gap-10 lg:grid-cols-12">
         <div className="relative z-10 lg:col-span-8">
           <div data-hero-in style={{ '--hi': 0 }} className="flex items-center gap-4">
-            <picture className="lg:hidden">
+            <picture className="hero-portrait lg:hidden">
               <source srcSet={PORTRAIT_WEBP} type="image/webp" />
               <img
                 src={PORTRAIT}
                 alt=""
                 width="56"
                 height="56"
-                className="portrait size-14 rounded-full object-cover object-top lg:hidden"
+                className="portrait size-14 shrink-0 rounded-full object-cover object-top lg:hidden"
               />
             </picture>
             <h1 id="hero-title" className="hero-name text-fg">
@@ -56,16 +56,24 @@ export default function Hero({ onNavigate }) {
           </p>
 
           <p data-hero-in style={{ '--hi': 3 }} className="kicker mt-6 text-accent-lift!">
-            {availabilityLine()}
+            {locationLine()}
           </p>
 
-          <p data-hero-in style={{ '--hi': 4 }} className="narrow-body mt-4">
+          <p data-hero-in style={{ '--hi': 4 }} className="mt-3 max-w-xl text-sm text-muted">
+            {site.education}
+          </p>
+
+          <p data-hero-in style={{ '--hi': 5 }} className="mt-4 text-base text-fg">
+            Configurator project open: 4 s → 0.9 s
+          </p>
+
+          <p data-hero-in style={{ '--hi': 6 }} className="narrow-body mt-4">
             {site.summary}
           </p>
 
           <div
             data-hero-in
-            style={{ '--hi': 5 }}
+            style={{ '--hi': 7 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
             <CvLink className="cta cta--accent">
@@ -107,7 +115,7 @@ export default function Hero({ onNavigate }) {
 
         <div className="relative hidden lg:col-span-4 lg:block">
           <figure className="relative">
-            <picture data-hero-in style={{ '--hi': 6 }}>
+            <picture data-hero-in style={{ '--hi': 8 }}>
               <source srcSet={PORTRAIT_WEBP} type="image/webp" />
               <img
                 src={PORTRAIT}

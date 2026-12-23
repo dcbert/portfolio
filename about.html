@@ -38,50 +38,9 @@
       {{aboutJsonld}}
     </script>
 
-    <style>
-      html.js-pending #root {
-        visibility: hidden;
-      }
-    </style>
-    <script>
-      ;(function () {
-        var d = document.documentElement
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-        d.classList.add('js-pending')
-        setTimeout(function () {
-          d.classList.remove('js-pending')
-        }, 5000)
-      })()
-    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      ;(function () {
-        var d = document.documentElement
-        if (!d.classList.contains('js-pending')) return
-        var go = function () {
-          if (!d.classList.contains('js-pending')) return
-          d.classList.remove('js-pending')
-        }
-        var f = document.fonts
-        if (!f || !f.load) return go()
-        var fonts = [
-          '400 1em Farro',
-          '500 1em Farro',
-          '400 1em "IBM Plex Mono"',
-        ]
-        var loaded = Promise.all(
-          fonts.map(function (x) {
-            return f.load(x, 'Aa')
-          }),
-        ).catch(function () {})
-        var cap = new Promise(function (r) {
-          setTimeout(r, 3500)
-        })
-        Promise.race([loaded, cap]).then(go)
-      })()
-    </script>
     <script type="module" src="/src/about-main.jsx"></script>
   </body>
 </html>

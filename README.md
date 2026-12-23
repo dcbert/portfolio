@@ -2,7 +2,7 @@
 
 Single-page site for a senior full-stack software engineer in Trentino-Alto Adige. Theme: systems that stay on your hardware — self-hosted tools, IIoT, and local AI.
 
-**Live:** [www.davidebert.it](https://www.davidebert.it/)
+**Live:** [davidebert.it](https://davidebert.it/)
 
 ## Stack
 
@@ -12,7 +12,7 @@ Single-page site for a senior full-stack software engineer in Trentino-Alto Adig
 - **lucide-react** for icons
 - Fonts (Farro, IBM Plex Mono) are self-hosted from `src/fonts` (SIL Open Font License 1.1); no third-party requests
 
-Path alias: `@/` → `src/`. Vite uses the default `base` of `/`; the site is served from the root of the custom domain `www.davidebert.it`.
+Path alias: `@/` → `src/`. Vite uses the default `base` of `/`; the site is served from the root of the custom domain `davidebert.it`.
 
 ## Structure
 

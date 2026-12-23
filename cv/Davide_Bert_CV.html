@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Davide Bert — CV</title>
+    <style>
+      @page { size: A4; margin: 12mm 14mm; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+        color: #111;
+        font-size: 10.4px;
+        line-height: 1.32;
+      }
+      h1 { font-size: 18px; margin: 0 0 2px; letter-spacing: 0.01em; }
+      .role { font-size: 11.5px; margin: 0 0 4px; }
+      .meta { margin: 0 0 8px; }
+      h2 {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-bottom: 1px solid #222;
+        margin: 9px 0 4px;
+        padding-bottom: 1px;
+      }
+      h3 { font-size: 11px; margin: 6px 0 1px; }
+      p { margin: 0 0 3px; }
+      ul { margin: 2px 0 4px 16px; padding: 0; }
+      li { margin: 0 0 1.5px; }
+      .job-meta { margin: 0 0 2px; }
+    </style>
+  </head>
+  <body>
+    <h1>DAVIDE BERT</h1>
+    <p class="role">Senior Full-Stack Software Engineer — Cloud-Native Platforms</p>
+    <p class="meta">
+      Trento, Italy · dc.bert@outlook.com · linkedin.com/in/davide-bert · github.com/dcbert · davidebert.it
+    </p>
+
+    <h2>Summary</h2>
+    <p>
+      Senior full-stack software engineer, 8+ years (since 2018): React, C#/.NET, Python/Django,
+      Kubernetes, PostgreSQL. Five-year IT technical diploma (Italy) · Software Engineer since 2018.
+      At ewo (Oct 2025 – present) I am the primary engineer on a product configurator moved from IIS
+      to Kubernetes. Previously Specialist, then Team Leader, on Röchling Automotive’s smart-factory
+      platform across 22 plants.
+    </p>
+
+    <h2>Skills</h2>
+    <p>
+      Full-stack: React 19, Vue.js, TypeScript, C#, .NET 10 LTS, NHibernate, Python/Django, SQL (MySQL, PostgreSQL, SQL Server)
+    </p>
+    <p>
+      Cloud and ops: Kubernetes, Google Cloud (GCP), Pulumi (Python IaC), Docker, GitLab CI, Trivy, Linux administration, DBA, Azure
+    </p>
+    <p>
+      Quality and performance: xUnit, vitest, Playwright, golden-master replay, load testing, Datadog, dotnet-trace, EXPLAIN ANALYZE
+    </p>
+    <p>
+      Leadership: led a 4-person application team; later also led infrastructure
+    </p>
+
+    <h2>Experience</h2>
+
+    <h3>ewo, lighting manufacturer · Italy — Senior Software Developer</h3>
+    <p class="job-meta">Cortaccia (BZ) · Oct 2025 – Present · 8-person digital department</p>
+    <ul>
+      <li>Primary engineer: refactored the product configurator into .NET + React 19 (opening a project: 4 s to 0.9 s) and moved it from Windows VMs/IIS to Kubernetes on Google Cloud with Pulumi.</li>
+      <li>Cut a production endpoint’s median from 685 to 92 ms (20-path A/B, identical results) and an index query from 1,100 to 44 ms with Datadog, dotnet-trace and EXPLAIN ANALYZE; 60% of blocked time was database waits.</li>
+      <li>Designed a product-code model across configurator, DB, ERP export and PDFs and a relational catalog (113 tables), validated by 279 golden-walk tests (recorded real configurations, replayed and compared), 0 differences; raised coverage 61% to 84%.</li>
+      <li>Led the .NET 8 → .NET 10 upgrade; a colleague handled .NET 6 → 8. Owned production support for the configurator, resolving production incidents and blockers.</li>
+      <li>Led self-initiated application security hardening and an OWASP-aligned WAF rollout.</li>
+      <li>I use AI coding agents for implementation and first review. I set the scope, review and merge every change, and validate it in production.</li>
+    </ul>
+
+    <h3>Röchling Automotive, automotive supplier · Italy — Team Leader, Smart Factory Applications</h3>
+    <p class="job-meta">Laives (BZ) · Sep 2022 – Sep 2025</p>
+    <ul>
+      <li>Led the 4-person application team on the central smart-factory (IIoT) platform for 22 plants / 400+ lines: production by shift, maintenance, KPIs, Andon. A project manager handled plant onboarding.</li>
+      <li>The platform was the plants’ system of record for maintenance and scrap declaration. Stack: Django REST Framework, Vue.js, PostgreSQL, ~300 GB database growing ~10 GB/month.</li>
+      <li>From Jun 2024 also led the infrastructure team (DBA, Linux servers, security updates).</li>
+    </ul>
+
+    <h3>Röchling Automotive, automotive supplier · Italy — Specialist, Smart Factory Applications</h3>
+    <p class="job-meta">Laives (BZ) · Aug 2020 – Aug 2022</p>
+    <ul>
+      <li>Built and ran features on the central smart-factory platform in Django REST Framework, Vue.js and PostgreSQL.</li>
+    </ul>
+
+    <h3>FERCAM, logistics · Italy — Software Developer (intern, then Junior .NET developer)</h3>
+    <p class="job-meta">Bolzano · Feb 2018 – Jul 2020</p>
+    <ul>
+      <li>Worked with .NET and SQL Server on Azure.</li>
+      <li>Built shared frontend components and backend helpers for a reusable data grid with dynamic filters and sorting.</li>
+    </ul>
+
+    <h3>QuattroGi Ltd — Software Development Intern</h3>
+    <p class="job-meta">Bulgaria · Oct 2017 – Dec 2017</p>
+
+    <h2>Projects</h2>
+    <ul>
+      <li>MinerSentinel — published on the Umbrel App Store (github.com/dcbert/miner-sentinel). Self-hosted monitor unifying multiple ASIC vendor APIs (Django, React, PostgreSQL, Docker); 4,700+ Docker Hub pulls per service image.</li>
+      <li>Open source — merged PRs including jcass77/django-apscheduler #167 and 6 merged Umbrel app PRs for MinerSentinel.</li>
+      <li>Local AI at home: serving diffusion models and LLMs locally, self-hosted AI agent setup (Hermes Agent); homelab.</li>
+    </ul>
+
+    <h2>Education and languages</h2>
+    <p>Five-year IT technical diploma (Italy) · Software Engineer since 2018. Perito Informatico, G. Marconi, Rovereto.</p>
+    <p>Languages: Italian (native), English (C1)</p>
+  </body>
+</html>

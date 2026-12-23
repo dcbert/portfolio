@@ -92,12 +92,18 @@ export default function Work() {
             </ul>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <span className="umbrel-badge">
+              <a
+                href={flagship.umbrel}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="umbrel-badge"
+              >
                 <Box size={13} aria-hidden="true" />
                 {flagship.badge}
-              </span>
-              <a href="/projects/minersentinel" className="quiet-link font-mono text-[0.8rem]!">
-                Project page
+              </a>
+              <a href="/projects/minersentinel" className="case-link">
+                MinerSentinel project page
+                <span aria-hidden="true"> →</span>
               </a>
               <a
                 href={flagship.repo}

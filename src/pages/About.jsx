@@ -1,5 +1,5 @@
 import { ArrowUpRight, Download } from 'lucide-react'
-import { availabilityLine, cvUrl, profile } from '@/data/profile'
+import { cvUrl, profile } from '@/data/profile'
 import CvLink from '@/components/CvLink'
 
 const {
@@ -19,9 +19,14 @@ const PORTRAIT = `${BASE}${site.portrait}`
 const PORTRAIT_WEBP = `${BASE}${site.portraitWebp}`
 
 const minerCase = caseStudies.find((c) => c.id === 'minersentinel')
-const ewo = profile.experience[0]
-const roechling = profile.experience[1]
-const fercam = profile.experience[2]
+const ewo = profile.experience.find((e) => e.company === 'ewo')
+const roechlingLead = profile.experience.find(
+  (e) => e.company === 'Röchling Automotive' && e.title.startsWith('Team Leader'),
+)
+const roechlingSpecialist = profile.experience.find(
+  (e) => e.company === 'Röchling Automotive' && e.title.startsWith('Specialist'),
+)
+const fercam = profile.experience.find((e) => e.company === 'FERCAM')
 
 function ExtLink({ href, children }) {
   return (
@@ -44,8 +49,7 @@ export default function About() {
           </p>
           <h1 className="hero-name max-w-[16ch] text-fg">{about.h1}</h1>
           <p className="role-title mt-4 text-fg">{about.subtitle}</p>
-          <p className="kicker mt-6 text-accent-lift!">{availabilityLine()}</p>
-          <p className="mt-3 max-w-xl text-base text-fg">{site.contactLine}</p>
+          <p className="mt-6 max-w-xl text-base text-fg">{site.education}</p>
         </header>
 
         <figure className="lg:col-span-4">
@@ -56,7 +60,7 @@ export default function About() {
               alt={about.portraitAlt}
               width="400"
               height="600"
-              className="portrait aspect-[4/5] w-full max-w-sm rounded-[14px] object-cover object-top"
+              className="portrait aspect-[4/5] w-full max-w-sm shrink-0 rounded-[14px] object-cover object-top"
             />
           </picture>
           <figcaption className="kicker mt-3">Trento, IT · Since {site.experienceSince}</figcaption>
@@ -67,51 +71,63 @@ export default function About() {
         <section aria-labelledby="about-who">
           <h2 id="about-who">Who I am & what I build</h2>
           <p>
-            Davide Bert is a senior full-stack software engineer in Trento, Italy. He builds
-            cloud-native web platforms and industrial software systems across React, Vue.js, .NET,
-            Python/Django, PostgreSQL, and Kubernetes on Google Cloud, with infrastructure written
-            as code in Pulumi. He publishes open-source tools under the GitHub handle{' '}
+            I am a senior full-stack software engineer in Trento, Italy. I build cloud-native web
+            platforms and industrial software systems across React, Vue.js, .NET, Python/Django,
+            PostgreSQL, and Kubernetes on Google Cloud, with infrastructure written as code in
+            Pulumi. I publish open-source tools under the GitHub handle{' '}
             <ExtLink href={links.github}>dcbert</ExtLink>.
           </p>
           <p>
-            He has shipped software since {site.experienceSince}. At ewo he is the primary engineer
-            who moved a product configurator from Windows VMs/IIS to Kubernetes on Google Cloud.
-            Before that he led a 4-person team on Röchling Automotive’s IIoT platform across 22
-            plants. The through-line is the same on paid work and side projects: learn how a system
-            actually behaves, then build a version other people can run. {site.motto}
+            I have shipped software since {site.experienceSince}. At ewo, a lighting manufacturer, I
+            am the primary engineer who moved a product configurator from Windows VMs/IIS to
+            Kubernetes on Google Cloud. Before that I worked on Röchling Automotive’s smart-factory
+            platform across 22 plants, first as a specialist and then as team leader of a 4-person
+            application team. The through-line is the same on paid work and side projects: learn how
+            a system actually behaves, then build a version other people can run. {site.motto}
           </p>
         </section>
 
         <section aria-labelledby="about-career">
           <h2 id="about-career">Engineering career at a glance</h2>
           <h3>
-            {ewo.company} — {ewo.title} (Oct 2025 – present)
+            {ewo.company}, lighting manufacturer · Italy — {ewo.title} (Oct 2025 – present)
           </h3>
           <p>
-            {ewo.place}. {ewo.bullets[0]} {ewo.bullets[1]} {ewo.bullets[2]} Stack: C#, .NET, React
-            19, MySQL, Kubernetes, Google Cloud, Pulumi, GitLab CI.{' '}
+            {ewo.place}. {ewo.bullets[0]} {ewo.bullets[1]} {ewo.bullets[2]} {ewo.bullets[3]}{' '}
+            {ewo.bullets[4]} Stack: C#, .NET, React 19, MySQL, Kubernetes, Google Cloud, Pulumi,
+            GitLab CI.{' '}
             <a href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi" className="about-inline-link">
-              Read the architecture case study
+              How I moved the configurator to Kubernetes
             </a>
             .
           </p>
 
           <h3>
-            {roechling.company} — {roechling.title} (Aug 2020 – Sep 2025)
+            {roechlingLead.company}, automotive supplier · Italy — {roechlingLead.title} (Sep 2022 –
+            Sep 2025)
           </h3>
           <p>
-            {roechling.place}. {roechling.bullets[0]} {roechling.bullets[1]} {roechling.bullets[2]}{' '}
+            {roechlingLead.place}. {roechlingLead.bullets[0]} {roechlingLead.bullets[1]}{' '}
+            {roechlingLead.bullets[2]}{' '}
             <a href="/writing/smart-factory-iiot-django-postgresql" className="about-inline-link">
-              Read the architecture case study
+              How the 22-plant smart-factory platform is built
             </a>
             .
           </p>
 
           <h3>
-            {fercam.company} — {fercam.title} (Feb 2018 – Jul 2020)
+            {roechlingSpecialist.company}, automotive supplier · Italy — {roechlingSpecialist.title}{' '}
+            (Aug 2020 – Aug 2022)
           </h3>
           <p>
-            {fercam.place}. Intern, then Junior .NET developer. This is where the .NET path started.
+            {roechlingSpecialist.place}. {roechlingSpecialist.bullets[0]}
+          </p>
+
+          <h3>
+            {fercam.company}, logistics · Italy — {fercam.title} (Feb 2018 – Jul 2020)
+          </h3>
+          <p>
+            {fercam.place}. {fercam.bullets[0]} {fercam.bullets[1]}
           </p>
         </section>
 
@@ -124,9 +140,9 @@ export default function About() {
             </a>
             {' and '}
             <a href="/writing/smart-factory-iiot-django-postgresql" className="about-inline-link">
-              the 22-plant smart-factory IIoT platform
+              the 22-plant smart-factory platform
             </a>
-            .
+            . Index: <a href="/writing" className="about-inline-link">writing</a>.
           </p>
         </section>
 
@@ -168,7 +184,9 @@ export default function About() {
 
           {aboutProjects.map((p) => (
             <div key={p.name}>
-              <h3>{p.name}</h3>
+              <h3>
+                {p.href ? <ExtLink href={p.href}>{p.name}</ExtLink> : p.name}
+              </h3>
               <p>{p.line}</p>
             </div>
           ))}
@@ -196,8 +214,8 @@ export default function About() {
             ))}
           </ul>
           <p>
-            He reads the docs, the source, and the packets, then builds his own. The gaps show up
-            when a line, a miner, a GPU, or a model has to talk to something else.
+            I read the docs, the source, and the packets, then build my own. The gaps show up when a
+            line, a miner, a GPU, or a model has to talk to something else.
           </p>
           <ul>
             <li>
