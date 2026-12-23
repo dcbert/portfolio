@@ -9,9 +9,9 @@ const NAV = [
 ]
 
 export default function TopBar({ onNavigate, page = 'home' }) {
-  const onAbout = page === 'about'
-  const homeHref = onAbout ? '/' : '#hero'
-  const sectionHref = (hash) => (onAbout ? `/${hash}` : hash)
+  const onInner = page !== 'home'
+  const homeHref = onInner ? '/' : '#hero'
+  const sectionHref = (hash) => (onInner ? `/${hash}` : hash)
 
   const go = (hash) => (e) => {
     if (onNavigate) {
@@ -26,7 +26,7 @@ export default function TopBar({ onNavigate, page = 'home' }) {
         href={homeHref}
         aria-label={`${profile.site.name} — home`}
         className="font-display text-2xl leading-none text-fg"
-        onClick={onAbout ? undefined : go('#hero')}
+        onClick={onInner ? undefined : go('#hero')}
       >
         db<span className="text-accent">.</span>
       </a>
@@ -35,13 +35,13 @@ export default function TopBar({ onNavigate, page = 'home' }) {
           <a
             key={hash}
             href={sectionHref(hash)}
-            onClick={onAbout ? undefined : go(hash)}
+            onClick={onInner ? undefined : go(hash)}
             className={`top-bar__link ${hash === '#contact' ? '' : 'top-bar__link--wide'}`}
           >
             {label}
           </a>
         ))}
-        <a href="/about" className="top-bar__link" aria-current={onAbout ? 'page' : undefined}>
+        <a href="/about" className="top-bar__link" aria-current={page === 'about' ? 'page' : undefined}>
           About
         </a>
         <CvLink className="top-bar__link top-bar__cv">CV</CvLink>

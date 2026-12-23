@@ -78,7 +78,7 @@ export default function Work() {
               <b>03</b> · Projects
             </p>
             <h2 id="work-heading" className="statement project-title">
-              {flagship.name}
+              <a href="/projects/minersentinel">{flagship.name}</a>
             </h2>
             <p className="mt-5 max-w-md text-lg leading-snug text-fg/90">{flagship.pitch}</p>
 
@@ -96,6 +96,9 @@ export default function Work() {
                 <Box size={13} aria-hidden="true" />
                 {flagship.badge}
               </span>
+              <a href="/projects/minersentinel" className="quiet-link font-mono text-[0.8rem]!">
+                Project page
+              </a>
               <a
                 href={flagship.repo}
                 target="_blank"

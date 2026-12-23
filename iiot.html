@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-page="iiot">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title, descriptions and TechArticle JSON-LD are generated from src/data/profile.js. -->
+    <title>{{pageTitle}}</title>
+    <meta name="description" content="{{pageMetaDescription}}" />
+    <meta name="author" content="Davide Bert" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="{{pageUrl}}" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="{{pageUrl}}" />
+    <meta property="og:title" content="{{pageTitle}}" />
+    <meta property="og:description" content="{{pageMetaDescription}}" />
+    <meta property="og:image" content="{{ogImageUrl}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ogImageAlt}}" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Davide Bert" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@bertdev" />
+    <meta name="twitter:creator" content="@bertdev" />
+    <meta name="twitter:title" content="{{pageTitle}}" />
+    <meta name="twitter:description" content="{{pageMetaDescription}}" />
+    <meta name="twitter:image" content="{{ogImageUrl}}" />
+    <meta name="twitter:image:alt" content="{{ogImageAlt}}" />
+
+    <meta name="theme-color" content="#0A1020" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    <script type="application/ld+json">
+      {{pageJsonld}}
+    </script>
+
+    <style>
+      html.js-pending #root {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      ;(function () {
+        var d = document.documentElement
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        d.classList.add('js-pending')
+        setTimeout(function () {
+          d.classList.remove('js-pending')
+        }, 5000)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      ;(function () {
+        var d = document.documentElement
+        if (!d.classList.contains('js-pending')) return
+        var go = function () {
+          if (!d.classList.contains('js-pending')) return
+          d.classList.remove('js-pending')
+        }
+        var f = document.fonts
+        if (!f || !f.load) return go()
+        var fonts = [
+          '400 1em Farro',
+          '500 1em Farro',
+          '400 1em "IBM Plex Mono"',
+        ]
+        var loaded = Promise.all(
+          fonts.map(function (x) {
+            return f.load(x, 'Aa')
+          }),
+        ).catch(function () {})
+        var cap = new Promise(function (r) {
+          setTimeout(r, 3500)
+        })
+        Promise.race([loaded, cap]).then(go)
+      })()
+    </script>
+    <script type="module" src="/src/page-main.jsx"></script>
+  </body>
+</html>

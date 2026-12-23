@@ -89,14 +89,22 @@ export default function About() {
           </h3>
           <p>
             {ewo.place}. {ewo.bullets[0]} {ewo.bullets[1]} {ewo.bullets[2]} Stack: C#, .NET, React
-            19, MySQL, Kubernetes, Google Cloud, Pulumi, GitLab CI.
+            19, MySQL, Kubernetes, Google Cloud, Pulumi, GitLab CI.{' '}
+            <a href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi" className="about-inline-link">
+              Read the architecture case study
+            </a>
+            .
           </p>
 
           <h3>
             {roechling.company} — {roechling.title} (Aug 2020 – Sep 2025)
           </h3>
           <p>
-            {roechling.place}. {roechling.bullets[0]} {roechling.bullets[1]} {roechling.bullets[2]}
+            {roechling.place}. {roechling.bullets[0]} {roechling.bullets[1]} {roechling.bullets[2]}{' '}
+            <a href="/writing/smart-factory-iiot-django-postgresql" className="about-inline-link">
+              Read the architecture case study
+            </a>
+            .
           </p>
 
           <h3>
@@ -107,14 +115,36 @@ export default function About() {
           </p>
         </section>
 
+        <section aria-labelledby="about-writing">
+          <h2 id="about-writing">Technical writing</h2>
+          <p>
+            Longer architecture notes for the paid-work platforms live on this site:{' '}
+            <a href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi" className="about-inline-link">
+              migrating Windows IIS / .NET to Kubernetes on Google Cloud with Pulumi
+            </a>
+            {' and '}
+            <a href="/writing/smart-factory-iiot-django-postgresql" className="about-inline-link">
+              the 22-plant smart-factory IIoT platform
+            </a>
+            .
+          </p>
+        </section>
+
         <section aria-labelledby="about-oss">
           <h2 id="about-oss">Open-source projects & upstream contributions</h2>
           <h3>
-            <ExtLink href={flagship.repo}>{flagship.name}</ExtLink>
+            <a href="/projects/minersentinel" className="about-inline-link">
+              {flagship.name}
+            </a>
           </h3>
           <p>
             {flagship.summary.replace(/\s*Published on the Umbrel App Store\./, '')}{' '}
-            {minerCase.result} <ExtLink href={flagship.repo}>{flagship.repoLabel}</ExtLink>
+            {minerCase.result}{' '}
+            <a href="/projects/minersentinel" className="about-inline-link">
+              Project page
+            </a>
+            {' · '}
+            <ExtLink href={flagship.repo}>{flagship.repoLabel}</ExtLink>
             {flagship.umbrel ? (
               <>
                 {' '}

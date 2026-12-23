@@ -3,6 +3,14 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { profilePlugin } from './scripts/profile-plugin.js'
+import { profile } from './src/data/profile.js'
+
+const innerInputs = Object.fromEntries(
+  Object.values(profile.pages).map((page) => [
+    page.id,
+    fileURLToPath(new URL(`./${page.html}`, import.meta.url)),
+  ]),
+)
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
@@ -19,6 +27,7 @@ export default defineConfig(({ mode }) => {
         input: {
           main: fileURLToPath(new URL('./index.html', import.meta.url)),
           about: fileURLToPath(new URL('./about.html', import.meta.url)),
+          ...innerInputs,
         },
       },
     },

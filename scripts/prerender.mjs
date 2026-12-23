@@ -1,11 +1,13 @@
 /**
- * Build step: renders <App /> to HTML (dist-ssr/entry-server.js, built by `vite build --ssr`)
- * and writes it into the empty #root of dist/index.html. Fails if anything is missing.
+ * Build step: renders each React entry to HTML (dist-ssr/entry-server.js, built by `vite build --ssr`)
+ * and writes it into the empty #root of the matching dist HTML file. Fails if anything is missing.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { injectRoot } from './render.js'
+import { profile } from '../src/data/profile.js'
 
 const { render } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
 
@@ -20,10 +22,19 @@ async function prerenderPage(filePath, url) {
   return html
 }
 
+async function writePrettyUrl(distDir, html) {
+  const out = resolve('dist', distDir, 'index.html')
+  await mkdir(dirname(out), { recursive: true })
+  await writeFile(out, html)
+  console.log(`prerender: copied markup to dist/${distDir}/index.html`)
+}
+
 await prerenderPage(resolve('dist/index.html'), '/')
 
-const aboutHtmlPath = resolve('dist/about.html')
-const aboutHtml = await prerenderPage(aboutHtmlPath, '/about')
-await mkdir(resolve('dist/about'), { recursive: true })
-await writeFile(resolve('dist/about/index.html'), aboutHtml)
-console.log('prerender: copied about markup to dist/about/index.html')
+const aboutHtml = await prerenderPage(resolve('dist/about.html'), '/about')
+await writePrettyUrl('about', aboutHtml)
+
+for (const page of Object.values(profile.pages)) {
+  const html = await prerenderPage(resolve('dist', page.html), page.path)
+  await writePrettyUrl(page.distDir, html)
+}
