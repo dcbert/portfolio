@@ -75,18 +75,20 @@ export default function CaseStudies() {
                 </ul>
                 {c.links.length > 0 && (
                   <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1">
-                    {c.links.map((l) => (
-                      <a
-                        key={l.href}
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="quiet-link font-mono text-[0.8rem]!"
-                      >
-                        {l.label}
-                        <ArrowUpRight size={15} aria-hidden="true" />
-                      </a>
-                    ))}
+                    {c.links.map((l) => {
+                      const external = l.href.startsWith('http')
+                      return (
+                        <a
+                          key={l.href}
+                          href={l.href}
+                          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          className="quiet-link font-mono text-[0.8rem]!"
+                        >
+                          {l.label}
+                          {external ? <ArrowUpRight size={15} aria-hidden="true" /> : null}
+                        </a>
+                      )
+                    })}
                   </p>
                 )}
               </header>

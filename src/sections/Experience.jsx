@@ -36,6 +36,26 @@ export default function Experience() {
                     ))}
                   </ul>
                 )}
+                {r.company === 'ewo' && (
+                  <p className="mt-4">
+                    <a
+                      href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi"
+                      className="quiet-link font-mono text-[0.8rem]!"
+                    >
+                      Read the architecture case study
+                    </a>
+                  </p>
+                )}
+                {r.company === 'Röchling Automotive' && (
+                  <p className="mt-4">
+                    <a
+                      href="/writing/smart-factory-iiot-django-postgresql"
+                      className="quiet-link font-mono text-[0.8rem]!"
+                    >
+                      Read the architecture case study
+                    </a>
+                  </p>
+                )}
               </div>
             </li>
           ))}

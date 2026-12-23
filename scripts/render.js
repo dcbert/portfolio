@@ -99,6 +99,40 @@ export function renderNoscript() {
     </noscript>`
 }
 
+export function renderPageJsonLd(page) {
+  const url = `${site.url}${page.path}`
+  const author = { '@id': `${site.url}/#person` }
+  const data =
+    page.schema === 'SoftwareApplication'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: 'MinerSentinel',
+          url,
+          description: page.metaDescription,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Docker, Umbrel',
+          license: 'https://opensource.org/licenses/MIT',
+          author,
+          codeRepository: profile.flagship.repo,
+          downloadUrl: profile.flagship.umbrel,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: page.h1,
+          name: page.title,
+          description: page.metaDescription,
+          url,
+          datePublished: page.datePublished,
+          author,
+          publisher: author,
+          mainEntityOfPage: url,
+        }
+  return JSON.stringify(data, null, 2).replaceAll('</', '<\\/')
+}
+
 export function renderAboutJsonLd() {
   const { about } = profile
   const data = {
@@ -154,6 +188,12 @@ export function renderLlms() {
   out.push(site.summary)
   out.push('')
   out.push(`Full about page: ${site.url}${profile.about.path}`)
+  out.push('')
+  out.push('## Writing and projects')
+  out.push('')
+  for (const page of Object.values(profile.pages)) {
+    out.push(`- ${page.h1}: ${site.url}${page.path}`)
+  }
   out.push('')
   out.push('## Experience')
   out.push('')

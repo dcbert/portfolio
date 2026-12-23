@@ -2,8 +2,9 @@
 
 All facts shown on davidebert.it live in **`src/data/profile.js`**. The React sections, the
 `<title>` and meta tags, the JSON-LD, the `<noscript>` block, `llms.txt` and the pre-rendered
-`/about` page are all generated from it (see `scripts/profile-plugin.js` and `scripts/render.js`).
-Do not copy facts into components or into `index.html` / `about.html`.
+`/about`, writing and project pages are all generated from it (see `scripts/profile-plugin.js`
+and `scripts/render.js`). Do not copy facts into components or into `index.html` / `about.html`
+or the inner-page HTML entries.
 
 ## Rules
 
@@ -20,6 +21,7 @@ Do not copy facts into components or into `index.html` / `about.html`.
 | --- | --- |
 | Headline, motto, summary, availability | `profile.site` |
 | About page title, description, H1 | `profile.about` |
+| Writing and project page titles, descriptions, H1s | `profile.pages` |
 | Links (email, LinkedIn, GitHub, X) | `profile.links` |
 | Hide or show every CV link | `profile.cv.enabled` |
 | Roles, dates, bullets | `profile.experience` |

@@ -188,7 +188,12 @@ export const profile = {
         'Pulumi',
         'GitLab CI',
       ],
-      links: [],
+      links: [
+        {
+          label: 'Read the architecture case study',
+          href: '/writing/iis-dotnet-to-kubernetes-gcp-pulumi',
+        },
+      ],
     },
     {
       id: 'roechling',
@@ -201,7 +206,12 @@ export const profile = {
       result:
         '22 plants and 400+ production lines on one system, on a ~300 GB database growing ~10 GB/month from machine-to-machine data.',
       stack: ['Django', 'PostgreSQL', 'Vue.js', 'Linux'],
-      links: [],
+      links: [
+        {
+          label: 'Read the architecture case study',
+          href: '/writing/smart-factory-iiot-django-postgresql',
+        },
+      ],
     },
     {
       id: 'minersentinel',
@@ -213,6 +223,7 @@ export const profile = {
       result: 'Published on the Umbrel App Store. 4,700+ Docker Hub pulls per service image.',
       stack: ['Django', 'React', 'PostgreSQL', 'Docker'],
       links: [
+        { label: 'MinerSentinel project page', href: '/projects/minersentinel' },
         { label: 'dcbert/miner-sentinel', href: 'https://github.com/dcbert/miner-sentinel' },
         { label: 'Umbrel App Store', href: 'https://apps.umbrel.com/app/miner-sentinel' },
       ],
@@ -267,6 +278,49 @@ export const profile = {
     portraitAlt: 'Davide Bert, Senior Full-Stack Software Engineer in Trento, Italy',
     disambiguatingDescription:
       'Italian full-stack software engineer in Trento specializing in cloud-native platforms, .NET, React, Python/Django, PostgreSQL, and Kubernetes on Google Cloud (not the 19th-century photographer).',
+  },
+
+  /**
+   * Pre-rendered inner pages. Titles, descriptions, H1s and JSON-LD are generated from here
+   * (see scripts/render.js). Body copy lives in src/pages/.
+   */
+  pages: {
+    iis: {
+      id: 'iis',
+      html: 'iis.html',
+      path: '/writing/iis-dotnet-to-kubernetes-gcp-pulumi',
+      distDir: 'writing/iis-dotnet-to-kubernetes-gcp-pulumi',
+      title: 'Migrating Windows IIS & .NET to Kubernetes on GCP with Pulumi',
+      metaDescription:
+        'How I refactored a legacy Windows IIS/.NET configurator into .NET + React 19 on Google Cloud Kubernetes with Pulumi—cutting open times from 4s to 0.9s.',
+      h1: 'Moving a Legacy Windows IIS / .NET Platform to Kubernetes on GCP with Pulumi',
+      schema: 'TechArticle',
+      datePublished: '2026-12-23',
+    },
+    iiot: {
+      id: 'iiot',
+      html: 'iiot.html',
+      path: '/writing/smart-factory-iiot-django-postgresql',
+      distDir: 'writing/smart-factory-iiot-django-postgresql',
+      title: 'Smart Factory IIoT Architecture: 22 Plants on Django & PostgreSQL',
+      metaDescription:
+        'Reference architecture for a 22-plant, 400+ line smart-factory IIoT platform built with Django REST Framework, Vue.js, and a ~300 GB PostgreSQL database.',
+      h1: 'Architecting a 22-Plant Smart-Factory IIoT Platform with Django, Vue.js, and PostgreSQL',
+      schema: 'TechArticle',
+      datePublished: '2026-12-23',
+    },
+    minersentinel: {
+      id: 'minersentinel',
+      html: 'minersentinel.html',
+      path: '/projects/minersentinel',
+      distDir: 'projects/minersentinel',
+      title: 'MinerSentinel: Self-Hosted Bitaxe & Avalon Monitor for Umbrel',
+      metaDescription:
+        'Monitor Bitaxe, Avalon, NMAxe, and NerdNOS miners in one self-hosted Umbrel or Docker dashboard with alerts, controls, and solo odds. MIT, no cloud.',
+      h1: 'MinerSentinel: Self-Hosted Monitoring for Mixed Home Bitcoin ASIC Fleets',
+      schema: 'SoftwareApplication',
+      datePublished: '2026-12-23',
+    },
   },
 }
 
