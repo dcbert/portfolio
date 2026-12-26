@@ -2,7 +2,7 @@
  * CI smoke test: dist/index.html must contain the server-rendered page, not an empty root.
  * dist/about/index.html and the inner pages must contain static markup, meta tags, and JSON-LD.
  */
-import { readFile } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { profile } from '../src/data/profile.js'
 
@@ -15,8 +15,8 @@ const html = await readFile(resolve('dist/index.html'), 'utf8')
 
 const open = html.indexOf('<div id="root">')
 if (open === -1) fail('#root not found in dist/index.html')
-const end = html.indexOf('<noscript>', open)
-if (end === -1) fail('<noscript> fallback is missing')
+const end = html.indexOf('<script', open)
+if (end === -1) fail('page script is missing')
 const root = html
   .slice(open + '<div id="root">'.length, end)
   .trimEnd()
@@ -37,7 +37,9 @@ for (const needle of [
   'href="/writing/smart-factory-iiot-django-postgresql"',
   'href="/projects/minersentinel"',
   '4 s → 0.9 s',
-  'Five-year IT technical diploma (Italy)',
+  profile.site.availability,
+  'Where I <em',
+  'https://dogeonthemoon.com',
   'Team Leader, Smart Factory Applications',
   'Specialist, Smart Factory Applications',
   'How I moved the configurator to Kubernetes',
@@ -45,9 +47,7 @@ for (const needle of [
   if (!root.includes(needle)) fail(`#root is missing "${needle}"`)
 }
 if (root.includes('{{')) fail('unreplaced template token in #root')
-if (root.includes('Doge Astronaut') || html.includes('Doge Astronaut')) {
-  fail('Doge Astronaut is still present on the homepage')
-}
+if (html.includes('Plebiscito')) fail('Il Plebiscito della Mosca is still on the homepage')
 for (const banned of [
   'Open to remote',
   'Open to US relocation',
@@ -217,9 +217,23 @@ await checkInnerPage(profile.pages.minersentinel, [
   'applicationCategory',
   'UtilitiesApplication',
   'https://github.com/dcbert/miner-sentinel',
-  '/minersentinel/overview-dashboard.png',
+  '/minersentinel/overview-dashboard.webp',
   '23 December 2026',
 ])
+
+for (const page of Object.values(profile.pages)) {
+  // The canonical address has no trailing slash, so it needs its own .html file.
+  await access(resolve(`dist/${page.distDir}.html`)).catch(() =>
+    fail(`dist/${page.distDir}.html is missing`),
+  )
+  if (page.html !== `${page.distDir}.html`) {
+    const stray = await access(resolve('dist', page.html)).then(
+      () => true,
+      () => false,
+    )
+    if (stray) fail(`dist/${page.html} is a duplicate of ${page.path}`)
+  }
+}
 
 const sitemap = await readFile(resolve('dist/sitemap.xml'), 'utf8')
 for (const loc of [

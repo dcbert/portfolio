@@ -1,11 +1,10 @@
-# Checks for pull requests (and master pushes): lint, production build, link check.
-# The deploy workflow (static.yml) is separate and unchanged.
+# Checks for pull requests: lint, formatting, production build, link check.
+# On master, the deploy workflow (static.yml) calls this one and deploys only if it passes.
 name: CI
 
 on:
   pull_request:
-  push:
-    branches: ["master"]
+  workflow_call:
 
 permissions:
   contents: read
@@ -20,16 +19,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - name: Install dependencies
         run: npm ci
       - name: Lint
         run: npx eslint .
+      - name: Formatting
+        run: npm run format:check
       - name: Build
         run: npm run build
       # Fails if the pre-rendered page in dist/index.html is empty or has lost its h1.
@@ -56,7 +57,7 @@ jobs:
             './dist/**/*.html'
             './dist/llms.txt'
       - name: Upload build for preview
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: site-dist
           path: dist

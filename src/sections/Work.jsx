@@ -17,16 +17,19 @@ export default function Work() {
     if (!feature || !index || prefersReducedMotion()) return
 
     const ctx = gsap.context(() => {
-      gsap.to({}, {
-        scrollTrigger: {
-          trigger: feature,
-          start: 'top 60%',
-          end: 'bottom 40%',
-          onEnter: () => wipeBg(COLORS.charcoal),
-          onEnterBack: () => wipeBg(COLORS.charcoal),
-          onLeaveBack: () => wipeBg(COLORS.void),
+      gsap.to(
+        {},
+        {
+          scrollTrigger: {
+            trigger: feature,
+            start: 'top 60%',
+            end: 'bottom 40%',
+            onEnter: () => wipeBg(COLORS.surface),
+            onEnterBack: () => wipeBg(COLORS.surface),
+            onLeaveBack: () => wipeBg(COLORS.void),
+          },
         },
-      })
+      )
 
       gsap.fromTo(
         '[data-ms-dash]',
@@ -52,15 +55,18 @@ export default function Work() {
         )
       })
 
-      gsap.to({}, {
-        scrollTrigger: {
-          trigger: index,
-          start: 'top 60%',
-          end: 'bottom 40%',
-          onEnter: () => wipeBg(COLORS.void),
-          onEnterBack: () => wipeBg(COLORS.void),
+      gsap.to(
+        {},
+        {
+          scrollTrigger: {
+            trigger: index,
+            start: 'top 60%',
+            end: 'bottom 40%',
+            onEnter: () => wipeBg(COLORS.void),
+            onEnterBack: () => wipeBg(COLORS.void),
+          },
         },
-      })
+      )
     })
 
     return () => ctx.revert()
@@ -127,9 +133,7 @@ export default function Work() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <p className="kicker mb-4">
-                More projects
-              </p>
+              <p className="kicker mb-4">More projects</p>
               <h3 className="font-display text-4xl leading-none md:text-5xl">
                 Each one started <em className="text-accent-lift">with a question.</em>
               </h3>
@@ -148,9 +152,15 @@ export default function Work() {
                   rel="noopener noreferrer"
                   className="index-row group"
                 >
-                  <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-xs text-muted">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <span className="index-row__name">{p.name}</span>
-                  <ArrowUpRight size={22} className="index-row__arrow self-center" aria-hidden="true" />
+                  <ArrowUpRight
+                    size={22}
+                    className="index-row__arrow self-center"
+                    aria-hidden="true"
+                  />
                   <span className="font-display col-start-2 col-end-4 mt-3 max-w-xl text-xl leading-snug text-accent-lift italic">
                     {p.question}
                   </span>

@@ -13,12 +13,11 @@ export default function Contact() {
     >
       <div className="mx-auto max-w-7xl">
         <h2 id="contact-heading" className="statement max-w-[16ch]">
-          Show me something <em>I don’t understand yet.</em>
+          Have a system <em>that needs work?</em>
         </h2>
-        <p className="narrow-body mt-6">
-          A system, a protocol, a machine that won’t talk to anything else. Write to me.
+        <p className="mt-6 max-w-xl text-base text-fg">
+          {profile.site.availability} {profile.site.contactLine}
         </p>
-        <p className="mt-3 max-w-xl text-base text-fg">{profile.site.contactLine}</p>
 
         <a
           href={`mailto:${links.email}`}
@@ -45,7 +44,12 @@ export default function Contact() {
               dcbert
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="quiet-link">
+            <a
+              href={links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="quiet-link"
+            >
               <Linkedin size={16} aria-hidden="true" />
               LinkedIn
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -70,7 +74,7 @@ export default function Contact() {
                 href={o.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block min-h-6 py-1 underline decoration-line underline-offset-4 transition-colors hover:text-accent-lift"
+                className="about-inline-link min-h-6"
               >
                 {o.name}
               </a>{' '}

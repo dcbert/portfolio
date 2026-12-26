@@ -12,7 +12,7 @@ export default function IiotCaseStudy() {
           <b>Writing</b> · Architecture case study
         </p>
         <h1 className="article-title text-fg">{page.h1}</h1>
-        <Byline />
+        <Byline date={page.datePublished} />
         <p className="article-lede">
           From August 2020 to September 2025 I worked on Röchling Automotive’s central smart-factory
           platform for 22 plants and 400+ production lines. IIoT here means industrial internet of
@@ -28,16 +28,14 @@ export default function IiotCaseStudy() {
           <dl>
             <div>
               <dt>Team</dt>
-              <dd>
-                4-person application team. From Jun 2024 I also led the infrastructure team.
-              </dd>
+              <dd>4-person application team. From Jun 2024 I also led the infrastructure team.</dd>
             </div>
             <div>
               <dt>I did</dt>
               <dd>
-                Specialist, Smart Factory Applications (Aug 2020 – Aug 2022), then Team Leader
-                (Sep 2022 – Sep 2025): technical decisions, sprint planning, and hiring. From Jun
-                2024, infrastructure leadership as well (DBA, Linux servers).
+                Specialist, Smart Factory Applications (Aug 2020 – Aug 2022), then Team Leader (Sep
+                2022 – Sep 2025): technical decisions, sprint planning, and hiring. From Jun 2024,
+                infrastructure leadership as well (DBA, Linux servers).
               </dd>
             </div>
             <div>
@@ -51,8 +49,7 @@ export default function IiotCaseStudy() {
               <dt>The platform</dt>
               <dd>
                 Central smart-factory service across 22 plants: production by shift, maintenance,
-                KPIs, and Andon. The plants’ system of record for maintenance and scrap
-                declaration.
+                KPIs, and Andon. The plants’ system of record for maintenance and scrap declaration.
               </dd>
             </div>
           </dl>
@@ -68,8 +65,8 @@ export default function IiotCaseStudy() {
           <p>
             The central platform put production by shift, maintenance, KPIs from line to world
             level, and Andon (shop-floor status boards) on one system. It was the plants’ system of
-            record for maintenance and scrap declaration. The database grew to ~300 GB, at
-            ~10 GB/month from machine-to-machine data.
+            record for maintenance and scrap declaration. The database grew to ~300 GB, at ~10
+            GB/month from machine-to-machine data.
           </p>
         </section>
 
@@ -78,8 +75,8 @@ export default function IiotCaseStudy() {
           <p>
             The platform’s core modules were shift-based production, maintenance (logs, machine
             catalog, preventive maintenance), KPIs aggregated from a single line to worldwide, a
-            white-collar KPI app, a line station for operator data entry, and sector Andon
-            displays. They belong together because they share identity: a line, a shift, a plant.
+            white-collar KPI app, a line station for operator data entry, and sector Andon displays.
+            They belong together because they share identity: a line, a shift, a plant.
           </p>
 
           <h3>Shift-based production and line-station data entry</h3>
@@ -92,8 +89,8 @@ export default function IiotCaseStudy() {
           <h3>Maintenance logs, machine catalog, and preventive maintenance</h3>
           <p>
             Maintenance logs, the machine catalog, and preventive maintenance lived on those shared
-            entities. A technician closing a job and a supervisor watching Andon were looking at
-            one plant model.
+            entities. A technician closing a job and a supervisor watching Andon were looking at one
+            plant model.
           </p>
 
           <h3>Hierarchical KPIs and sector Andon</h3>
@@ -121,7 +118,7 @@ export default function IiotCaseStudy() {
           </p>
 
           <figure className="article-figure">
-            <figcaption>Sanitized system architecture</figcaption>
+            <figcaption>System architecture</figcaption>
             <div
               className="arch-board arch-board--stack"
               role="img"
@@ -152,19 +149,19 @@ export default function IiotCaseStudy() {
 
           <h3>A 4-person team on one frontend architecture</h3>
           <p>
-            Django REST Framework gave the domain a clean API contract. Vue.js views could be
-            reused across line stations, Andon, and management dashboards. As team leader I kept
-            plant onboarding from forking the platform; a project manager handled the onboarding
-            work itself.
+            Django REST Framework gave the domain a clean API contract. Vue.js views could be reused
+            across line stations, Andon, and management dashboards. As team leader I kept plant
+            onboarding from forking the platform; a project manager handled the onboarding work
+            itself.
           </p>
 
           <h3>PostgreSQL as the system of record</h3>
           <p>
             Line stations write often. KPI pages read widely. Those two workloads fight if every
-            dashboard query scans the same hot tables the shop floor is updating. The practical
-            work was to index the shift and time-range queries people actually run, keep line
-            writes fast, and isolate multi-plant aggregations so a worldwide KPI refresh cannot
-            stall a line station.
+            dashboard query scans the same hot tables the shop floor is updating. The practical work
+            was to index the shift and time-range queries people actually run, keep line writes
+            fast, and isolate multi-plant aggregations so a worldwide KPI refresh cannot stall a
+            line station.
           </p>
         </section>
 
@@ -176,9 +173,9 @@ export default function IiotCaseStudy() {
             also led the infrastructure team, including DBA work and Linux servers.
           </p>
           <p>
-            Slow KPI dashboards and stalled line stations rarely stop at the ORM. They continue
-            into PostgreSQL indexes, Linux I/O, and server tuning. Owning both the application and
-            the hosts shortened that diagnosis loop.
+            Slow KPI dashboards and stalled line stations rarely stop at the ORM. They continue into
+            PostgreSQL indexes, Linux I/O, and server tuning. Owning both the application and the
+            hosts shortened that diagnosis loop.
           </p>
         </section>
 
@@ -188,9 +185,9 @@ export default function IiotCaseStudy() {
             An off-the-shelf MES is the right buy when plants already share one process model and
             the vendor’s modules match that model. A custom Django / Vue.js / PostgreSQL platform
             pays off when plants are heterogeneous, when the company needs one KPI language from
-            line to worldwide, and when the team can own both the application and the database.
-            The cost of custom is permanent: you own upgrades, onboarding, and the 3 a.m. query
-            plan. The cost of a mismatch MES is also permanent: every plant keeps a shadow system.
+            line to worldwide, and when the team can own both the application and the database. The
+            cost of custom is permanent: you own upgrades, onboarding, and the 3 a.m. query plan.
+            The cost of a mismatch MES is also permanent: every plant keeps a shadow system.
           </p>
           <p>
             The honest test is whether the central model can absorb the next plant without a

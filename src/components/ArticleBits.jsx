@@ -17,27 +17,27 @@ export function InternalLink({ href, children }) {
   )
 }
 
-export function Byline() {
+const formatDate = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+
+export function Byline({ date }) {
   return (
     <p className="article-byline">
       By <InternalLink href="/about">Davide Bert</InternalLink>
       {' · '}
       <InternalLink href="/">davidebert.it</InternalLink>
+      {date ? (
+        <>
+          {' · '}
+          <time dateTime={date}>{formatDate(date)}</time>
+        </>
+      ) : null}
     </p>
-  )
-}
-
-export function AnswerBlock({ items }) {
-  return (
-    <section aria-labelledby="answer-ready" className="article-answers">
-      <h2 id="answer-ready">Direct answers</h2>
-      {items.map((item) => (
-        <div key={item.q}>
-          <h3>{item.q}</h3>
-          <p>{item.a}</p>
-        </div>
-      ))}
-    </section>
   )
 }
 

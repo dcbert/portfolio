@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { profile } from '@/data/profile'
 import { COLORS, prefersReducedMotion, wipeBg } from '@/lib/motion'
 
 const LINES = [
@@ -9,6 +10,8 @@ const LINES = [
   </>,
   <>Then I build my own.</>,
 ]
+
+const comfy = profile.openSource.find((o) => o.repo === 'Comfy-Org/ComfyUI')
 
 export default function Manifest() {
   const sectionRef = useRef(null)
@@ -60,7 +63,11 @@ export default function Manifest() {
 
         <div className="space-y-1 md:space-y-2">
           {LINES.map((line, i) => (
-            <p key={i} data-line className="statement text-[clamp(2.4rem,5.5vw,5.5rem)]! will-change-transform">
+            <p
+              key={i}
+              data-line
+              className="statement text-[clamp(2.4rem,5.5vw,5.5rem)]! will-change-transform"
+            >
               {line}
             </p>
           ))}
@@ -70,6 +77,19 @@ export default function Manifest() {
           <p data-body className="narrow-body md:col-span-5 md:col-start-6">
             Reading alone never sticks for me. The moment I have to make something talk to something
             else — a line, a miner, a GPU, a model — the gaps show up, and those are where I learn.
+          </p>
+          <p data-body className="narrow-body md:col-span-5 md:col-start-6">
+            In my free time I do the same with AI: I look into how the models work and how to get
+            more out of them. Most of it is experiments in ComfyUI, where I also have{' '}
+            <a
+              href={comfy.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="about-inline-link"
+            >
+              a merged pull request
+            </a>
+            .
           </p>
         </div>
       </div>

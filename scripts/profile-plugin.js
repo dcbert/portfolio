@@ -1,7 +1,7 @@
 /**
  * Vite plugin: builds everything that is not React from src/data/profile.js.
  *  - replaces {{tokens}} in index.html, about.html and the inner-page HTML entries
- *  - emits /llms.txt (also served in `vite dev`)
+ *  - emits /llms.txt (also served in `vite dev`) and /sitemap.xml
  *  - injects the GoatCounter script only when a site code is configured
  *  - rewrites pretty URLs to the matching HTML entry in dev and preview
  */
@@ -13,8 +13,8 @@ import {
   renderAboutJsonLd,
   renderJsonLd,
   renderLlms,
-  renderNoscript,
   renderPageJsonLd,
+  renderSitemap,
 } from './render.js'
 
 const { site, about } = profile
@@ -114,7 +114,6 @@ export function profilePlugin({ goatcounterEnv = '' } = {}) {
     ogImageUrl: `${site.url}${site.ogImage}`,
     ogImageAlt: `${site.name}: ${site.headline}`,
     jsonld: renderJsonLd(),
-    noscript: renderNoscript(),
   })
 
   const aboutTokens = () => ({
@@ -131,8 +130,8 @@ export function profilePlugin({ goatcounterEnv = '' } = {}) {
     pageMetaDescription: escapeHtml(page.metaDescription),
     pageUrl: `${site.url}${page.path}`,
     pageJsonld: renderPageJsonLd(page),
-    ogImageUrl: `${site.url}${site.ogImage}`,
-    ogImageAlt: `${site.name}: ${site.headline}`,
+    ogImageUrl: `${site.url}${page.ogImage ?? site.ogImage}`,
+    ogImageAlt: escapeHtml(page.ogImage ? page.h1 : `${site.name}: ${site.headline}`),
   })
 
   const profileData = {
@@ -168,6 +167,7 @@ export function profilePlugin({ goatcounterEnv = '' } = {}) {
 
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: renderLlms() })
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: renderSitemap() })
     },
 
     configureServer(server) {

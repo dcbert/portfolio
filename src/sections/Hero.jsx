@@ -59,16 +59,16 @@ export default function Hero({ onNavigate }) {
             {locationLine()}
           </p>
 
-          <p data-hero-in style={{ '--hi': 4 }} className="mt-3 max-w-xl text-sm text-muted">
-            {site.education}
-          </p>
-
-          <p data-hero-in style={{ '--hi': 5 }} className="mt-4 text-base text-fg">
+          <p data-hero-in style={{ '--hi': 4 }} className="mt-4 text-base text-fg">
             Configurator project open: 4 s → 0.9 s
           </p>
 
-          <p data-hero-in style={{ '--hi': 6 }} className="narrow-body mt-4">
+          <p data-hero-in style={{ '--hi': 5 }} className="narrow-body mt-4">
             {site.summary}
+          </p>
+
+          <p data-hero-in style={{ '--hi': 6 }} className="mt-4 text-base text-fg">
+            {site.availability}
           </p>
 
           <div

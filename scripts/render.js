@@ -1,7 +1,7 @@
 /**
  * Pure renderers: profile data in, strings out. Used by scripts/profile-plugin.js at build time.
  */
-import { profile, locationLine, cvUrl, roleLine } from '../src/data/profile.js'
+import { profile, cvUrl, roleLine } from '../src/data/profile.js'
 
 const { site, links } = profile
 
@@ -31,6 +31,7 @@ export function renderJsonLd() {
       'C#',
       '.NET',
       'React',
+      'TypeScript',
       'MySQL',
       'PostgreSQL',
       'Kubernetes',
@@ -51,53 +52,6 @@ export function renderJsonLd() {
   }
   // "</script" cannot appear inside the inline JSON.
   return JSON.stringify(data, null, 2).replaceAll('</', '<\\/')
-}
-
-export function renderNoscript() {
-  const roles = profile.experience
-    .map(
-      (e) =>
-        `<li><strong>${escapeHtml(e.title)}</strong>, ${escapeHtml(e.company)} (${escapeHtml(e.place)}), ${escapeHtml(e.when)}</li>`,
-    )
-    .join('\n        ')
-  const cases = profile.caseStudies
-    .map(
-      (c) =>
-        `<li><strong>${escapeHtml(c.title)}</strong> (${escapeHtml(c.context)}). ${escapeHtml(c.result)}</li>`,
-    )
-    .join('\n        ')
-  const projects = [
-    { name: profile.flagship.name, href: profile.flagship.repo },
-    ...profile.projects,
-  ]
-    .map((p) => `<li><a href="${escapeHtml(p.href)}">${escapeHtml(p.name)}</a></li>`)
-    .join('\n        ')
-  const path = cvUrl()
-  const cv = path
-    ? `\n        <p><a href="${escapeHtml(path)}">${escapeHtml(profile.cv.label)}</a></p>`
-    : ''
-  return `<noscript>
-      <main id="noscript-fallback" style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6;color:#E6EAF2">
-        <h1>${escapeHtml(site.name)}</h1>
-        <p><strong>${escapeHtml(site.headline)}</strong></p>
-        <p>${escapeHtml(locationLine())}</p>
-        <p>${escapeHtml(site.education)}</p>
-        <p>${escapeHtml(site.summary)}</p>
-        <h2>Experience</h2>
-        <ul>
-        ${roles}
-        </ul>
-        <h2>Case studies</h2>
-        <ul>
-        ${cases}
-        </ul>
-        <h2>Projects</h2>
-        <ul>
-        ${projects}
-        </ul>${cv}
-        <p><a href="${escapeHtml(links.linkedin)}">LinkedIn</a> · <a href="${escapeHtml(links.github)}">GitHub</a> · <a href="mailto:${escapeHtml(links.email)}">${escapeHtml(links.email)}</a></p>
-      </main>
-    </noscript>`
 }
 
 export function renderPageJsonLd(page) {
@@ -135,7 +89,9 @@ export function renderPageJsonLd(page) {
           name: page.title,
           description: page.metaDescription,
           url,
+          image: abs(page.ogImage),
           datePublished: page.datePublished,
+          dateModified: page.dateModified,
           author,
           publisher: author,
           mainEntityOfPage: url,
@@ -170,6 +126,7 @@ export function renderAboutJsonLd() {
         'C#',
         '.NET',
         'React',
+        'TypeScript',
         'Vue.js',
         'Python',
         'Django',
@@ -205,6 +162,10 @@ export function renderLlms() {
     out.push(`- ${page.h1}: ${site.url}${page.path}`)
   }
   out.push('')
+  out.push('## Where I can help')
+  out.push('')
+  for (const s of profile.services) out.push(`- ${s.title}: ${s.body} ${abs(s.href)}`)
+  out.push('')
   out.push('## Experience')
   out.push('')
   for (const e of profile.experience) {
@@ -239,6 +200,8 @@ export function renderLlms() {
   out.push('')
   out.push('## Contact')
   out.push('')
+  out.push(`${site.availability} ${site.contactLine}`)
+  out.push('')
   out.push(`- Email: ${links.email}`)
   out.push(`- LinkedIn: ${links.linkedin}`)
   out.push(`- GitHub: ${links.github}`)
@@ -250,10 +213,25 @@ export function renderLlms() {
   out.push('')
   for (const o of profile.offTheClock) {
     out.push(`- ${o.name}: ${o.blurb}. ${o.href}`)
-    if (o.repo) out.push(`  - Source: ${o.repo}`)
   }
   out.push('')
   return out.join('\n')
+}
+
+export function renderSitemap() {
+  const urls = [
+    { path: '/', dateModified: site.dateModified },
+    profile.about,
+    ...Object.values(profile.pages),
+  ]
+  const entries = urls.map(
+    (u) => `  <url>\n    <loc>${abs(u.path)}</loc>\n    <lastmod>${u.dateModified}</lastmod>\n  </url>`,
+  )
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join('\n')}
+</urlset>
+`
 }
 
 const ROOT = '<div id="root"></div>'

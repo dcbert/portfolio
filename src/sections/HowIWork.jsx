@@ -3,11 +3,11 @@ import { profile } from '@/data/profile'
 const PRINCIPLES = profile.principles
 
 const SOURCES = {
-  ewo: { label: 'ewo', href: '#experience' },
-  roechling: { label: 'Röchling', href: '#experience' },
-  fercam: { label: 'FERCAM', href: '#experience' },
-  miner: { label: 'MinerSentinel', href: 'https://github.com/dcbert/miner-sentinel' },
-  racc: { label: 'RaccBuddy', href: 'https://github.com/raccbuddy-labs/raccbuddy' },
+  ewo: { label: 'ewo' },
+  roechling: { label: 'Röchling' },
+  fercam: { label: 'FERCAM' },
+  miner: { label: 'MinerSentinel' },
+  racc: { label: 'RaccBuddy' },
 }
 
 const SKILLS = [

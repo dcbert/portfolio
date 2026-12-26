@@ -2,7 +2,7 @@
  * Build step: renders each React entry to HTML (dist-ssr/entry-server.js, built by `vite build --ssr`)
  * and writes it into the empty #root of the matching dist HTML file. Fails if anything is missing.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
@@ -37,4 +37,9 @@ await writePrettyUrl('about', aboutHtml)
 for (const page of Object.values(profile.pages)) {
   const html = await prerenderPage(resolve('dist', page.html), page.path)
   await writePrettyUrl(page.distDir, html)
+  // Same page as <path>.html, so GitHub Pages answers the canonical address (no trailing slash)
+  // directly. With only the folder it redirects. The folder copy keeps old slash links working.
+  const canonicalFile = resolve('dist', `${page.distDir}.html`)
+  await writeFile(canonicalFile, html)
+  if (canonicalFile !== resolve('dist', page.html)) await rm(resolve('dist', page.html))
 }

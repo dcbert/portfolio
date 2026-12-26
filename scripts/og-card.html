@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Source for public/og.png (1200x630). Render: open in Chrome at 1200x630 and screenshot. -->
+<!-- Source for the 1200x630 social images. Render: open in Chrome at 1200x630 and screenshot.
+     No query: public/og.png. ?card=iis, ?card=iiot or ?card=minersentinel: public/og-<card>.png. -->
 <meta charset="utf-8" />
 <!-- Local font files (same as the site, see src/fonts.css). No Google Fonts request. -->
 <style>
@@ -29,3 +30,27 @@
   </div>
   <div class="meta"><b>React · C# / .NET · Python · Kubernetes · Google Cloud</b><br />Trento, Italy (CET) · Project open 4 s → 0.9 s · davidebert.it</div>
 </div>
+<script>
+  const CARDS = {
+    iis: {
+      title: 'From Windows IIS to <em>Kubernetes on Google Cloud.</em>',
+      stack: '.NET · React 19 · MySQL · Pulumi',
+      line: 'Architecture case study · Project open 4 s → 0.9 s · davidebert.it',
+    },
+    iiot: {
+      title: 'A smart-factory platform <em>for 22 plants.</em>',
+      stack: 'Django · Vue.js · PostgreSQL',
+      line: 'Architecture case study · 400+ production lines · davidebert.it',
+    },
+    minersentinel: {
+      title: 'MinerSentinel: <em>one dashboard for mixed home fleets.</em>',
+      stack: 'Bitaxe · Avalon · NMAxe · NerdNOS',
+      line: 'Open source, self-hosted · Umbrel or Docker · davidebert.it',
+    },
+  }
+  const card = CARDS[new URLSearchParams(location.search).get('card')]
+  if (card) {
+    document.querySelector('h1').innerHTML = card.title
+    document.querySelector('.meta').innerHTML = `<b>${card.stack}</b><br />${card.line}`
+  }
+</script>

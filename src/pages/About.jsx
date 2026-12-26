@@ -93,9 +93,8 @@ export default function About() {
             {ewo.company}, lighting manufacturer · Italy — {ewo.title} (Oct 2025 – present)
           </h3>
           <p>
-            {ewo.place}. {ewo.bullets[0]} {ewo.bullets[1]} {ewo.bullets[2]} {ewo.bullets[3]}{' '}
-            {ewo.bullets[4]} Stack: C#, .NET, React 19, MySQL, Kubernetes, Google Cloud, Pulumi,
-            GitLab CI.{' '}
+            {ewo.place}. {ewo.bullets.join(' ')} Stack: C#, .NET, React 19, MySQL, Kubernetes,
+            Google Cloud, Pulumi, GitLab CI.{' '}
             <a href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi" className="about-inline-link">
               How I moved the configurator to Kubernetes
             </a>
@@ -142,7 +141,11 @@ export default function About() {
             <a href="/writing/smart-factory-iiot-django-postgresql" className="about-inline-link">
               the 22-plant smart-factory platform
             </a>
-            . Index: <a href="/writing" className="about-inline-link">writing</a>.
+            . Index:{' '}
+            <a href="/writing" className="about-inline-link">
+              writing
+            </a>
+            .
           </p>
         </section>
 
@@ -184,9 +187,7 @@ export default function About() {
 
           {aboutProjects.map((p) => (
             <div key={p.name}>
-              <h3>
-                {p.href ? <ExtLink href={p.href}>{p.name}</ExtLink> : p.name}
-              </h3>
+              <h3>{p.href ? <ExtLink href={p.href}>{p.name}</ExtLink> : p.name}</h3>
               <p>{p.line}</p>
             </div>
           ))}
@@ -241,7 +242,7 @@ export default function About() {
             ) : null}
           </ul>
           <p>
-            {site.contactLine} Write to {links.email}.
+            {site.availability} {site.contactLine} Write to {links.email}.
           </p>
         </section>
       </div>
