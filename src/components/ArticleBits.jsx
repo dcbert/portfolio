@@ -4,7 +4,11 @@ export function ExtLink({ href, children }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className="about-inline-link">
       {children}
-      <ArrowUpRight size={14} aria-hidden="true" />
+      {/* Word joiner: the arrow never starts a line on its own. */}
+      <span className="whitespace-nowrap">
+        {'\u2060'}
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </span>
     </a>
   )
 }

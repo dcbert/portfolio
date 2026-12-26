@@ -1,11 +1,13 @@
-import { ArrowUpRight, Download } from 'lucide-react'
-import { cvUrl, profile } from '@/data/profile'
+import { Download } from 'lucide-react'
+import { cvUrl, profile, roleLine } from '@/data/profile'
 import CvLink from '@/components/CvLink'
+import { ExtLink, InternalLink } from '@/components/ArticleBits'
 
 const {
   site,
   links,
   about,
+  experience,
   flagship,
   projects,
   aboutProjects,
@@ -19,22 +21,15 @@ const PORTRAIT = `${BASE}${site.portrait}`
 const PORTRAIT_WEBP = `${BASE}${site.portraitWebp}`
 
 const minerCase = caseStudies.find((c) => c.id === 'minersentinel')
-const ewo = profile.experience.find((e) => e.company === 'ewo')
-const roechlingLead = profile.experience.find(
-  (e) => e.company === 'Röchling Automotive' && e.title.startsWith('Team Leader'),
-)
-const roechlingSpecialist = profile.experience.find(
-  (e) => e.company === 'Röchling Automotive' && e.title.startsWith('Specialist'),
-)
-const fercam = profile.experience.find((e) => e.company === 'FERCAM')
-
-function ExtLink({ href, children }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="about-inline-link">
-      {children}
-      <ArrowUpRight size={14} aria-hidden="true" />
-    </a>
-  )
+/** Stack and article link per job; the facts themselves come from profile.experience. */
+const JOB_EXTRAS = {
+  'Senior Software Developer': {
+    stack: caseStudies.find((c) => c.id === 'ewo').stack.join(', '),
+    link: caseStudies.find((c) => c.id === 'ewo').links[0],
+  },
+  'Team Leader, Smart Factory Applications': {
+    link: caseStudies.find((c) => c.id === 'roechling').links[0],
+  },
 }
 
 export default function About() {
@@ -89,45 +84,28 @@ export default function About() {
 
         <section aria-labelledby="about-career">
           <h2 id="about-career">Engineering career at a glance</h2>
-          <h3>
-            {ewo.company}, lighting manufacturer · Italy — {ewo.title} (Oct 2025 – present)
-          </h3>
-          <p>
-            {ewo.place}. {ewo.bullets.join(' ')} Stack: C#, .NET, React 19, TypeScript, MySQL,
-            Kubernetes, Google Cloud, Pulumi, GitLab CI.{' '}
-            <a href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi" className="about-inline-link">
-              How I moved the configurator to Kubernetes
-            </a>
-            .
-          </p>
-
-          <h3>
-            {roechlingLead.company}, automotive supplier · Italy — {roechlingLead.title} (Sep 2022 –
-            Sep 2025)
-          </h3>
-          <p>
-            {roechlingLead.place}. {roechlingLead.bullets[0]} {roechlingLead.bullets[1]}{' '}
-            {roechlingLead.bullets[2]}{' '}
-            <a href="/writing/smart-factory-iiot-django-postgresql" className="about-inline-link">
-              How the 22-plant smart-factory platform is built
-            </a>
-            .
-          </p>
-
-          <h3>
-            {roechlingSpecialist.company}, automotive supplier · Italy — {roechlingSpecialist.title}{' '}
-            (Aug 2020 – Aug 2022)
-          </h3>
-          <p>
-            {roechlingSpecialist.place}. {roechlingSpecialist.bullets[0]}
-          </p>
-
-          <h3>
-            {fercam.company}, logistics · Italy — {fercam.title} (Feb 2018 – Jul 2020)
-          </h3>
-          <p>
-            {fercam.place}. {fercam.bullets[0]} {fercam.bullets[1]}
-          </p>
+          {experience.map((job) => {
+            const { stack, link } = JOB_EXTRAS[job.title] ?? {}
+            return (
+              <div key={job.when}>
+                <h3>{job.title}</h3>
+                <p className="job-meta">
+                  {roleLine(job)} · {job.when}
+                </p>
+                <ul>
+                  {job.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                  {stack ? <li>Stack: {stack}.</li> : null}
+                </ul>
+                {link ? (
+                  <p className="job-link">
+                    <InternalLink href={link.href}>{link.label}</InternalLink>
+                  </p>
+                ) : null}
+              </div>
+            )
+          })}
         </section>
 
         <section aria-labelledby="about-writing">
@@ -241,9 +219,6 @@ export default function About() {
               </li>
             ) : null}
           </ul>
-          <p>
-            {site.availability} {site.contactLine} Write to {links.email}.
-          </p>
         </section>
       </div>
     </article>

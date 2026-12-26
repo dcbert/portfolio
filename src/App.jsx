@@ -46,7 +46,6 @@ export default function App() {
 
   return (
     <>
-      <div className="color-field" aria-hidden="true" />
       <SkipLink />
       <TopBar onNavigate={navigate} />
       <ProgressRail />

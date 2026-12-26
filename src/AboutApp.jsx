@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import SiteFooter from '@/components/SiteFooter'
 import SkipLink from '@/components/SkipLink'
 import TopBar from '@/components/TopBar'
 import About from '@/pages/About'
@@ -19,12 +20,12 @@ export default function AboutApp() {
 
   return (
     <>
-      <div className="color-field" aria-hidden="true" />
       <SkipLink />
       <TopBar page="about" />
       <main id="main" className="page">
         <About />
       </main>
+      <SiteFooter />
     </>
   )
 }

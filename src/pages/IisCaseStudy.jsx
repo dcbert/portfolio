@@ -159,7 +159,7 @@ export default function IisCaseStudy() {
                   <div className="arch-node">React 19 frontend</div>
                   <div className="arch-node">.NET API</div>
                 </div>
-                <div className="arch-arrow" aria-hidden="true">
+                <div className="arch-arrow arch-arrow--grow" aria-hidden="true">
                   ↓
                 </div>
                 <div className="arch-node">MySQL relational catalog</div>

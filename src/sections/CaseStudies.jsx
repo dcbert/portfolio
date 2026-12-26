@@ -88,7 +88,7 @@ export default function CaseStudies() {
                           {external ? (
                             <ArrowUpRight size={15} aria-hidden="true" />
                           ) : (
-                            <span aria-hidden="true"> →</span>
+                            <span aria-hidden="true">&nbsp;→</span>
                           )}
                         </a>
                       )

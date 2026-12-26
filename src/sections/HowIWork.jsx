@@ -129,7 +129,7 @@ export default function HowIWork() {
               <p className="mt-4 flex flex-col items-start gap-2">
                 <a href="#experience" className="case-link">
                   Paid work
-                  <span aria-hidden="true"> →</span>
+                  <span aria-hidden="true">&nbsp;→</span>
                 </a>
                 <a
                   href="https://github.com/dcbert/miner-sentinel"
@@ -138,7 +138,7 @@ export default function HowIWork() {
                   className="case-link"
                 >
                   MinerSentinel repository
-                  <span aria-hidden="true"> →</span>
+                  <span aria-hidden="true">&nbsp;→</span>
                 </a>
                 <a
                   href="https://github.com/raccbuddy-labs/raccbuddy"
@@ -147,7 +147,7 @@ export default function HowIWork() {
                   className="case-link"
                 >
                   RaccBuddy repository
-                  <span aria-hidden="true"> →</span>
+                  <span aria-hidden="true">&nbsp;→</span>
                 </a>
               </p>
             </div>

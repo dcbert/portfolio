@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ArrowUpRight, Box } from 'lucide-react'
 import gsap from 'gsap'
 import MinerDashboard from '@/visuals/MinerDashboard'
-import { COLORS, prefersReducedMotion, wipeBg } from '@/lib/motion'
+import { prefersReducedMotion } from '@/lib/motion'
 import { profile } from '@/data/profile'
 
 const { flagship, projects } = profile
@@ -17,20 +17,6 @@ export default function Work() {
     if (!feature || !index || prefersReducedMotion()) return
 
     const ctx = gsap.context(() => {
-      gsap.to(
-        {},
-        {
-          scrollTrigger: {
-            trigger: feature,
-            start: 'top 60%',
-            end: 'bottom 40%',
-            onEnter: () => wipeBg(COLORS.surface),
-            onEnterBack: () => wipeBg(COLORS.surface),
-            onLeaveBack: () => wipeBg(COLORS.void),
-          },
-        },
-      )
-
       gsap.fromTo(
         '[data-ms-dash]',
         { y: 60, opacity: 0 },
@@ -54,19 +40,6 @@ export default function Work() {
           },
         )
       })
-
-      gsap.to(
-        {},
-        {
-          scrollTrigger: {
-            trigger: index,
-            start: 'top 60%',
-            end: 'bottom 40%',
-            onEnter: () => wipeBg(COLORS.void),
-            onEnterBack: () => wipeBg(COLORS.void),
-          },
-        },
-      )
     })
 
     return () => ctx.revert()
@@ -76,7 +49,7 @@ export default function Work() {
     <section id="work" aria-labelledby="work-heading">
       <div
         ref={featureRef}
-        className="chapter flex flex-col justify-center px-5 py-20 md:px-10 md:py-28"
+        className="chapter flex flex-col justify-center bg-surface px-5 py-20 md:px-10 md:py-28"
       >
         <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-12 lg:items-center">
           <div className="min-w-0 lg:col-span-5 [container-type:inline-size]">
@@ -109,7 +82,7 @@ export default function Work() {
               </a>
               <a href="/projects/minersentinel" className="case-link">
                 MinerSentinel project page
-                <span aria-hidden="true"> →</span>
+                <span aria-hidden="true">&nbsp;→</span>
               </a>
               <a
                 href={flagship.repo}

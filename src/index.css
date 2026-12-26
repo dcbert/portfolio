@@ -18,7 +18,6 @@
 :root {
   color-scheme: dark;
   --bar-h: 4.25rem;
-  --chapter-bg: #0a1020;
   --accent: #60a5fa;
   --accent-lift: #93c5fd;
 }
@@ -42,7 +41,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  background: var(--chapter-bg);
+  background: var(--color-void);
   color: var(--color-fg);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -81,15 +80,6 @@ a {
   font-family: var(--font-mono);
 }
 
-.color-field {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: var(--chapter-bg);
-  transition: background-color 0.6s ease;
-}
-
 .page {
   position: relative;
   z-index: 1;
@@ -111,10 +101,12 @@ a {
   top: 1rem;
 }
 
-/* Progress rail: vertical line on the right edge, dot travels with page progress. */
+/* Progress rail: vertical line on the right edge, dot travels with page progress.
+   Only shown where the page margin is wide enough to keep it clear of the text. */
 .progress-rail {
+  display: none;
   position: fixed;
-  right: 0.5rem;
+  right: 1rem;
   top: 50%;
   z-index: 40;
   width: 1px;
@@ -123,7 +115,13 @@ a {
   pointer-events: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
+  .progress-rail {
+    display: block;
+  }
+}
+
+@media (min-width: 1400px) {
   .progress-rail {
     right: 2rem;
   }
@@ -258,7 +256,7 @@ main > section[id] {
 @media (min-width: 768px) {
   .top-bar__desktop {
     display: flex;
-    gap: 1.25rem;
+    gap: clamp(0.25rem, 5vw - 2.25rem, 1.25rem);
   }
 
   .top-bar__mobile,
@@ -269,6 +267,7 @@ main > section[id] {
 
 .top-bar__link {
   justify-content: center;
+  white-space: nowrap;
   padding: 0 0.5rem;
   font-size: 0.8rem;
   letter-spacing: 0.14em;
@@ -402,6 +401,32 @@ main > section[id] {
   text-wrap: balance;
 }
 
+/* Short laptop screens: a wider, tighter hero keeps the buttons in the first view. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  #hero {
+    padding-top: 5.5rem;
+    padding-bottom: 2rem;
+  }
+
+  #hero .hero-name {
+    font-size: clamp(3rem, 5vw, 5rem);
+  }
+
+  #hero .role-title {
+    max-width: 40ch;
+    font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  }
+
+  #hero .narrow-body {
+    max-width: 44rem;
+  }
+
+  #hero figure {
+    max-width: 19rem;
+    margin-left: auto;
+  }
+}
+
 .narrow-body {
   max-width: 34rem;
   color: var(--color-muted);
@@ -471,11 +496,11 @@ main > section[id] {
   color: var(--accent-lift);
 }
 
+/* Inline-block, not flex: when the label wraps, the arrow stays next to its last word. */
 .case-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+  display: inline-block;
   min-height: 44px;
+  padding-block: 0.65rem;
   color: var(--accent-lift);
   font-size: 0.95rem;
   text-decoration: underline;
@@ -547,11 +572,8 @@ main > section[id] {
   font-weight: 500;
 }
 
-.about-inline-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  max-width: 100%;
+.about-inline-link,
+.about-prose a[href^='mailto:'] {
   overflow-wrap: anywhere;
   color: var(--accent-lift);
   text-decoration: underline;
@@ -562,8 +584,30 @@ main > section[id] {
   overflow-wrap: anywhere;
 }
 
-.about-inline-link:hover {
+.about-inline-link:hover,
+.about-prose a[href^='mailto:']:hover {
   color: var(--color-fg);
+}
+
+.about-inline-link svg {
+  display: inline;
+  margin-left: 0.2rem;
+  vertical-align: -0.1em;
+}
+
+/* Icon before the label (CV download). */
+.about-inline-link > svg {
+  margin: 0 0.2rem 0 0;
+}
+
+/* About: one job = title, company line, bullets, then stack and article link. */
+.about-prose .job-meta {
+  color: var(--color-fg);
+  font-size: 0.95rem;
+}
+
+.about-prose .job-link {
+  margin-top: 0.75rem;
 }
 
 .article-title {
@@ -661,9 +705,16 @@ main > section[id] {
 }
 
 .arch-col {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.45rem;
-  justify-items: stretch;
+}
+
+/* Fills the height a shorter column is missing, so the rows below it line up. */
+.arch-arrow--grow {
+  display: grid;
+  flex-grow: 1;
+  place-items: center;
 }
 
 .arch-board--stack {
@@ -818,7 +869,7 @@ main > section[id] {
 
 .article-code {
   overflow-x: auto;
-  margin: 0;
+  margin: 0.85rem 0 1.25rem;
   padding: 1rem;
   border: 1px solid var(--color-line);
   border-radius: 14px;
@@ -843,6 +894,11 @@ main > section[id] {
   border: 1px solid var(--color-line);
   border-radius: 999px;
   color: var(--color-fg);
+}
+
+/* The list spacing of .about-prose would push every pill but the first down. */
+.about-prose .article-kpi li {
+  margin-top: 0;
 }
 
 .article-kpi li:not(:last-child)::after {
@@ -965,10 +1021,6 @@ main > section[id] {
     transition: none;
   }
 
-  .color-field {
-    transition: none;
-  }
-
   .progress-rail {
     display: none;
   }
@@ -1000,7 +1052,6 @@ main > section[id] {
 
   .top-bar,
   .progress-rail,
-  .color-field,
   .skip-link {
     display: none !important;
   }

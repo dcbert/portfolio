@@ -53,7 +53,7 @@ export default function Experience() {
                     <p className="mt-4">
                       <a href={caseLink.href} className="case-link">
                         {caseLink.label}
-                        <span aria-hidden="true"> →</span>
+                        <span aria-hidden="true">&nbsp;→</span>
                       </a>
                     </p>
                   )}

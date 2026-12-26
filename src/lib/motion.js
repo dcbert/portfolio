@@ -80,14 +80,3 @@ export function createMotion() {
     },
   }
 }
-
-export function wipeBg(color) {
-  document.documentElement.style.setProperty('--chapter-bg', color)
-}
-
-/** Section backgrounds. The values live in the @theme block of src/index.css. */
-export const COLORS = {
-  void: 'var(--color-void)',
-  surface: 'var(--color-surface)',
-  blueField: 'var(--color-blue-field)',
-}

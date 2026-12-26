@@ -1,8 +1,9 @@
-import { ArrowUpRight, Download, Github, Linkedin, Mail } from 'lucide-react'
+import { Download } from 'lucide-react'
 import { profile } from '@/data/profile'
 import CvLink from '@/components/CvLink'
+import { EmailLink, FooterLinks } from '@/components/ContactLinks'
 
-const { links, offTheClock } = profile
+const { offTheClock } = profile
 
 export default function Contact() {
   return (
@@ -19,16 +20,7 @@ export default function Contact() {
           {profile.site.availability} {profile.site.contactLine}
         </p>
 
-        <a
-          href={`mailto:${links.email}`}
-          className="contact-email group mt-10 inline-flex min-h-11 items-center gap-3 border-b border-line pb-2 font-display text-3xl transition-colors hover:border-accent hover:text-accent-lift md:text-5xl"
-        >
-          <Mail size={28} strokeWidth={1.5} aria-hidden="true" />
-          <span className="email-text">
-            <span>{links.email.slice(0, links.email.indexOf('@') + 1)}</span>
-            <span>{links.email.slice(links.email.indexOf('@') + 1)}</span>
-          </span>
-        </a>
+        <EmailLink className="mt-10 text-3xl md:text-5xl" />
 
         <div className="mt-8">
           <CvLink className="cta">
@@ -37,33 +29,7 @@ export default function Contact() {
           </CvLink>
         </div>
 
-        <div className="mt-24 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-x-6">
-            <a href={links.github} target="_blank" rel="noopener noreferrer" className="quiet-link">
-              <Github size={16} aria-hidden="true" />
-              dcbert
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-            <a
-              href={links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="quiet-link"
-            >
-              <Linkedin size={16} aria-hidden="true" />
-              LinkedIn
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-            <a href={links.x} target="_blank" rel="noopener noreferrer" className="quiet-link">
-              X @bertdev
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-          <span>
-            Trentino-Alto Adige, Italy · ©{' '}
-            <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.site.name}
-          </span>
-        </div>
+        <FooterLinks className="mt-24" />
 
         <p className="mt-4 text-xs text-muted">
           Off the clock:{' '}
@@ -74,7 +40,7 @@ export default function Contact() {
                 href={o.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="about-inline-link min-h-6"
+                className="about-inline-link inline-block! min-h-6"
               >
                 {o.name}
               </a>{' '}
