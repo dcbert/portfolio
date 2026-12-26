@@ -25,7 +25,7 @@ export default function Services() {
                   className="case-link"
                 >
                   {s.proof}
-                  <span aria-hidden="true"> →</span>
+                  <span aria-hidden="true">&nbsp;→</span>
                 </a>
               </p>
             </li>

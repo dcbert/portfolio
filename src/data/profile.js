@@ -20,7 +20,7 @@ export const profile = {
     metaDescription:
       'Senior full-stack engineer in Italy (CET): React, C#/.NET, Python/Django, Kubernetes on Google Cloud. Configurator project open 4 s → 0.9 s. Smart-factory platform across 22 plants.',
     socialDescription:
-      'Senior full-stack engineer: React, C#/.NET, Python/Django, Kubernetes on Google Cloud. Configurator project open 4 s → 0.9 s.',
+      'Senior full-stack engineer: React, C#/.NET, Python/Django, Kubernetes on Google Cloud. Smart-factory platform across 22 plants.',
     keywords:
       'Davide Bert, Senior Full-Stack Software Engineer, .NET, React, TypeScript, Kubernetes, Django, PostgreSQL',
     location: 'Trento, Italy (CET)',

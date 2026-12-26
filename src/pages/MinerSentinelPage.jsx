@@ -52,7 +52,7 @@ export default function MinerSentinelPage() {
             <img
               src="/minersentinel/overview-dashboard.webp"
               alt="MinerSentinel overview dashboard showing fleet hashrate, acceptance rate, best share, power usage, and 30-day charts"
-              width="1433"
+              width="1418"
               height="772"
             />
             <figcaption>
@@ -123,7 +123,7 @@ export default function MinerSentinelPage() {
               src="/minersentinel/device-controls.webp"
               loading="lazy"
               alt="MinerSentinel device controls for a Bitaxe, including reboot and fan speed"
-              width="1433"
+              width="1418"
               height="772"
             />
             <figcaption>
@@ -144,7 +144,7 @@ export default function MinerSentinelPage() {
               src="/minersentinel/analytics-dashboard.webp"
               loading="lazy"
               alt="MinerSentinel analytics view with solo mining outlook, best-share predictions, and top shares"
-              width="1433"
+              width="1418"
               height="772"
             />
             <figcaption>

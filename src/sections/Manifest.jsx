@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { profile } from '@/data/profile'
-import { COLORS, prefersReducedMotion, wipeBg } from '@/lib/motion'
+import { prefersReducedMotion } from '@/lib/motion'
 
 const LINES = [
   <>First I want to know how it works.</>,
@@ -29,21 +29,6 @@ export default function Manifest() {
         stagger: 0.12,
         scrollTrigger: { trigger: section, start: 'top 75%', once: true },
       })
-
-      gsap.to(
-        {},
-        {
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 60%',
-            end: 'bottom 40%',
-            onEnter: () => wipeBg(COLORS.blueField),
-            onEnterBack: () => wipeBg(COLORS.blueField),
-            onLeave: () => wipeBg(COLORS.void),
-            onLeaveBack: () => wipeBg(COLORS.void),
-          },
-        },
-      )
     }, section)
 
     return () => ctx.revert()
@@ -53,7 +38,7 @@ export default function Manifest() {
     <section
       id="manifest"
       ref={sectionRef}
-      className="chapter overflow-hidden px-5 py-16 md:px-10 md:py-24"
+      className="chapter overflow-hidden bg-blue-field px-5 py-16 md:px-10 md:py-24"
       aria-labelledby="manifest-heading"
     >
       <div className="mx-auto w-full max-w-7xl">

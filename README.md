@@ -25,13 +25,14 @@ src/
   pages/               # pre-rendered writing and project pages
   index.css            # design tokens, layout, typography
   lib/motion.js        # Lenis + ScrollTrigger setup, reduced-motion
-  components/          # TopBar, ProgressRail, SkipLink, CvLink
+  components/          # TopBar, ProgressRail, SkipLink, CvLink, ContactLinks, SiteFooter
   sections/            # Hero → Services → Experience → CaseStudies → Work → OpenSource → HowIWork → Manifest → Contact
   visuals/             # project visuals (e.g. MinerDashboard)
   data/profile.js      # single source of truth: name, headline, links, experience, projects
 scripts/               # Vite plugin that builds meta tags, JSON-LD, sitemap.xml and llms.txt
 public/
-  me.jpg + me.webp, og.png, Davide_Bert_CV_public.pdf, og-*.png, 404.html, robots.txt
+  me.jpg + me.webp, og.png, Davide_Bert_CV_public.pdf, og-*.png, robots.txt
+404.html                # not-found page (built by Vite so it shares the site fonts)
 ```
 
 ## Content

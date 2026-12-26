@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import SiteFooter from '@/components/SiteFooter'
 import SkipLink from '@/components/SkipLink'
 import TopBar from '@/components/TopBar'
 import IisCaseStudy from '@/pages/IisCaseStudy'
@@ -37,12 +38,12 @@ export default function PageApp({ page }) {
 
   return (
     <>
-      <div className="color-field" aria-hidden="true" />
       <SkipLink />
       <TopBar page={page} />
       <main id="main" className="page">
         <View />
       </main>
+      <SiteFooter />
     </>
   )
 }

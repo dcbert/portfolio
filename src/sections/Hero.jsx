@@ -1,6 +1,4 @@
-import { useEffect } from 'react'
 import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react'
-import { COLORS, wipeBg } from '@/lib/motion'
 import { locationLine, profile } from '@/data/profile'
 import CvLink from '@/components/CvLink'
 
@@ -10,10 +8,6 @@ const PORTRAIT = `${BASE}${site.portrait}`
 const PORTRAIT_WEBP = `${BASE}${site.portraitWebp}`
 
 export default function Hero({ onNavigate }) {
-  useEffect(() => {
-    wipeBg(COLORS.void)
-  }, [])
-
   const go = (hash) => (e) => {
     e.preventDefault()
     onNavigate?.(hash)

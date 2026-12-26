@@ -79,6 +79,7 @@ function prerenderPlugin() {
       order: 'post',
       async handler(html, ctx) {
         if (ctx.server) {
+          if (!html.includes('id="root"')) return html
           const { render } = await ctx.server.ssrLoadModule('/src/entry-server.jsx')
           return injectRoot(html, render(renderUrlFromCtx(ctx)))
         }
