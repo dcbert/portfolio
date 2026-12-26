@@ -22,7 +22,8 @@ const SKILLS = [
       },
       {
         name: 'React',
-        proof: 'Configurator front ends at work, and the dashboard of MinerSentinel.',
+        proof:
+          'Configurator front ends at work, in TypeScript, and the dashboard of MinerSentinel.',
         seen: ['ewo', 'miner'],
       },
       {

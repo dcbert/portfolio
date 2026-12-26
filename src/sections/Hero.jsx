@@ -59,21 +59,17 @@ export default function Hero({ onNavigate }) {
             {locationLine()}
           </p>
 
-          <p data-hero-in style={{ '--hi': 4 }} className="mt-4 text-base text-fg">
-            Configurator project open: 4 s → 0.9 s
-          </p>
-
-          <p data-hero-in style={{ '--hi': 5 }} className="narrow-body mt-4">
+          <p data-hero-in style={{ '--hi': 4 }} className="narrow-body mt-4">
             {site.summary}
           </p>
 
-          <p data-hero-in style={{ '--hi': 6 }} className="mt-4 text-base text-fg">
+          <p data-hero-in style={{ '--hi': 5 }} className="mt-4 text-base text-fg">
             {site.availability}
           </p>
 
           <div
             data-hero-in
-            style={{ '--hi': 7 }}
+            style={{ '--hi': 6 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
             <CvLink className="cta cta--accent">
@@ -115,7 +111,7 @@ export default function Hero({ onNavigate }) {
 
         <div className="relative hidden lg:col-span-4 lg:block">
           <figure className="relative">
-            <picture data-hero-in style={{ '--hi': 8 }}>
+            <picture data-hero-in style={{ '--hi': 7 }}>
               <source srcSet={PORTRAIT_WEBP} type="image/webp" />
               <img
                 src={PORTRAIT}

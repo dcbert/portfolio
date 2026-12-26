@@ -206,6 +206,7 @@ export const profile = {
         'C#',
         '.NET',
         'React 19',
+        'TypeScript',
         'MySQL',
         'Kubernetes',
         'Google Cloud',
@@ -275,6 +276,12 @@ export const profile = {
       body: 'Production, maintenance and KPIs on one system, from a single line to 22 plants.',
       proof: 'How the smart-factory platform is built',
       href: '/writing/smart-factory-iiot-django-postgresql',
+    },
+    {
+      title: 'Using AI coding agents well',
+      body: 'Shared rules, skills and commit hooks that keep agents consistent across repositories, with a person reviewing every change.',
+      proof: 'prime-directive-workflow on GitHub',
+      href: 'https://github.com/dcbert/prime-directive-workflow',
     },
   ],
 
