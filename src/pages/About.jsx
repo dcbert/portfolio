@@ -93,8 +93,8 @@ export default function About() {
             {ewo.company}, lighting manufacturer · Italy — {ewo.title} (Oct 2025 – present)
           </h3>
           <p>
-            {ewo.place}. {ewo.bullets.join(' ')} Stack: C#, .NET, React 19, MySQL, Kubernetes,
-            Google Cloud, Pulumi, GitLab CI.{' '}
+            {ewo.place}. {ewo.bullets.join(' ')} Stack: C#, .NET, React 19, TypeScript, MySQL,
+            Kubernetes, Google Cloud, Pulumi, GitLab CI.{' '}
             <a href="/writing/iis-dotnet-to-kubernetes-gcp-pulumi" className="about-inline-link">
               How I moved the configurator to Kubernetes
             </a>

@@ -164,7 +164,7 @@ export function renderLlms() {
   out.push('')
   out.push('## Where I can help')
   out.push('')
-  for (const s of profile.services) out.push(`- ${s.title}: ${s.body} ${abs(s.href)}`)
+  for (const s of profile.services) out.push(`- ${s.title}: ${s.body} ${s.href.startsWith('http') ? s.href : abs(s.href)}`)
   out.push('')
   out.push('## Experience')
   out.push('')
