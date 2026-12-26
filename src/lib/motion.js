@@ -34,8 +34,7 @@ export function createMotion() {
         window.removeEventListener('scroll', onWindowScroll)
       },
       scrollTo(target) {
-        const el =
-          typeof target === 'string' ? document.querySelector(target) : target
+        const el = typeof target === 'string' ? document.querySelector(target) : target
         el?.scrollIntoView({ behavior: 'auto', block: 'start' })
       },
     }
@@ -59,8 +58,6 @@ export function createMotion() {
   gsap.ticker.add(tickerFn)
   gsap.ticker.lagSmoothing(0)
 
-  window.__lenis = lenis
-
   const onLoad = () => {
     ScrollTrigger.refresh()
     lenis.resize()
@@ -76,7 +73,6 @@ export function createMotion() {
       window.removeEventListener('load', onLoad)
       gsap.ticker.remove(tickerFn)
       lenis.destroy()
-      window.__lenis = null
       ScrollTrigger.getAll().forEach((t) => t.kill())
     },
     scrollTo(target, opts = {}) {
@@ -89,9 +85,9 @@ export function wipeBg(color) {
   document.documentElement.style.setProperty('--chapter-bg', color)
 }
 
+/** Section backgrounds. The values live in the @theme block of src/index.css. */
 export const COLORS = {
-  void: '#0A1020',
-  charcoal: '#101A2E',
-  blueField: '#0E2348',
-  surface: '#16223A',
+  void: 'var(--color-void)',
+  surface: 'var(--color-surface)',
+  blueField: 'var(--color-blue-field)',
 }

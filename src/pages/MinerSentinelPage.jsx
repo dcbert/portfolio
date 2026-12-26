@@ -26,20 +26,15 @@ export default function MinerSentinelPage() {
           <a href="#ms-install" className="cta">
             Docker
           </a>
-          <a
-            href={flagship.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cta"
-          >
+          <a href={flagship.repo} target="_blank" rel="noopener noreferrer" className="cta">
             GitHub
           </a>
         </div>
         <p className="article-lede">
-          MinerSentinel is an MIT-licensed, self-hosted monitor for mixed home Bitcoin ASIC
-          fleets. It puts Bitaxe, Avalon, NMAxe, and NerdNOS in one registry with canonical
-          units, alerts, and controls. It is published on the Umbrel App Store and has 4,700+
-          Docker Hub pulls per service image.
+          MinerSentinel is an MIT-licensed, self-hosted monitor for mixed home Bitcoin ASIC fleets.
+          It puts Bitaxe, Avalon, NMAxe, and NerdNOS in one registry with canonical units, alerts,
+          and controls. It is published on the Umbrel App Store and has 4,700+ Docker Hub pulls per
+          service image.
         </p>
       </header>
 
@@ -47,15 +42,15 @@ export default function MinerSentinelPage() {
         <section aria-labelledby="ms-why">
           <h2 id="ms-why">Why mixed home ASIC fleets break single-vendor dashboards</h2>
           <p>
-            Every miner vendor answers the same question differently: what is this device
-            actually doing? AxeOS HTTP devices such as Bitaxe and NerdQAxe, NMAxe, NerdNOS, and
-            cgminer TCP 4028 devices such as Avalon Nano 3 / 3S / Q do not share a protocol or a
-            unit system. MinerSentinel translates the vendors into one fleet on hardware you
-            already run. It is built for home miners on a local network.
+            Every miner vendor answers the same question differently: what is this device actually
+            doing? AxeOS HTTP devices such as Bitaxe and NerdQAxe, NMAxe, NerdNOS, and cgminer TCP
+            4028 devices such as Avalon Nano 3 / 3S / Q do not share a protocol or a unit system.
+            MinerSentinel translates the vendors into one fleet on hardware you already run. It is
+            built for home miners on a local network.
           </p>
           <figure className="article-figure">
             <img
-              src="/minersentinel/overview-dashboard.png"
+              src="/minersentinel/overview-dashboard.webp"
               alt="MinerSentinel overview dashboard showing fleet hashrate, acceptance rate, best share, power usage, and 30-day charts"
               width="1433"
               height="772"
@@ -70,10 +65,10 @@ export default function MinerSentinelPage() {
         <section aria-labelledby="ms-hardware">
           <h2 id="ms-hardware">Supported hardware, protocols, and canonical units</h2>
           <p>
-            Supported miners, from the public project documentation: Bitaxe and NerdQAxe
-            (AxeOS, HTTP), NMAxe / NMAxeGamma (HTTP), NerdNOS (HTTP), and Avalon Nano 3 / 3S / Q
-            (cgminer TCP 4028). LAN discovery finds devices on the local network. The registry
-            stores one set of units—GH/s, W, °C, J/TH—whatever the vendor sends.
+            Supported miners, from the public project documentation: Bitaxe and NerdQAxe (AxeOS,
+            HTTP), NMAxe / NMAxeGamma (HTTP), NerdNOS (HTTP), and Avalon Nano 3 / 3S / Q (cgminer
+            TCP 4028). LAN discovery finds devices on the local network. The registry stores one set
+            of units—GH/s, W, °C, J/TH—whatever the vendor sends.
           </p>
           <DataTable
             caption="Supported makes and how MinerSentinel talks to them"
@@ -101,11 +96,11 @@ export default function MinerSentinelPage() {
         <section aria-labelledby="ms-alerts">
           <h2 id="ms-alerts">Alerts, controls, and solo-pool analytics</h2>
           <p>
-            Miner history stays on the Umbrel or Docker host. Optional features do use the
-            internet: alerts you configure (Telegram, Discord, ntfy, Gotify, or a webhook), solo
-            pool statistics, and the BTC price and network hashrate read from public APIs. Those
-            outbound calls are optional except for the public price and hashrate reads described
-            in the project docs.
+            Miner history stays on the Umbrel or Docker host. Optional features do use the internet:
+            alerts you configure (Telegram, Discord, ntfy, Gotify, or a webhook), solo pool
+            statistics, and the BTC price and network hashrate read from public APIs. Those outbound
+            calls are optional except for the public price and hashrate reads described in the
+            project docs.
           </p>
 
           <h3>Multi-channel alerting with guardrails</h3>
@@ -117,35 +112,37 @@ export default function MinerSentinelPage() {
 
           <h3>Fleet controls from one UI</h3>
           <p>
-            Where the firmware supports them, controls include reboot, fan speed,
-            frequency/voltage presets, pause/resume, pool switching, and Avalon work modes.
-            Destructive actions ask for confirmation, and every action is written to Activity.
-            Anyone who can open the dashboard and sign in can use those controls. Do not expose
-            the default login to the internet.
+            Where the firmware supports them, controls include reboot, fan speed, frequency/voltage
+            presets, pause/resume, pool switching, and Avalon work modes. Destructive actions ask
+            for confirmation, and every action is written to Activity. Anyone who can open the
+            dashboard and sign in can use those controls. Do not expose the default login to the
+            internet.
           </p>
           <figure className="article-figure">
             <img
-              src="/minersentinel/device-controls.png"
+              src="/minersentinel/device-controls.webp"
+              loading="lazy"
               alt="MinerSentinel device controls for a Bitaxe, including reboot and fan speed"
               width="1433"
               height="772"
             />
             <figcaption>
-              Device controls: reboot and fan settings on a Bitaxe, with live hashrate,
-              temperature, power, and efficiency.
+              Device controls: reboot and fan settings on a Bitaxe, with live hashrate, temperature,
+              power, and efficiency.
             </figcaption>
           </figure>
 
           <h3>Solo pool tracking and odds</h3>
           <p>
-            Solo pool tracking covers CKPool, Public Pool, BTC PoW Lab, and Parasite, with a
-            check that miners point to the pool you track. Analytics include history over any
-            range, efficiency, energy cost, and solo-mining odds: pool best shares, energy
-            cost, and probability of a block.
+            Solo pool tracking covers CKPool, Public Pool, BTC PoW Lab, and Parasite, with a check
+            that miners point to the pool you track. Analytics include history over any range,
+            efficiency, energy cost, and solo-mining odds: pool best shares, energy cost, and
+            probability of a block.
           </p>
           <figure className="article-figure">
             <img
-              src="/minersentinel/analytics-dashboard.png"
+              src="/minersentinel/analytics-dashboard.webp"
+              loading="lazy"
               alt="MinerSentinel analytics view with solo mining outlook, best-share predictions, and top shares"
               width="1433"
               height="772"
@@ -164,13 +161,13 @@ export default function MinerSentinelPage() {
             <ExtLink href="https://bitaxeballer.com/">bitaxeballer.com</ExtLink>, and{' '}
             <ExtLink href="https://bitaxeballer.com/support.html">Bitaxe Baller support</ExtLink>.
             HashWatcher is a local-first app; remote access uses HashWatcher Hub hardware or a
-            Desktop Gateway. Bitaxe Baller is a desktop and Umbrel community-store dashboard
-            focused on Bitaxe miners; Pro is $29/year and adds 90-day SQLite history and Discord
-            webhook alerts.
+            Desktop Gateway. Bitaxe Baller is a desktop and Umbrel community-store dashboard focused
+            on Bitaxe miners; Pro is $29/year and adds 90-day SQLite history and Discord webhook
+            alerts.
           </p>
           <DataTable
             caption="Factual comparison of mixed-fleet monitoring options"
-            columns={['', 'MinerSentinel', 'HashWatcher', 'Bitaxe Baller']}
+            columns={['Feature', 'MinerSentinel', 'HashWatcher', 'Bitaxe Baller']}
             rows={[
               [
                 'Supported fleets',
@@ -207,20 +204,18 @@ export default function MinerSentinelPage() {
         </section>
 
         <section aria-labelledby="ms-arch">
-          <h2 id="ms-arch">
-            Under the hood: Django, React, PostgreSQL, and Docker
-          </h2>
+          <h2 id="ms-arch">Under the hood: Django, React, PostgreSQL, and Docker</h2>
           <p>
-            MinerSentinel is a full-stack product: Django on the backend, React on the
-            dashboard, PostgreSQL for device history, and Docker for packaging. Collectors
-            speak each miner protocol, then write a canonical record. The React UI never has to
-            know whether a temperature arrived over HTTP or cgminer TCP 4028.
+            MinerSentinel is a full-stack product: Django on the backend, React on the dashboard,
+            PostgreSQL for device history, and Docker for packaging. Collectors speak each miner
+            protocol, then write a canonical record. The React UI never has to know whether a
+            temperature arrived over HTTP or cgminer TCP 4028.
           </p>
           <p>
-            PostgreSQL stores the registry and the time-series history that analytics query
-            over any range. Umbrel App Store packaging is a second delivery path on top of the
-            same compose-based services. The same Django + PostgreSQL habits show up in larger
-            industrial telemetry work on the{' '}
+            PostgreSQL stores the registry and the time-series history that analytics query over any
+            range. Umbrel App Store packaging is a second delivery path on top of the same
+            compose-based services. The same Django + PostgreSQL habits show up in larger industrial
+            telemetry work on the{' '}
             <InternalLink href={profile.pages.iiot.path}>
               22-plant smart-factory platform
             </InternalLink>
@@ -240,11 +235,16 @@ export default function MinerSentinelPage() {
           <p>
             On Umbrel, install{' '}
             <ExtLink href={flagship.umbrel}>MinerSentinel from the App Store</ExtLink>, then open
-            the app. Umbrel shows the login: username <code>admin</code>, password the app
-            password Umbrel generated (shown on the app page). The web app runs on port 3080.
+            the app. Umbrel shows the login: username <code>admin</code>, password the app password
+            Umbrel generated (shown on the app page). The web app runs on port 3080.
           </p>
           <p>With Docker, on a machine on the same network as the miners:</p>
-          <pre className="article-code">{`git clone https://github.com/dcbert/miner-sentinel.git && cd miner-sentinel
+          <pre
+            className="article-code"
+            tabIndex={0}
+            role="region"
+            aria-label="Docker install commands"
+          >{`git clone https://github.com/dcbert/miner-sentinel.git && cd miner-sentinel
 cp .env.example .env
 # Set POSTGRES_PASSWORD, SECRET_KEY, and ALLOWED_HOSTS.
 # Add the server LAN IP to ALLOWED_HOSTS to open the app from other computers.
@@ -252,10 +252,9 @@ docker compose up -d --build`}</pre>
           <p>
             Then open <code>http://localhost:3000</code>, or{' '}
             <code>http://&lt;server-ip&gt;:3000</code> from another computer. Docker’s documented
-            default login is username <code>satoshi</code>; change the password before exposing
-            the app. After login, add a miner under Settings → Devices, by hand or with Discover
-            LAN. Full steps:{' '}
-            <ExtLink href={flagship.dockerDocs}>Install with Docker</ExtLink>
+            default login is username <code>satoshi</code>; change the password before exposing the
+            app. After login, add a miner under Settings → Devices, by hand or with Discover LAN.
+            Full steps: <ExtLink href={flagship.dockerDocs}>Install with Docker</ExtLink>
             {' · '}
             <ExtLink href="https://dcbert.github.io/miner-sentinel/getting-started/umbrel">
               Install on Umbrel
@@ -267,8 +266,8 @@ docker compose up -d --build`}</pre>
             .
           </p>
           <p>
-            Source:{' '}
-            <ExtLink href={flagship.repo}>{flagship.repoLabel}</ExtLink>. Full documentation:{' '}
+            Source: <ExtLink href={flagship.repo}>{flagship.repoLabel}</ExtLink>. Full
+            documentation:{' '}
             <ExtLink href="https://dcbert.github.io/miner-sentinel/">
               dcbert.github.io/miner-sentinel
             </ExtLink>

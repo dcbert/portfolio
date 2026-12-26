@@ -13,8 +13,8 @@ export default function WritingIndex() {
         <h1 className="article-title text-fg">{page.h1}</h1>
         <Byline />
         <p className="article-lede">
-          Architecture notes from paid work: the configurator move to Kubernetes, and the
-          22-plant smart-factory platform.
+          Architecture notes from paid work: the configurator move to Kubernetes, and the 22-plant
+          smart-factory platform.
         </p>
       </header>
       <div className="about-prose article-prose mx-auto mt-12 max-w-3xl">

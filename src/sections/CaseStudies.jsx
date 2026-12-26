@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { prefersReducedMotion } from '@/lib/motion'
 import { profile } from '@/data/profile'
 
-const { caseStudies } = profile
+const caseStudies = profile.caseStudies.filter((c) => c.paid)
 
 const BLOCKS = [
   ['Problem', 'problem'],
@@ -47,7 +47,7 @@ export default function CaseStudies() {
           <b>02</b> · Case studies
         </p>
         <h2 id="case-studies-heading" className="font-display text-4xl leading-none md:text-5xl">
-          Three things I <em className="text-accent-lift">shipped.</em>
+          Shipped <em className="text-accent-lift">at work.</em>
         </h2>
 
         <div className="mt-12">

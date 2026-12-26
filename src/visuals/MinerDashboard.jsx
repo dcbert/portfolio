@@ -1,7 +1,28 @@
 const DEVICES = [
-  { name: 'Bitaxe Gamma', make: 'bitaxe', rate: '1.21 TH/s', temp: '58 °C', power: '17 W', health: 96 },
-  { name: 'Avalon Nano 3S', make: 'avalon', rate: '6.02 TH/s', temp: '71 °C', power: '139 W', health: 84 },
-  { name: 'NerdQAxe++', make: 'nerdnos', rate: '4.84 TH/s', temp: '63 °C', power: '76 W', health: 91 },
+  {
+    name: 'Bitaxe Gamma',
+    make: 'bitaxe',
+    rate: '1.21 TH/s',
+    temp: '58 °C',
+    power: '17 W',
+    health: 96,
+  },
+  {
+    name: 'Avalon Nano 3S',
+    make: 'avalon',
+    rate: '6.02 TH/s',
+    temp: '71 °C',
+    power: '139 W',
+    health: 84,
+  },
+  {
+    name: 'NerdQAxe++',
+    make: 'nerdqaxe',
+    rate: '4.84 TH/s',
+    temp: '63 °C',
+    power: '76 W',
+    health: 91,
+  },
 ]
 
 const SPARK = [42, 48, 46, 55, 52, 60, 58, 64, 61, 67, 63, 70, 68, 72, 69, 74]
@@ -17,14 +38,24 @@ function Sparkline() {
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-16 w-full">
       <polyline points={`0,100 ${pts} 100,100`} fill="var(--accent)" opacity="0.12" />
-      <polyline points={pts} fill="none" stroke="var(--accent)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      <polyline
+        points={pts}
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="1.5"
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   )
 }
 
 export default function MinerDashboard() {
   return (
-    <div className="miner-dash" role="img" aria-label="Illustration of the MinerSentinel fleet dashboard">
+    <div
+      className="miner-dash"
+      role="img"
+      aria-label="Illustration of the MinerSentinel fleet dashboard"
+    >
       <div className="miner-dash__head flex items-center justify-between gap-3 border-b border-line pb-3">
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full bg-accent" aria-hidden="true" />

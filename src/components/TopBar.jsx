@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { profile } from '@/data/profile'
 import CvLink from '@/components/CvLink'
@@ -17,6 +17,12 @@ export default function TopBar({ onNavigate, page = 'home' }) {
   const sectionHref = (hash) => (hash.startsWith('/') ? hash : onInner ? `/${hash}` : hash)
   const [open, setOpen] = useState(false)
   const menuId = useId()
+  const headerRef = useRef(null)
+  const current = (href) => {
+    if (href !== '/writing') return undefined
+    if (page === 'writing') return 'page'
+    return page === 'iis' || page === 'iiot' ? 'true' : undefined
+  }
 
   const go = (hash) => (e) => {
     if (hash.startsWith('/')) {
@@ -35,8 +41,15 @@ export default function TopBar({ onNavigate, page = 'home' }) {
     const onKey = (e) => {
       if (e.key === 'Escape') setOpen(false)
     }
+    const onPointer = (e) => {
+      if (!headerRef.current?.contains(e.target)) setOpen(false)
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+    }
   }, [open])
 
   const links = (
@@ -47,11 +60,16 @@ export default function TopBar({ onNavigate, page = 'home' }) {
           href={sectionHref(hash)}
           onClick={onInner && !hash.startsWith('/') ? undefined : go(hash)}
           className="top-bar__link"
+          aria-current={current(hash)}
         >
           {label}
         </a>
       ))}
-      <a href="/about" className="top-bar__link" aria-current={page === 'about' ? 'page' : undefined}>
+      <a
+        href="/about"
+        className="top-bar__link"
+        aria-current={page === 'about' ? 'page' : undefined}
+      >
         About
       </a>
       <CvLink className="top-bar__link top-bar__cv">CV</CvLink>
@@ -59,10 +77,10 @@ export default function TopBar({ onNavigate, page = 'home' }) {
   )
 
   return (
-    <header className="top-bar" data-menu-open={open ? '' : undefined}>
+    <header ref={headerRef} className="top-bar" data-menu-open={open ? '' : undefined}>
       <a
         href={homeHref}
-        aria-label={`${profile.site.name} — home`}
+        aria-label={`db. ${profile.site.name}, home`}
         className="font-display text-2xl leading-none text-fg"
         onClick={onInner ? undefined : go('#hero')}
       >
@@ -77,7 +95,7 @@ export default function TopBar({ onNavigate, page = 'home' }) {
           type="button"
           className="top-bar__menu-btn"
           aria-expanded={open}
-          aria-controls={menuId}
+          aria-controls={open ? menuId : undefined}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
@@ -92,11 +110,17 @@ export default function TopBar({ onNavigate, page = 'home' }) {
               href={sectionHref(hash)}
               onClick={onInner && !hash.startsWith('/') ? undefined : go(hash)}
               className="top-bar__drawer-link"
+              aria-current={current(hash)}
             >
               {label}
             </a>
           ))}
-          <a href="/about" className="top-bar__drawer-link" onClick={() => setOpen(false)}>
+          <a
+            href="/about"
+            className="top-bar__drawer-link"
+            aria-current={page === 'about' ? 'page' : undefined}
+            onClick={() => setOpen(false)}
+          >
             About
           </a>
         </nav>

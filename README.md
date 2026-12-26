@@ -26,12 +26,12 @@ src/
   index.css            # design tokens, layout, typography
   lib/motion.js        # Lenis + ScrollTrigger setup, reduced-motion
   components/          # TopBar, ProgressRail, SkipLink, CvLink
-  sections/            # Hero → Experience → CaseStudies → Work → OpenSource → HowIWork → Manifest → Contact
+  sections/            # Hero → Services → Experience → CaseStudies → Work → OpenSource → HowIWork → Manifest → Contact
   visuals/             # project visuals (e.g. MinerDashboard)
   data/profile.js      # single source of truth: name, headline, links, experience, projects
-scripts/               # Vite plugin that builds meta tags, JSON-LD, <noscript> and llms.txt
+scripts/               # Vite plugin that builds meta tags, JSON-LD, sitemap.xml and llms.txt
 public/
-  me.jpg + me.webp, og.png, Davide_Bert_CV_public.pdf, 404.html, sitemap.xml, robots.txt
+  me.jpg + me.webp, og.png, Davide_Bert_CV_public.pdf, og-*.png, 404.html, robots.txt
 ```
 
 ## Content
@@ -53,18 +53,19 @@ npm run dev
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | ESLint with `--fix` |
 | `npm run format` | Prettier on `src/` |
+| `npm run format:check` | Prettier check, as run in CI |
 
 ## Deploy
 
 `dist/` is build output only — it is gitignored and never committed. GitHub Pages is fed by CI, not by a checked-in folder.
 
-Pull requests run [`.github/workflows/ci.yml`](.github/workflows/ci.yml): lint, production build and
-a link check of the built site.
+Pull requests run [`.github/workflows/ci.yml`](.github/workflows/ci.yml): lint, formatting,
+production build and a link check of the built site.
 
 Push to `master` runs [`.github/workflows/static.yml`](.github/workflows/static.yml):
 
-1. `npm ci`
-2. `npm run build` (writes `dist/`)
+1. The same checks as pull requests. Nothing is deployed if they fail.
+2. `npm ci` and `npm run build` (writes `dist/`)
 3. Upload `dist/` and deploy to Pages
 
 To verify a production build locally: `npm run build && npm run preview`.

@@ -1,7 +1,7 @@
 /**
  * Single source of truth for davidebert.it.
  *
- * The React sections, the JSON-LD, the <title>/meta tags, the <noscript> block and llms.txt
+ * The React sections, the JSON-LD, the <title>/meta tags, the sitemap and llms.txt
  * are all built from this file (see scripts/profile-plugin.js). Facts here must match the
  * public CV (public/Davide_Bert_CV_public.pdf). Update the PDF and this file in the same PR.
  *
@@ -16,18 +16,22 @@ export const profile = {
     motto: 'I learn how things work by building them.',
     // First paragraph under the headline. Also the meta description base for the og/twitter text.
     summary:
-      'I build and run web platforms end to end: React front ends, C#/.NET and Python/Django back ends, SQL databases, and Kubernetes on Google Cloud. At ewo, a lighting manufacturer in Italy, I moved a product configurator from Windows IIS to Kubernetes. Before that I worked on Röchling Automotive’s smart-factory platform across 22 plants, first as a specialist and then as team leader.',
+      'I build and run web platforms end to end: React and TypeScript front ends, C#/.NET and Python/Django back ends, SQL databases, and Kubernetes on Google Cloud. At ewo, a lighting manufacturer in Italy, I moved a product configurator from Windows IIS to Kubernetes. Before that I worked on Röchling Automotive’s smart-factory platform across 22 plants, first as a specialist and then as team leader.',
     metaDescription:
       'Senior full-stack engineer in Italy (CET): React, C#/.NET, Python/Django, Kubernetes on Google Cloud. Configurator project open 4 s → 0.9 s. Smart-factory platform across 22 plants.',
     socialDescription:
       'Senior full-stack engineer: React, C#/.NET, Python/Django, Kubernetes on Google Cloud. Configurator project open 4 s → 0.9 s.',
     keywords:
-      'Davide Bert, Senior Full-Stack Software Engineer, .NET, React, Kubernetes, Django, PostgreSQL',
+      'Davide Bert, Senior Full-Stack Software Engineer, .NET, React, TypeScript, Kubernetes, Django, PostgreSQL',
     location: 'Trento, Italy (CET)',
     education: 'Five-year IT technical diploma (Italy) · Software Engineer since 2018.',
     experienceSince: 2018,
     languages: ['it', 'en'],
-    contactLine: 'Write to me about a system, a protocol, or a machine that will not talk to anything else.',
+    // Shown in the hero and at the start of the contact text. Change it here to change both.
+    availability: 'Open to interesting conversations and selected projects.',
+    contactLine: 'Tell me what you’re building, what’s stuck, and your timeline.',
+    // Sitemap <lastmod> of the homepage. Update it when the homepage content changes.
+    dateModified: '2026-12-26',
     portrait: '/me.jpg',
     portraitWebp: '/me.webp',
     ogImage: '/og.png',
@@ -68,10 +72,9 @@ export const profile = {
       industry: 'lighting manufacturer',
       place: 'Cortaccia (BZ)',
       bullets: [
-        'Primary engineer on the product configurator in an 8-person digital department: refactored it into .NET + React 19 (opening a project: 4 s → 0.9 s) and moved it from Windows VMs/IIS to Kubernetes on Google Cloud with Pulumi.',
-        'Cut a production endpoint’s median from 685 to 92 ms (20-path A/B, identical results) and an index query from 1,100 to 44 ms. Measured with Datadog, dotnet-trace and EXPLAIN ANALYZE; 60% of blocked time was database waits.',
-        'Designed a product-code model and a relational catalog (113 tables), validated by 279 golden-walk tests (recorded real configurations, replayed and compared), 0 differences; raised test coverage 61% → 84%. Led the .NET 8 → .NET 10 upgrade; a colleague handled .NET 6 → 8.',
-        'Owned production support for the configurator, resolving production incidents and blockers.',
+        'Primary engineer on the product configurator in an 8-person digital department: refactored it into .NET + React 19 and moved it from Windows VMs/IIS to Kubernetes on Google Cloud with Pulumi. Opening a project went from 4 s to 0.9 s.',
+        'Cut a production endpoint’s median from 685 to 92 ms and raised test coverage from 61% to 84%.',
+        'Led the .NET 8 → .NET 10 upgrade and owned production support for the configurator, resolving incidents and blockers.',
         'I use AI coding agents for implementation and first review. I set the scope, review and merge every change, and validate it in production.',
       ],
     },
@@ -82,7 +85,7 @@ export const profile = {
       industry: 'automotive supplier',
       place: 'Laives (BZ)',
       bullets: [
-        'Led the 4-person application team on the central smart-factory platform (IIoT: industrial internet of things) for 22 plants / 400+ lines: production by shift, maintenance, KPIs, Andon (shop-floor status boards). A project manager handled plant onboarding.',
+        'Led the 4-person application team on the central smart-factory platform (IIoT: industrial internet of things) for 22 plants / 400+ lines: production by shift, maintenance, KPIs, Andon (shop-floor status boards).',
         'The platform was the plants’ system of record for maintenance and scrap declaration. Stack: Django REST Framework, Vue.js, PostgreSQL.',
         'From Jun 2024 also led the infrastructure team (DBA, Linux servers) alongside the application team.',
       ],
@@ -123,6 +126,7 @@ export const profile = {
       ['Alerts', 'Telegram, Discord, ntfy, Gotify or a webhook'],
       ['Controls', 'Reboot, fans, frequency and voltage presets, LAN discovery'],
       ['Solo odds', 'Pool best shares, energy cost, probability of a block'],
+      ['In use', '4,700+ Docker Hub pulls per service image'],
     ],
     badge: 'Published on the Umbrel App Store',
     repo: 'https://github.com/dcbert/miner-sentinel',
@@ -185,10 +189,11 @@ export const profile = {
     },
   ],
 
-  /** Three short write-ups. Facts come from the public CV only. */
+  /** Short write-ups. The homepage shows the paid ones (`paid: true`). Facts come from the public CV only. */
   caseStudies: [
     {
       id: 'ewo',
+      paid: true,
       title: 'Product configurator modernization',
       context: 'ewo, lighting manufacturer · Italy · Senior Software Developer · Oct 2025 — now',
       problem:
@@ -216,13 +221,14 @@ export const profile = {
     },
     {
       id: 'roechling',
+      paid: true,
       title: 'Central smart-factory (IIoT) platform',
       context:
         'Röchling Automotive, automotive supplier · Italy · Specialist, then Team Leader · Aug 2020 — Sep 2025',
       problem:
         'Production by shift, maintenance, KPIs from line to world level and Andon (shop-floor status boards), across many plants, on one platform.',
       approach:
-        'IIoT here means industrial internet of things: machines, line stations and plant systems sharing one data model. I worked on the central platform in Django REST Framework, PostgreSQL and Vue.js, first as a specialist, then as team leader of a 4-person application team. From Jun 2024 I also led the infrastructure team. A project manager handled plant onboarding.',
+        'IIoT here means industrial internet of things: machines, line stations and plant systems sharing one data model. I worked on the central platform in Django REST Framework, PostgreSQL and Vue.js, first as a specialist, then as team leader of a 4-person application team. From Jun 2024 I also led the infrastructure team.',
       result:
         '22 plants and 400+ production lines on one system, the plants’ system of record for maintenance and scrap declaration, on a ~300 GB database growing ~10 GB/month from machine-to-machine data.',
       stack: ['Django', 'PostgreSQL', 'Vue.js', 'Linux'],
@@ -250,13 +256,34 @@ export const profile = {
     },
   ],
 
+  /** What visitors can bring to me. Each item links to the work that backs it up. */
+  services: [
+    {
+      title: 'Moving .NET apps off Windows servers',
+      body: 'From Windows VMs and IIS to Linux containers on Kubernetes, with the infrastructure written as code.',
+      proof: 'How I moved a product configurator',
+      href: '/writing/iis-dotnet-to-kubernetes-gcp-pulumi',
+    },
+    {
+      title: 'Finding and fixing slow endpoints and queries',
+      body: 'I measure first, then fix the query or the schema. One index query went from 1,100 to 44 ms.',
+      proof: 'The before-and-after results',
+      href: '/writing/iis-dotnet-to-kubernetes-gcp-pulumi#iis-results',
+    },
+    {
+      title: 'Building factory-floor platforms',
+      body: 'Production, maintenance and KPIs on one system, from a single line to 22 plants.',
+      proof: 'How the smart-factory platform is built',
+      href: '/writing/smart-factory-iiot-django-postgresql',
+    },
+  ],
+
   /** One-line footer mention. */
   offTheClock: [
     {
-      name: 'Il Plebiscito della Mosca',
-      blurb: 'satire: fruit flies vote on Italian parliamentary motions',
-      href: 'https://dcbert.github.io/plebiscito-della-mosca/',
-      repo: 'https://github.com/dcbert/plebiscito-della-mosca',
+      name: 'Doge Astronaut',
+      blurb: 'my digital artwork, delivered to the Moon in 2025',
+      href: 'https://dogeonthemoon.com',
     },
   ],
 
@@ -289,6 +316,7 @@ export const profile = {
 
   about: {
     path: '/about',
+    dateModified: '2026-12-26',
     title: 'Davide Bert — Software Engineer | Full-Stack & Cloud-Native',
     metaDescription:
       'I am a senior full-stack software engineer in Trento, Italy. I build cloud-native web platforms with React, .NET, Django, PostgreSQL, and Kubernetes.',
@@ -300,7 +328,7 @@ export const profile = {
   },
 
   /**
-   * Pre-rendered inner pages. Titles, descriptions, H1s and JSON-LD are generated from here
+   * Pre-rendered inner pages. `ogImage` is made from scripts/og-card.html. Titles, descriptions, H1s and JSON-LD are generated from here
    * (see scripts/render.js). Body copy lives in src/pages/.
    */
   pages: {
@@ -315,6 +343,7 @@ export const profile = {
       h1: 'Writing',
       schema: 'CollectionPage',
       datePublished: '2026-12-23',
+      dateModified: '2026-12-26',
     },
     projects: {
       id: 'projects',
@@ -327,9 +356,11 @@ export const profile = {
       h1: 'Projects',
       schema: 'CollectionPage',
       datePublished: '2026-12-23',
+      dateModified: '2026-12-26',
     },
     iis: {
       id: 'iis',
+      ogImage: '/og-iis.png',
       html: 'iis.html',
       path: '/writing/iis-dotnet-to-kubernetes-gcp-pulumi',
       distDir: 'writing/iis-dotnet-to-kubernetes-gcp-pulumi',
@@ -339,9 +370,11 @@ export const profile = {
       h1: 'Moving a Windows IIS / .NET Platform to Kubernetes on GCP with Pulumi',
       schema: 'TechArticle',
       datePublished: '2026-12-23',
+      dateModified: '2026-12-26',
     },
     iiot: {
       id: 'iiot',
+      ogImage: '/og-iiot.png',
       html: 'iiot.html',
       path: '/writing/smart-factory-iiot-django-postgresql',
       distDir: 'writing/smart-factory-iiot-django-postgresql',
@@ -351,9 +384,11 @@ export const profile = {
       h1: 'A 22-Plant Smart-Factory Platform with Django, Vue.js, and PostgreSQL',
       schema: 'TechArticle',
       datePublished: '2026-12-23',
+      dateModified: '2026-12-26',
     },
     minersentinel: {
       id: 'minersentinel',
+      ogImage: '/og-minersentinel.png',
       html: 'minersentinel.html',
       path: '/projects/minersentinel',
       distDir: 'projects/minersentinel',
@@ -363,13 +398,13 @@ export const profile = {
       h1: 'MinerSentinel: Self-Hosted Monitoring for Mixed Home Bitcoin ASIC Fleets',
       schema: 'SoftwareApplication',
       datePublished: '2026-12-23',
+      dateModified: '2026-12-26',
     },
   },
 }
 
 /** Helpers shared by the React app and the Node build plugin. */
-export const roleLine = (e) =>
-  `${e.company}, ${e.industry} · Italy · ${e.place}`
+export const roleLine = (e) => `${e.company}, ${e.industry} · Italy · ${e.place}`
 
 export const locationLine = () => profile.site.location
 

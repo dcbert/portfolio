@@ -13,7 +13,7 @@ export default function IisCaseStudy() {
           <b>Writing</b> · Architecture case study
         </p>
         <h1 className="article-title text-fg">{page.h1}</h1>
-        <Byline />
+        <Byline date={page.datePublished} />
         <p className="article-lede">
           At ewo, a lighting manufacturer in Italy, I was the primary engineer on a product
           configurator that had started as an early prototype and had outgrown Windows VMs and IIS.
@@ -115,16 +115,14 @@ export default function IisCaseStudy() {
           <h2 id="iis-pulumi">Infrastructure as code with Pulumi in Python</h2>
           <p>
             The cluster and the Google Cloud resources around it are written as code in Pulumi,
-            using Python, matching the public CV. Application builds, tests, and infrastructure
-            changes travel through GitLab CI. A reviewer can see what will change in the cluster
-            the same way they see what will change in the API.
+            using Python. Application builds, tests, and infrastructure changes travel through
+            GitLab CI. A reviewer can see what will change in the cluster the same way they see what
+            will change in the API.
           </p>
           <p>
-            The sanitized layout is deliberately boring. One layer owns the GKE cluster and
-            network. Another owns application workloads: container builds, Deployments, Services,
-            health probes, and rollouts. Secrets stay in the platform secret store and are
-            referenced by the workload. No internal project names, hostnames, or credentials belong
-            in a public write-up.
+            The layout is deliberately boring. One layer owns the GKE cluster and network. Another
+            owns application workloads: container builds, Deployments, Services, health probes, and
+            rollouts. Secrets stay in the platform secret store and are referenced by the workload.
           </p>
 
           <figure className="article-figure">
@@ -174,18 +172,17 @@ export default function IisCaseStudy() {
         <section aria-labelledby="iis-verify">
           <h2 id="iis-verify">Golden-walk tests and the A/B latency check</h2>
           <p>
-            The dangerous failure mode in this kind of migration is silent behavioral drift. The
-            new UI can look faster and still emit a different ERP export or a different PDF. I
-            treated identical outputs as a release gate.
+            The dangerous failure mode in this kind of migration is silent behavioral drift. The new
+            UI can look faster and still emit a different ERP export or a different PDF. I treated
+            identical outputs as a release gate.
           </p>
 
           <h3>279 golden-walk regression tests</h3>
           <p>
             A golden-walk test records a real configuration, replays it, and compares the outputs
-            that downstream systems consume: API payloads, database state, ERP export, and
-            generated PDFs. The suite reached 279 tests and recorded 0 differences. Automated test
-            coverage rose from 61% to 84%. The harness had to exist before the internals were
-            rewritten.
+            that downstream systems consume: API payloads, database state, ERP export, and generated
+            PDFs. The suite reached 279 tests and recorded 0 differences. Automated test coverage
+            rose from 61% to 84%. The harness had to exist before the internals were rewritten.
           </p>
           <p>
             Once configurator, database, ERP export, and PDFs shared one product-code model, a
@@ -194,10 +191,10 @@ export default function IisCaseStudy() {
 
           <h3>20-path A/B comparison</h3>
           <p>
-            Latency was measured side by side, before cutting traffic over. A 20-path A/B
-            comparison produced identical results and cut a production endpoint’s median from
-            685 ms to 92 ms. I used Datadog, dotnet-trace and EXPLAIN ANALYZE to find where time
-            went; 60% of blocked time was database waits.
+            Latency was measured side by side, before cutting traffic over. A 20-path A/B comparison
+            produced identical results and cut a production endpoint’s median from 685 ms to 92 ms.
+            I used Datadog, dotnet-trace and EXPLAIN ANALYZE to find where time went; 60% of blocked
+            time was database waits.
           </p>
         </section>
 
@@ -233,12 +230,12 @@ export default function IisCaseStudy() {
             Kubernetes made the new system operable. It did not replace the data-model work.
           </p>
           <p>
-            <strong>Build the golden-walk harness first.</strong> ERP exports and PDFs have to be
-            in the harness, because those are the outputs other systems trust.
+            <strong>Build the golden-walk harness first.</strong> ERP exports and PDFs have to be in
+            the harness, because those are the outputs other systems trust.
           </p>
           <p>
-            <strong>Keep IaC state and CI pipelines reviewable.</strong> Pulumi in Python and
-            GitLab CI earned their place by making cluster changes reviewable.
+            <strong>Keep IaC state and CI pipelines reviewable.</strong> Pulumi in Python and GitLab
+            CI earned their place by making cluster changes reviewable.
           </p>
           <p>
             I use AI coding agents for implementation and first review. I set the scope, review and
@@ -250,8 +247,7 @@ export default function IisCaseStudy() {
               22-plant smart-factory write-up
             </InternalLink>
             . More on how I work is on the <InternalLink href="/about">about page</InternalLink>.
-            Profiles:{' '}
-            <ExtLink href={links.github}>GitHub</ExtLink>
+            Profiles: <ExtLink href={links.github}>GitHub</ExtLink>
             {' · '}
             <ExtLink href={links.linkedin}>LinkedIn</ExtLink>.
           </p>
