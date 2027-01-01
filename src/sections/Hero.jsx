@@ -66,7 +66,10 @@ export default function Hero({ onNavigate }) {
             style={{ '--hi': 6 }}
             className="mt-8 flex flex-wrap items-center gap-3"
           >
-            <CvLink className="cta cta--accent">
+            <a href="#contact" className="cta cta--accent" onClick={go('#contact')}>
+              Tell me about your project
+            </a>
+            <CvLink className="cta">
               <Download size={16} aria-hidden="true" />
               {profile.cv.label}
             </CvLink>
@@ -77,7 +80,7 @@ export default function Hero({ onNavigate }) {
             <a href="/about" className="cta">
               About
             </a>
-            <span className="mx-1 hidden h-5 w-px bg-line sm:block" aria-hidden="true" />
+            <span className="basis-full" aria-hidden="true" />
             <a
               href={links.linkedin}
               target="_blank"

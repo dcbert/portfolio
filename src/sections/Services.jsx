@@ -1,6 +1,11 @@
 import { profile } from '@/data/profile'
 
-export default function Services() {
+export default function Services({ onNavigate }) {
+  const goToContact = (e) => {
+    e.preventDefault()
+    onNavigate?.('#contact')
+  }
+
   return (
     <section
       id="services"
@@ -31,6 +36,12 @@ export default function Services() {
             </li>
           ))}
         </ul>
+        <p className="mt-10 max-w-xl text-base text-fg">
+          Is one of these your problem?{' '}
+          <a href="#contact" className="about-inline-link" onClick={goToContact}>
+            {profile.site.contactLine}
+          </a>
+        </p>
       </div>
     </section>
   )
