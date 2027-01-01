@@ -8,6 +8,7 @@ const SOURCES = {
   fercam: { label: 'FERCAM' },
   miner: { label: 'MinerSentinel' },
   racc: { label: 'RaccBuddy' },
+  brt: { label: 'BRT Orchestrator' },
 }
 
 const SKILLS = [
@@ -64,6 +65,12 @@ const SKILLS = [
   {
     group: 'Side projects',
     items: [
+      {
+        name: 'AI coding agents · TypeScript',
+        proof:
+          'BRT Orchestrator: an agent writes the change, a second session reviews it, and code decides if the tests passed.',
+        seen: ['brt'],
+      },
       {
         name: 'Docker · Umbrel',
         proof:

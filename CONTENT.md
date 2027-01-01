@@ -31,7 +31,7 @@ or the inner-page HTML entries.
 | Links (email, LinkedIn, GitHub, X) | `profile.links` |
 | Hide or show every CV link | `profile.cv.enabled` |
 | Roles, dates, bullets | `profile.experience` |
-| Projects, open source, case studies, footer mentions | `profile.flagship`, `profile.projects`, `profile.openSource`, `profile.caseStudies`, `profile.offTheClock` |
+| Projects, open source, case studies, footer mentions | `profile.flagship`, `profile.brt`, `profile.projects`, `profile.openSource`, `profile.caseStudies`, `profile.offTheClock` |
 | Social preview images | `scripts/og-card.html` (render at 1200×630 into `public/og.png` and `public/og-<card>.png`) |
 
 ## Analytics (GoatCounter, cookieless, no cookie banner)

@@ -75,7 +75,7 @@ for (const needle of [
   '"@id": "https://davidebert.it/#person"',
   '"alternateName": "dcbert"',
   profile.about.portraitAlt,
-  '4,700+',
+  '5,700+',
   'MinerSentinel',
   'AppaltiWatch',
   'source repository is currently private',
@@ -203,14 +203,26 @@ await checkInnerPage(profile.pages.iiot, [
   'href="/projects/minersentinel"',
 ])
 
+await checkInnerPage(profile.pages.brt, [
+  'One run where green tests were not enough',
+  'What it costs:',
+  'What BRT cannot know',
+  'with rare cases still open',
+  'not customer data',
+  '"name": "BRT Orchestrator"',
+  'https://github.com/dcbert/brt-orchestrator',
+  '/brt/payments-board.webp',
+])
+
 await checkInnerPage(profile.pages.minersentinel, [
+  '"name": "MinerSentinel"',
   'Why mixed home ASIC fleets break single-vendor dashboards',
   'Supported hardware, protocols, and canonical units',
   'Alerts, controls, and solo-pool analytics',
   'How MinerSentinel compares to HashWatcher and Bitaxe Baller',
   'Install on Umbrel or Docker',
   'Install on Umbrel',
-  '4,700+',
+  '5,700+',
   'Bitaxe',
   'Avalon',
   'GH/s',
@@ -244,6 +256,7 @@ for (const loc of [
   'https://davidebert.it/writing/iis-dotnet-to-kubernetes-gcp-pulumi',
   'https://davidebert.it/writing/smart-factory-iiot-django-postgresql',
   'https://davidebert.it/projects/minersentinel',
+  'https://davidebert.it/projects/brt-orchestrator',
 ]) {
   if (!sitemap.includes(loc)) fail(`dist/sitemap.xml is missing ${loc}`)
 }

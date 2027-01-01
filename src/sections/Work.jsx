@@ -5,7 +5,8 @@ import MinerDashboard from '@/visuals/MinerDashboard'
 import { prefersReducedMotion } from '@/lib/motion'
 import { profile } from '@/data/profile'
 
-const { flagship, projects } = profile
+const { flagship, brt, projects } = profile
+const listed = projects.filter((p) => !p.archived)
 
 export default function Work() {
   const featureRef = useRef(null)
@@ -102,6 +103,48 @@ export default function Work() {
         </div>
       </div>
 
+      <div className="chapter border-t border-line px-5 py-14 md:px-10 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <h3 className="font-display text-4xl leading-none md:text-5xl">{brt.name}</h3>
+            <p className="mt-3 text-sm text-muted">{brt.status}</p>
+            <p className="mt-5 max-w-xl text-lg leading-snug text-fg/90">{brt.pitch}</p>
+            <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={profile.pages.brt.path} className="case-link">
+                {brt.cta}
+                <span aria-hidden="true">&nbsp;→</span>
+              </a>
+              <a
+                href={brt.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="quiet-link font-mono text-[0.8rem]!"
+              >
+                {brt.repoLabel}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="font-display mb-4 text-2xl leading-tight text-accent-lift italic">
+              {brt.hook}
+            </p>
+            <dl>
+              {brt.steps.map(([who, what]) => (
+                <div
+                  key={who}
+                  className="grid grid-cols-[5rem_1fr] gap-3 border-t border-line py-3 text-[0.95rem]"
+                >
+                  <dt className="text-muted">{who}</dt>
+                  <dd className="text-fg">{what}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 text-sm text-muted">{brt.note}</p>
+          </div>
+        </div>
+      </div>
+
       <div ref={indexRef} className="chapter px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -113,11 +156,15 @@ export default function Work() {
               <p className="narrow-body mt-5">
                 Building the answer was the fastest way to understand it. All on GitHub.
               </p>
+              <a href={profile.pages.projects.path} className="case-link mt-4">
+                All projects
+                <span aria-hidden="true">&nbsp;→</span>
+              </a>
             </div>
           </div>
 
           <ol className="lg:col-span-8">
-            {projects.map((p, i) => (
+            {listed.map((p, i) => (
               <li key={p.name} data-row>
                 <a
                   href={p.href}
@@ -141,11 +188,6 @@ export default function Work() {
                     {p.line}
                   </span>
                   <span className="col-start-2 col-end-4 font-mono text-[0.75rem] text-muted">
-                    {p.archived && (
-                      <span className="mr-2 rounded-full border border-line px-2 py-0.5 text-muted">
-                        Archived
-                      </span>
-                    )}
                     {p.tags}
                   </span>
                 </a>

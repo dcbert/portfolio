@@ -33,7 +33,7 @@ export default function MinerSentinelPage() {
         <p className="article-lede">
           MinerSentinel is an MIT-licensed, self-hosted monitor for mixed home Bitcoin ASIC fleets.
           It puts Bitaxe, Avalon, NMAxe, and NerdNOS in one registry with canonical units, alerts,
-          and controls. It is published on the Umbrel App Store and has 4,700+ Docker Hub pulls per
+          and controls. It is published on the Umbrel App Store and has 5,700+ Docker Hub pulls per
           service image.
         </p>
       </header>
@@ -80,17 +80,10 @@ export default function MinerSentinelPage() {
               [
                 'Avalon Nano 3 / 3S / Q',
                 'cgminer TCP 4028',
-                'Avalon Q hardware values can show 0 until the pending support fix ships',
+                'Hashrate, temperature, power, fan, voltage, frequency',
               ],
             ]}
           />
-          <p>
-            Avalon Q status:{' '}
-            <ExtLink href="https://github.com/dcbert/miner-sentinel/pull/36">
-              miner-sentinel pull request 36
-            </ExtLink>
-            .
-          </p>
         </section>
 
         <section aria-labelledby="ms-alerts">
@@ -171,7 +164,7 @@ export default function MinerSentinelPage() {
             rows={[
               [
                 'Supported fleets',
-                'Bitaxe, NerdQAxe, NMAxe, NerdNOS, Avalon Nano',
+                'Bitaxe, NerdQAxe, NMAxe, NerdNOS, Avalon Nano, Avalon Q',
                 'Bitaxe, NerdQ, Canaan Avalon, and other listed firmware',
                 'Bitaxe miners',
               ],

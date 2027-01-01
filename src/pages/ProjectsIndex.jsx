@@ -2,7 +2,7 @@ import { profile } from '@/data/profile'
 import { Byline, ExtLink, InternalLink } from '@/components/ArticleBits'
 
 const page = profile.pages.projects
-const { flagship, projects, aboutProjects } = profile
+const { flagship, brt, projects, aboutProjects } = profile
 
 export default function ProjectsIndex() {
   return (
@@ -14,7 +14,8 @@ export default function ProjectsIndex() {
         <h1 className="article-title text-fg">{page.h1}</h1>
         <Byline />
         <p className="article-lede">
-          Open-source tools I build and run, starting with MinerSentinel.
+          Open-source tools I build and run. MinerSentinel is in public use on the Umbrel App Store.
+          BRT Orchestrator is a new public beta.
         </p>
       </header>
       <div className="about-prose article-prose mx-auto mt-12 max-w-3xl">
@@ -24,6 +25,13 @@ export default function ProjectsIndex() {
           <InternalLink href={profile.pages.minersentinel.path}>Project page</InternalLink>
           {' · '}
           <ExtLink href={flagship.repo}>{flagship.repoLabel}</ExtLink>
+        </p>
+        <h2>{brt.name}</h2>
+        <p>
+          {brt.summary}{' '}
+          <InternalLink href={profile.pages.brt.path}>Engineering case study</InternalLink>
+          {' · '}
+          <ExtLink href={brt.repo}>{brt.repoLabel}</ExtLink>
         </p>
         <h2>Other projects</h2>
         <ul>
