@@ -71,15 +71,10 @@ export function renderPageJsonLd(page) {
       ? {
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
-          name: 'MinerSentinel',
           url,
           description: page.metaDescription,
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Docker, Umbrel',
-          license: 'https://opensource.org/licenses/MIT',
+          ...page.software,
           author,
-          codeRepository: profile.flagship.repo,
-          downloadUrl: profile.flagship.umbrel,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         }
       : {
@@ -95,6 +90,9 @@ export function renderPageJsonLd(page) {
           author,
           publisher: author,
           mainEntityOfPage: url,
+          ...(page.software
+            ? { about: { '@type': 'SoftwareApplication', ...page.software } }
+            : {}),
         }
   return JSON.stringify(data, null, 2).replaceAll('</', '<\\/')
 }
@@ -191,6 +189,7 @@ export function renderLlms() {
   out.push('')
   out.push(`- **${f.name}** (flagship): ${f.summary} ${f.repo}`)
   if (f.umbrel) out.push(`  - Umbrel App Store: ${f.umbrel}`)
+  out.push(`- **${profile.brt.name}**: ${profile.brt.summary} ${abs(profile.pages.brt.path)} ${profile.brt.repo}`)
   for (const p of profile.projects)
     out.push(`- **${p.name}**${p.archived ? ' (archived)' : ''}: ${p.line} ${p.href}`)
   out.push('')

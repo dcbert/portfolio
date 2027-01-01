@@ -64,8 +64,11 @@ export default function Manifest() {
             else — a line, a miner, a GPU, a model — the gaps show up, and those are where I learn.
           </p>
           <p data-body className="narrow-body md:col-span-5 md:col-start-6">
-            In my free time I do the same with AI: I look into how the models work and how to get
-            more out of them. Most of it is experiments in ComfyUI, where I also have{' '}
+            In my free time I do the same with AI. I build tools around coding agents, such as{' '}
+            <a href="/projects/brt-orchestrator" className="about-inline-link">
+              BRT Orchestrator
+            </a>
+            , and I experiment with image models in ComfyUI, where I also have{' '}
             <a
               href={comfy.href}
               target="_blank"

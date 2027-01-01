@@ -151,6 +151,13 @@ export default function About() {
             . Stack: Django, React, PostgreSQL, Docker.
           </p>
 
+          <h3>
+            <a href={profile.pages.brt.path} className="about-inline-link">
+              {profile.brt.name}
+            </a>
+          </h3>
+          <p>{profile.brt.summary} Stack: TypeScript, Node.js, React, SQLite.</p>
+
           {projects.map((p) => (
             <div key={p.name}>
               <h3>

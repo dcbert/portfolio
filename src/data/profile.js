@@ -31,7 +31,7 @@ export const profile = {
     availability: 'Open to interesting conversations and selected projects.',
     contactLine: 'Tell me what you’re building, what’s stuck, and your timeline.',
     // Sitemap <lastmod> of the homepage. Update it when the homepage content changes.
-    dateModified: '2026-12-26',
+    dateModified: '2027-01-01',
     portrait: '/me.jpg',
     portraitWebp: '/me.webp',
     ogImage: '/og.png',
@@ -126,13 +126,38 @@ export const profile = {
       ['Alerts', 'Telegram, Discord, ntfy, Gotify or a webhook'],
       ['Controls', 'Reboot, fans, frequency and voltage presets, LAN discovery'],
       ['Solo odds', 'Pool best shares, energy cost, probability of a block'],
-      ['In use', '4,700+ Docker Hub pulls per service image'],
+      ['In use', '5,700+ Docker Hub pulls per service image'],
     ],
     badge: 'Published on the Umbrel App Store',
     repo: 'https://github.com/dcbert/miner-sentinel',
     repoLabel: 'dcbert/miner-sentinel',
     umbrel: 'https://apps.umbrel.com/app/miner-sentinel',
     dockerDocs: 'https://dcbert.github.io/miner-sentinel/getting-started/docker',
+  },
+
+  /** BRT Orchestrator: short teaser on the homepage, full case study on its own page. */
+  brt: {
+    name: 'BRT Orchestrator',
+    pitch:
+      'The agent says it is done. What did it decide without you? BRT runs Claude agents on your issues and tickets. Your tests check each change and, by default, no pull request opens before you approve it.',
+    status: 'Public beta · Made for Linux · Claude only · Apache-2.0',
+    hook: 'All 41 tests passed. A customer could still pay twice.',
+    steps: [
+      ['Ticket', 'Retry failed payments automatically'],
+      ['Tests', '41 of 41 pass'],
+      [
+        'Review',
+        'After one fix, a second session still finds 1 blocker: a replaced order can be charged',
+      ],
+      ['BRT', 'Stops and asks a person'],
+    ],
+    note: 'One recorded run, in a shop made for the example, with a fake payment provider. In another run of the same ticket, the review missed this danger.',
+    cta: 'The decisions behind BRT',
+    summary:
+      'Self-hosted web app that runs Claude agents on issues and tickets. Your tests check each change and, by default, no pull request opens before you approve it. Public beta, made for Linux, Claude only, Apache-2.0.',
+    repo: 'https://github.com/dcbert/brt-orchestrator',
+    repoLabel: 'dcbert/brt-orchestrator',
+    docs: 'https://dcbert.github.io/brt-orchestrator/',
   },
 
   /** Other projects, shown as an index list. */
@@ -247,7 +272,7 @@ export const profile = {
       problem: 'Every miner vendor exposes its data differently.',
       approach:
         'One device registry and canonical units across Bitaxe, Avalon, NMAxe and NerdNOS, with alerts (Telegram, Discord, ntfy, Gotify, webhook) and device controls.',
-      result: 'Published on the Umbrel App Store. 4,700+ Docker Hub pulls per service image.',
+      result: 'Published on the Umbrel App Store. 5,700+ Docker Hub pulls per service image.',
       stack: ['Django', 'React', 'PostgreSQL', 'Docker'],
       links: [
         { label: 'MinerSentinel project page', href: '/projects/minersentinel' },
@@ -279,9 +304,9 @@ export const profile = {
     },
     {
       title: 'Using AI coding agents well',
-      body: 'Shared rules, skills and commit hooks that keep agents consistent across repositories, with a person reviewing every change.',
-      proof: 'prime-directive-workflow on GitHub',
-      href: 'https://github.com/dcbert/prime-directive-workflow',
+      body: 'Shared rules and commit hooks, your own tests before and after each change, and a person reviewing the result.',
+      proof: 'The decisions behind BRT Orchestrator',
+      href: '/projects/brt-orchestrator',
     },
   ],
 
@@ -323,7 +348,7 @@ export const profile = {
 
   about: {
     path: '/about',
-    dateModified: '2026-12-26',
+    dateModified: '2027-01-01',
     title: 'Davide Bert — Software Engineer | Full-Stack & Cloud-Native',
     metaDescription:
       'I am a senior full-stack software engineer in Trento, Italy. I build cloud-native web platforms with React, .NET, Django, PostgreSQL, and Kubernetes.',
@@ -346,11 +371,11 @@ export const profile = {
       distDir: 'writing',
       title: 'Writing — Davide Bert',
       metaDescription:
-        'Architecture notes on moving a .NET configurator from IIS to Kubernetes, and on a 22-plant smart-factory platform.',
+        'Architecture notes on moving a .NET configurator from IIS to Kubernetes, on a 22-plant smart-factory platform, and on the decisions behind BRT Orchestrator.',
       h1: 'Writing',
       schema: 'CollectionPage',
       datePublished: '2026-12-23',
-      dateModified: '2026-12-26',
+      dateModified: '2027-01-01',
     },
     projects: {
       id: 'projects',
@@ -359,11 +384,11 @@ export const profile = {
       distDir: 'projects',
       title: 'Projects — Davide Bert',
       metaDescription:
-        'Open-source projects by Davide Bert, including MinerSentinel, a self-hosted monitor for home Bitcoin miners.',
+        'Open-source projects by Davide Bert: MinerSentinel, a monitor for home Bitcoin miners, and BRT Orchestrator, a control plane for AI coding agents.',
       h1: 'Projects',
       schema: 'CollectionPage',
       datePublished: '2026-12-23',
-      dateModified: '2026-12-26',
+      dateModified: '2027-01-01',
     },
     iis: {
       id: 'iis',
@@ -393,6 +418,28 @@ export const profile = {
       datePublished: '2026-12-23',
       dateModified: '2026-12-26',
     },
+    brt: {
+      id: 'brt',
+      ogImage: '/og-brt.png',
+      html: 'brt-orchestrator.html',
+      path: '/projects/brt-orchestrator',
+      distDir: 'projects/brt-orchestrator',
+      title: 'BRT Orchestrator: Engineering Case Study — Davide Bert',
+      metaDescription:
+        'Four engineering decisions behind BRT Orchestrator, a self-hosted web app where tests check the work of an AI agent and a person decides. Public beta.',
+      h1: 'BRT Orchestrator: who decides that an AI agent is done?',
+      schema: 'TechArticle',
+      software: {
+        name: 'BRT Orchestrator',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Linux',
+        license: 'https://www.apache.org/licenses/LICENSE-2.0',
+        url: 'https://dcbert.github.io/brt-orchestrator/',
+        sameAs: 'https://github.com/dcbert/brt-orchestrator',
+      },
+      datePublished: '2027-01-01',
+      dateModified: '2027-01-01',
+    },
     minersentinel: {
       id: 'minersentinel',
       ogImage: '/og-minersentinel.png',
@@ -404,8 +451,16 @@ export const profile = {
         'Monitor Bitaxe, Avalon, NMAxe, and NerdNOS miners in one self-hosted Umbrel or Docker dashboard with alerts, controls, and solo odds. MIT licensed.',
       h1: 'MinerSentinel: Self-Hosted Monitoring for Mixed Home Bitcoin ASIC Fleets',
       schema: 'SoftwareApplication',
+      software: {
+        name: 'MinerSentinel',
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Docker, Umbrel',
+        license: 'https://opensource.org/licenses/MIT',
+        codeRepository: 'https://github.com/dcbert/miner-sentinel',
+        downloadUrl: 'https://apps.umbrel.com/app/miner-sentinel',
+      },
       datePublished: '2026-12-23',
-      dateModified: '2026-12-26',
+      dateModified: '2027-01-01',
     },
   },
 }
