@@ -52,7 +52,7 @@ export default function App() {
 
       <main id="main" className="page">
         <Hero onNavigate={navigate} />
-        <Services />
+        <Services onNavigate={navigate} />
         <Experience />
         <CaseStudies />
         <Work />
